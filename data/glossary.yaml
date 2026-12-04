@@ -1,0 +1,52 @@
+# 名詞庫 (Glossary)
+# term: 頁面上搜尋用的名稱（會用來統計出現次數）
+# aka: 其他寫法，也會一起計數
+# 每日排程看到新名詞就往這裡加
+
+- { term: CoWoS, en: Chip on Wafer on Substrate, def: 台積電的 2.5D 先進封裝，把 GPU 和 HBM 並排放在矽中介層上，AI 晶片的必經之路。 }
+- { term: HBM, en: High Bandwidth Memory, def: 把多層 DRAM 垂直堆疊、緊貼 GPU 的高速記憶體，頻寬是一般記憶體的數十倍。 }
+- { term: ASIC, en: Application-Specific Integrated Circuit, def: 為特定用途設計的晶片。雲端廠自研 AI 晶片（Google TPU、AWS Trainium）都屬於此。 }
+- { term: GPU, en: Graphics Processing Unit, def: 圖形處理器，因為擅長大量平行運算，成為訓練 AI 模型的主力。 }
+- { term: ABF 載板, aka: [ABF], en: Ajinomoto Build-up Film Substrate, def: 用味之素增層膜做的高階封裝基板，連接晶片與主機板。 }
+- { term: CCL, aka: [銅箔基板], en: Copper Clad Laminate, def: 銅箔基板，PCB 的原料。AI 用的是低損耗等級，價格高。 }
+- { term: PCB, en: Printed Circuit Board, def: 印刷電路板，承載與連接電子零件的板子。 }
+- { term: 中介層, aka: [Interposer], en: Interposer, def: CoWoS 裡墊在晶片下面的矽片，上面布滿細線讓晶片之間高速溝通。 }
+- { term: BMC, en: Baseboard Management Controller, def: 伺服器上的遠端管理晶片，可遠端開關機、監控溫度。 }
+- { term: CPO, aka: [共同封裝光學], en: Co-Packaged Optics, def: 把光收發引擎直接封在交換晶片旁邊，減少電訊號傳輸距離，省電又快。 }
+- { term: 矽光子, aka: [Silicon Photonics], en: Silicon Photonics, def: 用半導體製程在矽上做光學元件，CPO 的基礎技術。 }
+- { term: 液冷, aka: [Liquid Cooling, 水冷板, Cold Plate], en: Liquid Cooling, def: 用液體帶走晶片熱量。高功耗 GPU 已超過氣冷極限。 }
+- { term: CDU, en: Coolant Distribution Unit, def: 冷卻液分配單元，液冷系統的「心臟」，負責冷卻液循環與換熱。 }
+- { term: 3D VC, en: 3D Vapor Chamber, def: 立體均溫板，氣冷散熱的高階方案。 }
+- { term: BBU, en: Battery Backup Unit, def: 機櫃內的備援電池，停電時撐住伺服器。 }
+- { term: HVDC, aka: [800V], en: High-Voltage Direct Current, def: 高壓直流供電，AI 機櫃耗電太大，走向 800V 直流架構以減少損耗。 }
+- { term: ODM, en: Original Design Manufacturer, def: 原廠委託設計製造，幫品牌或雲端廠設計並生產伺服器。 }
+- { term: L6, aka: [L10, L11], en: Integration Level, def: 伺服器組裝程度。L6 主機板、L10 整機、L11 整櫃（含網路與液冷，直接進機房）。 }
+- { term: CSP, aka: [Hyperscaler], en: Cloud Service Provider, def: 雲端服務商，如微軟、Google、亞馬遜、Meta，AI 伺服器的最大買家。 }
+- { term: Capex, aka: [資本支出], en: Capital Expenditure, def: 資本支出，花在廠房、設備、伺服器的錢。CSP 的 Capex 是 AI 需求溫度計。 }
+- { term: BOM, en: Bill of Materials, def: 物料清單。「BOM 價值量」= 某零件佔一台設備的成本。 }
+- { term: 毛利率, aka: [Gross Margin], en: Gross Margin, def: （營收 − 銷貨成本）÷ 營收。越高代表產品越有定價權。 }
+- { term: 營益率, aka: [Operating Margin], en: Operating Margin, def: 營業利益 ÷ 營收，扣掉研發、管銷後的本業獲利能力。 }
+- { term: 年增率, aka: [YoY], en: Year over Year, def: 跟去年同期比的成長率。月營收看 YoY 可以去掉季節性。 }
+- { term: 本益比, aka: [PER, P/E], en: Price-to-Earnings Ratio, def: 股價 ÷ 每股盈餘，市場願意為一元獲利付多少錢。 }
+- { term: 主權 AI, aka: [Sovereign AI], en: Sovereign AI, def: 各國政府自建 AI 算力與模型，不依賴美國雲端。 }
+- { term: 量子位元, aka: [Qubit], en: Qubit, def: 量子電腦的基本單位，可同時處於 0 與 1 的疊加態。 }
+- { term: 量子錯誤校正, aka: [QEC], en: Quantum Error Correction, def: 用多個實體量子位元組成一個穩定的「邏輯量子位元」，量子電腦實用化的關鍵。 }
+- { term: 離子阱, aka: [Trapped Ion], en: Trapped Ion, def: 用電磁場困住離子當量子位元的路線，精度高但速度較慢。 }
+- { term: 超導量子, aka: [Superconducting], en: Superconducting Qubit, def: 用超低溫超導電路做量子位元，IBM、Google 的路線。 }
+- { term: PQC, aka: [後量子密碼], en: Post-Quantum Cryptography, def: 能抵抗量子電腦攻擊的新一代加密演算法，跑在一般電腦上。 }
+- { term: ML-KEM, aka: [FIPS 203, Kyber], en: Module-Lattice Key Encapsulation, def: NIST 定案的 PQC 金鑰交換標準（原名 Kyber）。 }
+- { term: ML-DSA, aka: [FIPS 204, Dilithium], en: Module-Lattice Digital Signature, def: NIST 定案的 PQC 數位簽章標準（原名 Dilithium）。 }
+- { term: CNSA 2.0, en: Commercial National Security Algorithm Suite 2.0, def: 美國 NSA 規定國安系統改用 PQC 的演算法與時程。 }
+- { term: 先收集後解密, aka: [Harvest Now, Decrypt Later, HNDL], en: Harvest Now Decrypt Later, def: 攻擊者現在先偷存加密資料，等量子電腦成熟再解開。 }
+- { term: PUF, en: Physically Unclonable Function, def: 物理不可複製函數，利用晶片製造時的微小差異當作獨一無二的指紋，用來產生金鑰。 }
+- { term: RSA, aka: [ECC], en: RSA / Elliptic Curve Cryptography, def: 目前主流的公鑰加密，會被足夠大的量子電腦破解。 }
+- { term: EDR, aka: [XDR], en: Endpoint / Extended Detection & Response, def: 端點偵測與回應；XDR 再延伸到網路、雲端、信箱等多種來源。 }
+- { term: SOC, en: Security Operations Center, def: 資安維運中心，24 小時監控告警與處理事件的團隊。 }
+- { term: MDR, aka: [MSSP], en: Managed Detection & Response, def: 託管偵測與回應，把 SOC 外包給資安公司。 }
+- { term: NGFW, aka: [防火牆], en: Next-Generation Firewall, def: 次世代防火牆，能辨識應用程式與使用者，不只看 IP 與 Port。 }
+- { term: 零信任, aka: [Zero Trust], en: Zero Trust, def: 不預設信任任何連線，每次存取都驗證身分與裝置。 }
+- { term: SASE, aka: [SSE], en: Secure Access Service Edge, def: 把網路與安全功能搬到雲端，從任何地方連線都經過同一套防護。 }
+- { term: IAM, aka: [SSO, MFA], en: Identity & Access Management, def: 身分識別與存取管理，包含單一登入與多因素驗證。 }
+- { term: ARR, en: Annual Recurring Revenue, def: 年經常性收入，訂閱制公司最重要的指標。 }
+- { term: NRR, en: Net Revenue Retention, def: 淨收入留存率，老客戶今年比去年多付多少錢。超過 110% 算健康。 }
+- { term: 平台整合, aka: [Platformization], en: Platformization, def: 客戶把多家資安工具換成單一廠商平台的趨勢。 }

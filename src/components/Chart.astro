@@ -1,0 +1,14 @@
+---
+// One ECharts chart. `option` is plain JSON (colors as var(--token), formatters as "fmt:name").
+// Put a table view in the default slot; it is shown under a <details> toggle.
+interface Props { option: object; label: string; tall?: boolean; height?: number }
+const { option, label, tall, height } = Astro.props;
+const hasTable = Astro.slots.has('default');
+---
+<div class:list={['chart', { tall }]} style={height ? `height:${height}px` : undefined} role="img" aria-label={label} data-option={JSON.stringify(option)}></div>
+{hasTable && (
+  <details>
+    <summary>表格檢視</summary>
+    <div class="scroll"><slot /></div>
+  </details>
+)}

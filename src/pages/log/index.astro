@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { href } from '../../lib/site';
+
+const logs = (await getCollection('log')).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="日誌" description="每日產業筆記存檔。">
+  <h1>日誌 <small>Daily Log</small></h1>
+  <p class="lead">每天的重點、論點檢查與新學到的名詞。</p>
+  <div class="card scroll">
+    <table>
+      <tbody>
+        {logs.map((l) => (
+          <tr>
+            <td class="n" style="width:110px">{l.id}</td>
+            <td><a href={href(`/log/${l.id}/`)}>{l.data.title}</a>{l.data.summary && <div class="sub" style="margin:0">{l.data.summary}</div>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    {logs.length === 0 && <p class="sub">還沒有筆記。</p>}
+  </div>
+</Base>

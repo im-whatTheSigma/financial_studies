@@ -1,0 +1,185 @@
+slug: ai-server
+order: 1
+name: AI 伺服器供應鏈
+en: AI Server Supply Chain
+oneliner: 雲端大廠 (CSP) 的 AI 資本支出 → GPU/ASIC → 先進封裝 → 整櫃組裝，台灣幾乎包辦中間每一層。
+updated: 2026-12-04
+
+# 產業鏈：layer → segment → companies
+# role: 這個環節做什麼（零組件用途）
+# moat: 進入門檻 / 為什麼有（或沒有）定價權
+# bom: 大約佔一台 AI 伺服器成本的比重（粗估，僅供相對比較）
+layers:
+  - name: 上游｜晶片與封裝
+    en: Upstream · Silicon
+    segments:
+      - id: gpu-asic
+        name: GPU / ASIC 設計
+        en: GPU / Custom ASIC Design
+        role: AI 運算的大腦。GPU 通用、軟體生態完整；ASIC 是雲端廠為自己的模型量身訂做，單位成本較低。
+        moat: 極高。CUDA 軟體生態 + 系統級設計能力；ASIC 需要大客戶長期合作。
+        bom: 最高（約一半以上）
+        companies: [NVDA, AMD, AVGO, "3661", "3443"]
+      - id: foundry
+        name: 晶圓代工
+        en: Foundry
+        role: 把晶片設計製造出來。AI 晶片集中在 3nm / 2nm 等最先進製程。
+        moat: 極高。先進製程良率與產能只有台積電能穩定量產。
+        bom: 內含於晶片
+        companies: ["2330"]
+      - id: adv-pkg
+        name: 先進封裝 CoWoS
+        en: Advanced Packaging (CoWoS)
+        role: 把 GPU 和 HBM 記憶體並排封在中介層 (Interposer) 上，讓它們用超高頻寬溝通。過去兩年 AI 晶片出貨的最大瓶頸。
+        moat: 高。台積電主導，部分後段外包給封測廠。
+        bom: 內含於晶片
+        companies: ["2330", "3711"]
+      - id: pkg-equip
+        name: 先進封裝設備
+        en: Advanced Packaging Equipment
+        role: CoWoS 產線需要的濕製程、點膠、檢測、黏晶設備。台積電擴產 → 設備商接單。
+        moat: 中。在地服務與客製化是優勢，但訂單隨擴產週期大起大落。
+        bom: —（資本支出，不在 BOM）
+        companies: ["3131", "3583", "6187", "6640"]
+      - id: hbm
+        name: HBM 高頻寬記憶體
+        en: High Bandwidth Memory
+        role: 疊在 GPU 旁的高速記憶體，決定模型能多快讀取參數。
+        moat: 高。只有 SK 海力士、三星、美光三家能做。
+        bom: 高
+        companies: [MU]
+      - id: bmc
+        name: BMC 遠端管理晶片
+        en: Baseboard Management Controller
+        role: 讓機房人員遠端開關機、監控溫度的小晶片，每台伺服器一顆，AI 伺服器可能更多。
+        moat: 高。信驊市佔約七成，客戶換供應商成本高。
+        bom: 很低（但毛利極高）
+        companies: ["5274"]
+
+  - name: 上游｜材料與電路板
+    en: Upstream · Substrates & Boards
+    segments:
+      - id: abf
+        name: ABF 載板
+        en: ABF Substrate
+        role: 晶片封裝底下的多層基板，把晶片的微小接點放大接到主機板。AI 晶片越大，載板越大、層數越多。
+        moat: 中高。良率難，但 2023–24 經歷過供過於求。
+        bom: 中
+        companies: ["3037", "8046", "3189"]
+      - id: ccl
+        name: CCL 銅箔基板
+        en: Copper Clad Laminate
+        role: PCB 的原材料。AI 伺服器傳輸速度高，需要低損耗 (Low Dk/Df) 等級的高階 CCL，單價高很多。
+        moat: 中高。高階材料需通過 NVIDIA / CSP 認證。
+        bom: 低
+        companies: ["2383", "6274", "6213"]
+      - id: pcb
+        name: PCB 印刷電路板
+        en: Printed Circuit Board
+        role: 主機板、GPU 加速卡板、交換器板。AI 板子層數常超過 20 層。
+        moat: 中。高層數良率是門檻，但同業多。
+        bom: 低
+        companies: ["2368", "3044"]
+
+  - name: 中游｜系統零組件
+    en: Midstream · Components
+    segments:
+      - id: cooling
+        name: 散熱（氣冷 → 液冷）
+        en: Thermal (3D VC / Liquid Cooling)
+        role: GPU 功耗從 700W 走向 1000W 以上，風扇吹不動 → 改用水冷板 (Cold Plate)、CDU 冷卻液分配單元、整櫃液冷。
+        moat: 中。液冷整合與漏液可靠度是門檻，單機價值量比氣冷高好幾倍。
+        bom: 中（液冷後明顯提升）
+        companies: ["3017", "3324", "3653", "2421"]
+      - id: power
+        name: 電源與備援電池
+        en: Power Supply / BBU
+        role: 一個 AI 機櫃耗電上百 kW，需要高瓦數電源、BBU 備援電池，並往 800V 高壓直流 (HVDC) 架構發展。
+        moat: 中高。高效率電源設計與規模。
+        bom: 中
+        companies: ["2308", "2301"]
+      - id: rail-chassis
+        name: 滑軌與機殼
+        en: Rail Kit / Chassis
+        role: 把沉重的伺服器裝進機櫃、方便抽出維修的滑軌，以及外殼。
+        moat: 滑軌專利與品質讓川湖長年高毛利；機殼門檻較低。
+        bom: 低
+        companies: ["2059", "8210"]
+      - id: connector
+        name: 高速連接器與線材
+        en: High-speed Connector / Cable
+        role: GPU 插槽、機櫃內 GPU 之間互連的高速銅纜。
+        moat: 中。需配合晶片廠規格認證。
+        bom: 低
+        companies: ["3533", "3665"]
+      - id: optics
+        name: 光通訊與 CPO
+        en: Optical / Co-Packaged Optics
+        role: 機櫃與機櫃之間用光傳輸。下一步是 CPO 共同封裝光學：把光引擎直接封在交換晶片旁，省電、提速。
+        moat: 中高。雷射磊晶與光纖精密對位技術。
+        bom: 中（叢集越大越高）
+        companies: ["3081", "3363", "4979", "3163"]
+      - id: switch
+        name: 資料中心交換器
+        en: Data Center Switch
+        role: 把成千上萬顆 GPU 連成一個叢集的網路設備。
+        moat: 中高。白牌交換器需軟硬整合能力。
+        bom: 中
+        companies: ["2345"]
+
+  - name: 下游｜組裝與需求端
+    en: Downstream · Assembly & Demand
+    segments:
+      - id: odm
+        name: 伺服器 ODM 組裝
+        en: Server ODM (L6 → L11)
+        role: L6 = 主機板；L10 = 整台伺服器；L11 = 整個機櫃組好、測好直接送進機房。AI 世代往 L11 整櫃走。
+        moat: 低到中。營收規模大但毛利率低（個位數），靠量取勝。
+        bom: 組裝費
+        companies: ["2317", "2382", "3231", "6669", "2356"]
+      - id: csp
+        name: 雲端服務商（需求端）
+        en: Hyperscaler / CSP
+        role: 買 AI 伺服器的人。它們的資本支出 (Capex) 指引就是整條供應鏈的需求溫度計。
+        moat: —
+        bom: —
+        companies: [MSFT, GOOGL, AMZN, META]
+
+thesis:
+  stance: 正面，但進入「挑環節」階段
+  summary: >-
+    AI 資本支出仍在成長，但市場已從「全部都漲」進入「挑誰的價值量在提升」。
+    最該追蹤的是規格升級帶來的單機價值量提升：液冷、高階 CCL、CPO、高壓電源。
+  drivers:
+    - CSP 資本支出 (Capex) 持續上修，加上主權 AI (Sovereign AI) 與企業自建
+    - 每一代 GPU 功耗、傳輸速度提升 → 散熱、電源、CCL、光通訊的單機價值量提升
+    - ASIC 崛起 → 設計服務（世芯、創意）與台積電先進製程雙受惠
+  pillars:
+    - title: 台積電仍在成長軌道
+      kpi: 台積電近 3 個月營收年增率 > 20%
+      auto: { stock: "2330", metric: rev_yoy_3m, op: ">", value: 20 }
+    - title: 組裝端出貨強勁
+      kpi: 廣達近 3 個月營收年增率 > 15%
+      auto: { stock: "2382", metric: rev_yoy_3m, op: ">", value: 15 }
+    - title: 散熱進入液冷放量
+      kpi: 奇鋐近 3 個月營收年增率 > 20%
+      auto: { stock: "3017", metric: rev_yoy_3m, op: ">", value: 20 }
+    - title: 高階材料具定價權
+      kpi: 台光電最近一季毛利率 > 25%
+      auto: { stock: "2383", metric: gm_last, op: ">", value: 25 }
+  catalysts:
+    - { when: 每月 10 日前, what: 台股月營收公布 }
+    - { when: 每季, what: 美系 CSP 財報與 Capex 指引（1/4/7/10 月底） }
+    - { when: 每季, what: 輝達財報（2/5/8/11 月下旬） }
+    - { when: 每年 3 月, what: NVIDIA GTC 大會（新架構、CPO 進度） }
+    - { when: 每年 5–6 月, what: COMPUTEX 台北電腦展 }
+  bear:
+    - AI 投資報酬遲遲不明顯 → CSP 砍 Capex，整條鏈同步修正
+    - 估值已反映多年成長，任何「不如預期」都會被重殺
+    - ODM 營收很大但毛利率個位數，營收成長 ≠ 獲利成長
+    - 美國關稅與出口管制、產能移往美國墨西哥的成本
+    - ASIC 搶 GPU 份額時，GPU 供應鏈的部分環節反而受傷
+  invalidation:
+    - 兩家以上 CSP 同季下修 Capex 指引
+    - 台積電月營收年增率連續 3 個月轉負
+    - 液冷 / CPO 導入時程延後超過一年

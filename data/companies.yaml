@@ -1,0 +1,87 @@
+# 公司名冊 (Company Registry)
+# id: 台股用股票代號，美股用 ticker。market: tw | us
+# what: 這家公司做什麼（一句話，白話）
+
+# ── 晶片設計 / 代工 / 封裝 ──
+NVDA: { name: 輝達, en: NVIDIA, market: us, what: AI GPU 龍頭，賣的不只是晶片而是整櫃系統（GB/VR 系列）與 CUDA 軟體生態 }
+AVGO: { name: 博通, en: Broadcom, market: us, what: 幫 Google、Meta 等雲端廠設計客製化 AI 晶片 (ASIC)，也是乙太網路交換晶片龍頭 }
+AMD: { name: 超微, en: AMD, market: us, what: GPU（MI 系列）與伺服器 CPU（EPYC），輝達的主要挑戰者 }
+"3661": { name: 世芯-KY, en: Alchip, market: tw, what: ASIC 設計服務，幫雲端大廠把客製晶片從設計做到量產 }
+"3443": { name: 創意, en: GUC, market: tw, what: 台積電轉投資的 ASIC 設計服務公司，擅長先進製程與 HBM 介面 }
+"2330": { name: 台積電, en: TSMC, market: tw, what: 全球晶圓代工龍頭，先進製程與 CoWoS 先進封裝幾乎獨占 AI 晶片 }
+"3711": { name: 日月光投控, en: ASE, market: tw, what: 全球最大封測廠，承接部分 CoWoS 後段 (oS) 與測試 }
+"3131": { name: 弘塑, en: GPTC, market: tw, what: 先進封裝濕製程設備（清洗、蝕刻），CoWoS 擴產受惠 }
+"3583": { name: 辛耘, en: Scientech, market: tw, what: 濕製程設備與再生晶圓，先進封裝設備在地供應 }
+"6187": { name: 萬潤, en: All Ring, market: tw, what: 先進封裝點膠、貼合與檢測 (AOI) 設備 }
+"6640": { name: 均華, en: Gallant Micro, market: tw, what: 晶片挑揀 (Sorter) 與黏晶 (Die Bonder) 設備 }
+"5274": { name: 信驊, en: ASPEED, market: tw, what: 伺服器遠端管理晶片 BMC 全球市佔約七成，每台伺服器都要一顆 }
+MU: { name: 美光, en: Micron, market: us, what: 記憶體三大廠之一，HBM 高頻寬記憶體供應商 }
+
+# ── 載板 / 基板 / PCB ──
+"3037": { name: 欣興, en: Unimicron, market: tw, what: ABF 載板與 PCB，GPU/ASIC 封裝用的大尺寸高層數載板 }
+"8046": { name: 南電, en: Nan Ya PCB, market: tw, what: ABF 載板，台塑集團旗下 }
+"3189": { name: 景碩, en: Kinsus, market: tw, what: ABF 與 BT 載板 }
+"2383": { name: 台光電, en: EMC, market: tw, what: 高速低損耗 CCL 銅箔基板龍頭，AI 伺服器與交換器主力材料 }
+"6274": { name: 台燿, en: TUC, market: tw, what: 高速 CCL 銅箔基板，網通交換器比重高 }
+"6213": { name: 聯茂, en: ITEQ, market: tw, what: CCL 銅箔基板 }
+"2368": { name: 金像電, en: GCE, market: tw, what: 伺服器與 AI 加速卡用高層數 PCB }
+"3044": { name: 健鼎, en: Tripod, market: tw, what: PCB 大廠，產品線涵蓋伺服器、車用、記憶體模組 }
+
+# ── 系統零組件 ──
+"3017": { name: 奇鋐, en: AVC, market: tw, what: 散熱模組（3D VC、水冷板、整櫃液冷），AI 伺服器散熱主要供應商 }
+"3324": { name: 雙鴻, en: Auras, market: tw, what: 散熱模組與液冷（水冷板、CDU 冷卻液分配單元） }
+"3653": { name: 健策, en: Jentech, market: tw, what: 晶片均熱片 (Lid / IHS)，GPU 與 CPU 封裝上的金屬蓋 }
+"2421": { name: 建準, en: Sunon, market: tw, what: 散熱風扇，伺服器與液冷系統用 }
+"2308": { name: 台達電, en: Delta, market: tw, what: 電源供應器全球龍頭，AI 機櫃電源、BBU 備援電池、液冷、電網設備 }
+"2301": { name: 光寶科, en: Lite-On, market: tw, what: 伺服器電源與 BBU 備援電池 }
+"2059": { name: 川湖, en: King Slide, market: tw, what: 伺服器滑軌龍頭，毛利率長年 50% 以上 }
+"8210": { name: 勤誠, en: Chenbro, market: tw, what: 伺服器機殼 }
+"3533": { name: 嘉澤, en: Lotes, market: tw, what: CPU / GPU 插槽 (Socket) 與高速連接器 }
+"3665": { name: 貿聯-KY, en: BizLink, market: tw, what: 高速傳輸線材與機櫃內連接線 }
+"3081": { name: 聯亞, en: LandMark, market: tw, what: 光通訊雷射磊晶片 (Epi Wafer)，矽光子光源 }
+"3363": { name: 上詮, en: FOCI, market: tw, what: 光纖連接元件，CPO 共同封裝光學的光纖對接 }
+"4979": { name: 華星光, en: Luxnet, market: tw, what: 光通訊雷射元件與光收發模組 }
+"3163": { name: 波若威, en: Browave, market: tw, what: 光纖被動元件與光模組 }
+"2345": { name: 智邦, en: Accton, market: tw, what: 白牌資料中心交換器龍頭，AI 叢集網路受惠 }
+
+# ── 組裝 / 需求端 ──
+"2317": { name: 鴻海, en: Foxconn, market: tw, what: AI 伺服器整櫃組裝 (L10/L11) 最大廠 }
+"2382": { name: 廣達, en: Quanta, market: tw, what: 雲端伺服器 ODM 與 AI 整櫃 }
+"3231": { name: 緯創, en: Wistron, market: tw, what: AI 伺服器主機板與 GPU 模組 (L6) }
+"6669": { name: 緯穎, en: Wiwynn, market: tw, what: 雲端資料中心伺服器 ODM，主要客戶為美系 CSP }
+"2356": { name: 英業達, en: Inventec, market: tw, what: 伺服器 ODM 與主機板 }
+MSFT: { name: 微軟, en: Microsoft, market: us, what: Azure 雲端，AI 資本支出 (Capex) 最大買家之一 }
+GOOGL: { name: Alphabet, en: Alphabet, market: us, what: Google Cloud 與自研 TPU；也在做超導量子電腦 (Willow) }
+AMZN: { name: 亞馬遜, en: Amazon, market: us, what: AWS 雲端與自研 Trainium 晶片 }
+META: { name: Meta, en: Meta, market: us, what: 社群平台與自研 MTIA 晶片，AI 資本支出大戶 }
+
+# ── 量子 / PQC ──
+IBM: { name: IBM, en: IBM, market: us, what: 超導量子電腦路線圖最完整的大廠，也是 NIST PQC 標準的主要貢獻者 }
+IONQ: { name: IonQ, en: IonQ, market: us, what: 離子阱 (Trapped Ion) 量子電腦，純量子股 }
+RGTI: { name: Rigetti, en: Rigetti, market: us, what: 超導量子電腦，純量子股 }
+QBTS: { name: D-Wave, en: D-Wave, market: us, what: 量子退火 (Quantum Annealing) 電腦，偏最佳化應用 }
+HON: { name: 漢威聯合, en: Honeywell, market: us, what: 工業集團，持有離子阱量子公司 Quantinuum 多數股權 }
+"3529": { name: 力旺, en: eMemory, market: tw, what: 嵌入式記憶體 IP，子公司熵碼 (PUFsecurity) 提供 PUF 與 PQC 安全 IP }
+"2344": { name: 華邦電, en: Winbond, market: tw, what: 利基型記憶體，TrustME 安全快閃記憶體已導入 PQC }
+"4919": { name: 新唐, en: Nuvoton, market: tw, what: 微控制器 (MCU) 與安全晶片 (TPM / Secure MCU) }
+LSCC: { name: 萊迪思, en: Lattice, market: us, what: 低功耗 FPGA，推出支援 PQC 的控制型 FPGA }
+LAES: { name: SEALSQ, en: SEALSQ, market: us, what: 安全晶片與 PQC 晶片新創，題材性高、波動大 }
+"2412": { name: 中華電, en: Chunghwa Telecom, market: tw, what: 電信龍頭，國內 PQC 遷移與量子安全通訊試點 }
+
+# ── 資安 ──
+CRWD: { name: CrowdStrike, en: CrowdStrike, market: us, what: 雲端原生端點防護 EDR/XDR 龍頭（Falcon 平台） }
+S: { name: SentinelOne, en: SentinelOne, market: us, what: AI 端點防護 EDR/XDR，CrowdStrike 的挑戰者 }
+PANW: { name: Palo Alto Networks, en: Palo Alto Networks, market: us, what: 次世代防火牆 NGFW 龍頭，轉型平台化（網路 + 雲 + SOC） }
+FTNT: { name: Fortinet, en: Fortinet, market: us, what: 防火牆出貨量最大，自研 ASIC 讓成本有優勢 }
+ZS: { name: Zscaler, en: Zscaler, market: us, what: 零信任 (Zero Trust) 雲端安全閘道 SSE }
+NET: { name: Cloudflare, en: Cloudflare, market: us, what: CDN + 邊緣安全，已對大部分流量預設啟用 PQC 金鑰交換 }
+OKTA: { name: Okta, en: Okta, market: us, what: 身分識別與存取管理 IAM }
+"7765": { name: 中華資安, en: CHT Security, market: tw, what: 中華電信旗下資安服務，SOC 監控與滲透測試（興櫃） }
+"7974": { name: 數聯資安, en: ISSDU, market: tw, what: 資安服務與 SOC 監控（興櫃） }
+"7823": { name: 奧義賽博-KY創, en: CyCraft, market: tw, what: AI 資安偵測與 MDR 託管偵測回應（創新板） }
+"6690": { name: 安碁資訊, en: Acer Cyber Security, market: tw, what: 宏碁集團資安服務，SOC 與資安顧問 }
+"3029": { name: 零壹, en: Zero One, market: tw, what: 資訊與資安產品代理 (Distributor) }
+"6214": { name: 精誠, en: Systex, market: tw, what: 系統整合 SI 大廠，含資安與金融科技 }
+"6752": { name: 叡揚, en: Gss, market: tw, what: 軟體與資安解決方案 }
+"2480": { name: 敦陽科, en: Stark Technology, market: tw, what: 系統整合與資安建置 }
+"00875": { name: 國泰網路資安 ETF, en: Cathay Cybersecurity ETF, market: tw, what: 追蹤全球網路資安股的 ETF，當作產業基準 }

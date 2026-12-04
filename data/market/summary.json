@@ -1,0 +1,4672 @@
+{
+ "updatedAt": "2026-12-04T09:17:17.259Z",
+ "stocks": {
+  "2059": {
+   "id": "2059",
+   "name": "川湖",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 7210,
+   "chg_1d": -6.2,
+   "chg_1w": 2.6,
+   "chg_1m": -9.8,
+   "chg_3m": -49,
+   "chg_1y": 104.5,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 191.1,
+   "rev_yoy_3m": 243.9,
+   "rev_yoy_prev3m": 249.4,
+   "gm_q": "2026Q3",
+   "gm_last": 88.2,
+   "gm_prev2": 82.6,
+   "om_last": 82.9,
+   "nm_last": 67.5,
+   "per": 26.64,
+   "per_pct": 43,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "2301": {
+   "id": "2301",
+   "name": "光寶科",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 218,
+   "chg_1d": -5.2,
+   "chg_1w": 11.5,
+   "chg_1m": 3.1,
+   "chg_3m": -27.5,
+   "chg_1y": 42,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 32,
+   "rev_yoy_3m": 26.4,
+   "rev_yoy_prev3m": 34.7,
+   "gm_q": "2026Q3",
+   "gm_last": 25.9,
+   "gm_prev2": 24.4,
+   "om_last": 15.1,
+   "nm_last": 13,
+   "per": 22.29,
+   "per_pct": 74,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "2308": {
+   "id": "2308",
+   "name": "台達電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1200,
+   "chg_1d": -2.8,
+   "chg_1w": 6.7,
+   "chg_1m": 6.2,
+   "chg_3m": -35.7,
+   "chg_1y": 34.1,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 30.1,
+   "rev_yoy_3m": 26.5,
+   "rev_yoy_prev3m": 48.9,
+   "gm_q": "2026Q3",
+   "gm_last": 34.1,
+   "gm_prev2": 36.3,
+   "om_last": 16.6,
+   "nm_last": 13.2,
+   "per": 36.04,
+   "per_pct": 75,
+   "score": 0,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "down",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "2317": {
+   "id": "2317",
+   "name": "鴻海",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 223,
+   "chg_1d": -2.2,
+   "chg_1w": 1.8,
+   "chg_1m": -5.1,
+   "chg_3m": -12.9,
+   "chg_1y": -0.9,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 45.7,
+   "rev_yoy_3m": 45.4,
+   "rev_yoy_prev3m": 48.6,
+   "gm_q": "2026Q3",
+   "gm_last": 6,
+   "gm_prev2": 6.2,
+   "om_last": 3.8,
+   "nm_last": 3,
+   "per": 13.49,
+   "per_pct": 52,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "flat",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "2330": {
+   "id": "2330",
+   "name": "台積電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 2260,
+   "chg_1d": -2.4,
+   "chg_1w": 3.7,
+   "chg_1m": 0.9,
+   "chg_3m": -7.4,
+   "chg_1y": 63.2,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 59.7,
+   "rev_yoy_3m": 55.9,
+   "rev_yoy_prev3m": 47.6,
+   "gm_q": "2026Q3",
+   "gm_last": 66.4,
+   "gm_prev2": 67,
+   "om_last": 58.7,
+   "nm_last": 51.1,
+   "per": 23,
+   "per_pct": 50,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "2344": {
+   "id": "2344",
+   "name": "華邦電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 118,
+   "chg_1d": -1.7,
+   "chg_1w": 13.5,
+   "chg_1m": -7.5,
+   "chg_3m": -33,
+   "chg_1y": 126.1,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 257,
+   "rev_yoy_3m": 267.7,
+   "rev_yoy_prev3m": 221.1,
+   "gm_q": "2026Q3",
+   "gm_last": 70.6,
+   "gm_prev2": 59.8,
+   "om_last": 53.2,
+   "nm_last": 42.7,
+   "per": 7.73,
+   "per_pct": 28,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "2345": {
+   "id": "2345",
+   "name": "智邦",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1565,
+   "chg_1d": -9,
+   "chg_1w": 0.6,
+   "chg_1m": 13.4,
+   "chg_3m": -29,
+   "chg_1y": 72.5,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 91.2,
+   "rev_yoy_3m": 72.2,
+   "rev_yoy_prev3m": 63.2,
+   "gm_q": "2026Q3",
+   "gm_last": 17.6,
+   "gm_prev2": 19.6,
+   "om_last": 13.4,
+   "nm_last": 10.8,
+   "per": 21.43,
+   "per_pct": 11,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "2356": {
+   "id": "2356",
+   "name": "英業達",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 41.85,
+   "chg_1d": -2.7,
+   "chg_1w": -0.1,
+   "chg_1m": -23.9,
+   "chg_3m": -37.2,
+   "chg_1y": 2.6,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 46,
+   "rev_yoy_3m": 48.2,
+   "rev_yoy_prev3m": 54.2,
+   "gm_q": "2026Q3",
+   "gm_last": 4.2,
+   "gm_prev2": 4.7,
+   "om_last": 1.6,
+   "nm_last": 0.9,
+   "per": 13.72,
+   "per_pct": 12,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "flat",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "2368": {
+   "id": "2368",
+   "name": "金像電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 868,
+   "chg_1d": -9.4,
+   "chg_1w": -6.6,
+   "chg_1m": 0,
+   "chg_3m": -29.1,
+   "chg_1y": 57.8,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 76.2,
+   "rev_yoy_3m": 69.4,
+   "rev_yoy_prev3m": 81,
+   "gm_q": "2026Q3",
+   "gm_last": 38.7,
+   "gm_prev2": 34.8,
+   "om_last": 29.6,
+   "nm_last": 21.6,
+   "per": 26.03,
+   "per_pct": 59,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "2382": {
+   "id": "2382",
+   "name": "廣達",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 270,
+   "chg_1d": -2.9,
+   "chg_1w": -2.9,
+   "chg_1m": -10,
+   "chg_3m": -21.1,
+   "chg_1y": 0,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 104,
+   "rev_yoy_3m": 119.4,
+   "rev_yoy_prev3m": 109.5,
+   "gm_q": "2026Q3",
+   "gm_last": 4.8,
+   "gm_prev2": 4.9,
+   "om_last": 2.9,
+   "nm_last": 2.6,
+   "per": 11.02,
+   "per_pct": 26,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "2383": {
+   "id": "2383",
+   "name": "台光電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 4470,
+   "chg_1d": -2.7,
+   "chg_1w": 24,
+   "chg_1m": 9,
+   "chg_3m": -20.7,
+   "chg_1y": 241.2,
+   "above_ma60": false,
+   "rev_month": "2026-11",
+   "rev_yoy_last": 226.1,
+   "rev_yoy_3m": 199.4,
+   "rev_yoy_prev3m": 126.6,
+   "gm_q": "2026Q3",
+   "gm_last": 37.7,
+   "gm_prev2": 31.6,
+   "om_last": 30.7,
+   "nm_last": 23.8,
+   "per": 49.22,
+   "per_pct": 85,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "2412": {
+   "id": "2412",
+   "name": "中華電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 161,
+   "chg_1d": 0.9,
+   "chg_1w": -2.7,
+   "chg_1m": -0.3,
+   "chg_3m": 18.4,
+   "chg_1y": 22.4,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 13.4,
+   "rev_yoy_3m": 20,
+   "rev_yoy_prev3m": 6.8,
+   "gm_q": "2026Q3",
+   "gm_last": 38.3,
+   "gm_prev2": 37.7,
+   "om_last": 22.8,
+   "nm_last": 19.1,
+   "per": 29.54,
+   "per_pct": 98,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "rich",
+    "trend": "up"
+   }
+  },
+  "2421": {
+   "id": "2421",
+   "name": "建準",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 124.5,
+   "chg_1d": -4.2,
+   "chg_1w": 2.9,
+   "chg_1m": -5,
+   "chg_3m": -29.7,
+   "chg_1y": -28.7,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 24.4,
+   "rev_yoy_3m": 22.3,
+   "rev_yoy_prev3m": 21.8,
+   "gm_q": "2026Q3",
+   "gm_last": 32.7,
+   "gm_prev2": 31.5,
+   "om_last": 18.4,
+   "nm_last": 14.6,
+   "per": 12.44,
+   "per_pct": 10,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "2480": {
+   "id": "2480",
+   "name": "敦陽科",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 207,
+   "chg_1d": 6.7,
+   "chg_1w": 18.3,
+   "chg_1m": 24.7,
+   "chg_3m": 33.1,
+   "chg_1y": 42.8,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 69.8,
+   "rev_yoy_3m": 46.8,
+   "rev_yoy_prev3m": 17.8,
+   "gm_q": "2026Q3",
+   "gm_last": 22.7,
+   "gm_prev2": 22.9,
+   "om_last": 11.1,
+   "nm_last": 9.5,
+   "per": 22.35,
+   "per_pct": 99,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "rich",
+    "trend": "up"
+   }
+  },
+  "3017": {
+   "id": "3017",
+   "name": "奇鋐",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 2855,
+   "chg_1d": -6.2,
+   "chg_1w": 1.8,
+   "chg_1m": 11.3,
+   "chg_3m": -16.3,
+   "chg_1y": 130.2,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 34.4,
+   "rev_yoy_3m": 44.5,
+   "rev_yoy_prev3m": 61.4,
+   "gm_q": "2026Q3",
+   "gm_last": 33.9,
+   "gm_prev2": 31.2,
+   "om_last": 28.5,
+   "nm_last": 21.3,
+   "per": 33.66,
+   "per_pct": 61,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3029": {
+   "id": "3029",
+   "name": "零壹",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 151.5,
+   "chg_1d": 9.8,
+   "chg_1w": 35.3,
+   "chg_1m": 34.1,
+   "chg_3m": 34.7,
+   "chg_1y": 35.3,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 91.1,
+   "rev_yoy_3m": 58,
+   "rev_yoy_prev3m": 33.4,
+   "gm_q": "2026Q3",
+   "gm_last": 10.6,
+   "gm_prev2": 12.3,
+   "om_last": 5.4,
+   "nm_last": 4.6,
+   "per": 20.25,
+   "per_pct": 79,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "rich",
+    "trend": "up"
+   }
+  },
+  "3037": {
+   "id": "3037",
+   "name": "欣興",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 788,
+   "chg_1d": -4.6,
+   "chg_1w": 22,
+   "chg_1m": -1.5,
+   "chg_3m": -18.8,
+   "chg_1y": 392.5,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 67.6,
+   "rev_yoy_3m": 62.9,
+   "rev_yoy_prev3m": 37.5,
+   "gm_q": "2026Q3",
+   "gm_last": 28.8,
+   "gm_prev2": 21.4,
+   "om_last": 20,
+   "nm_last": 19.8,
+   "per": 42.75,
+   "per_pct": 70,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3044": {
+   "id": "3044",
+   "name": "健鼎",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 515,
+   "chg_1d": -3.9,
+   "chg_1w": 6.5,
+   "chg_1m": 17.4,
+   "chg_3m": 2.4,
+   "chg_1y": 71.4,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 70.3,
+   "rev_yoy_3m": 63.1,
+   "rev_yoy_prev3m": 48.4,
+   "gm_q": "2026Q3",
+   "gm_last": 34.8,
+   "gm_prev2": 28.3,
+   "om_last": 27.6,
+   "nm_last": 20.4,
+   "per": 17.36,
+   "per_pct": 72,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "3081": {
+   "id": "3081",
+   "name": "聯亞",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1670,
+   "chg_1d": -8.7,
+   "chg_1w": 19.7,
+   "chg_1m": -11.6,
+   "chg_3m": -51.2,
+   "chg_1y": 301.9,
+   "above_ma60": false,
+   "rev_month": "2026-11",
+   "rev_yoy_last": 202.4,
+   "rev_yoy_3m": 191.9,
+   "rev_yoy_prev3m": 161.8,
+   "gm_q": "2026Q3",
+   "gm_last": 58.6,
+   "gm_prev2": 56.1,
+   "om_last": 49.4,
+   "nm_last": 39.8,
+   "per": 116.71,
+   "per_pct": 55,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3131": {
+   "id": "3131",
+   "name": "弘塑",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1625,
+   "chg_1d": -6.3,
+   "chg_1w": 11.3,
+   "chg_1m": 4.5,
+   "chg_3m": -34.5,
+   "chg_1y": 21.7,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 30.5,
+   "rev_yoy_3m": 45.2,
+   "rev_yoy_prev3m": 21.6,
+   "gm_q": "2026Q3",
+   "gm_last": 36.6,
+   "gm_prev2": 36.3,
+   "om_last": 22,
+   "nm_last": 17.4,
+   "per": 29.8,
+   "per_pct": 45,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3163": {
+   "id": "3163",
+   "name": "波若威",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 415.5,
+   "chg_1d": -5.8,
+   "chg_1w": 16.9,
+   "chg_1m": -3.3,
+   "chg_3m": -45.4,
+   "chg_1y": 88.4,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 11.4,
+   "rev_yoy_3m": 16.2,
+   "rev_yoy_prev3m": 15.7,
+   "gm_q": "2026Q3",
+   "gm_last": 15,
+   "gm_prev2": 17,
+   "om_last": 2.1,
+   "nm_last": 20.4,
+   "per": 59.59,
+   "per_pct": 74,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "3189": {
+   "id": "3189",
+   "name": "景碩",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 577,
+   "chg_1d": -6.9,
+   "chg_1w": 9.3,
+   "chg_1m": -22,
+   "chg_3m": -34,
+   "chg_1y": 347.3,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 49,
+   "rev_yoy_3m": 44.7,
+   "rev_yoy_prev3m": 33.7,
+   "gm_q": "2026Q3",
+   "gm_last": 33.9,
+   "gm_prev2": 23.6,
+   "om_last": 22.1,
+   "nm_last": 19,
+   "per": 66.81,
+   "per_pct": 47,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3231": {
+   "id": "3231",
+   "name": "緯創",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 164,
+   "chg_1d": -1.8,
+   "chg_1w": 1.2,
+   "chg_1m": -2.7,
+   "chg_3m": -9.9,
+   "chg_1y": 18,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 117.6,
+   "rev_yoy_3m": 123.8,
+   "rev_yoy_prev3m": 51.3,
+   "gm_q": "2026Q3",
+   "gm_last": 5.9,
+   "gm_prev2": 5.5,
+   "om_last": 4.2,
+   "nm_last": 2.8,
+   "per": 11.02,
+   "per_pct": 22,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "3324": {
+   "id": "3324",
+   "name": "雙鴻",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 920,
+   "chg_1d": -6.4,
+   "chg_1w": 14.9,
+   "chg_1m": -21.4,
+   "chg_3m": -33.1,
+   "chg_1y": 4.4,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 44.7,
+   "rev_yoy_3m": 45,
+   "rev_yoy_prev3m": 90.9,
+   "gm_q": "2026Q3",
+   "gm_last": 25.6,
+   "gm_prev2": 29,
+   "om_last": 13.9,
+   "nm_last": 11.1,
+   "per": 22.09,
+   "per_pct": 35,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3363": {
+   "id": "3363",
+   "name": "上詮",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 303,
+   "chg_1d": -5.9,
+   "chg_1w": 16.3,
+   "chg_1m": -24.3,
+   "chg_3m": -61.5,
+   "chg_1y": -8.6,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 70.4,
+   "rev_yoy_3m": 37.3,
+   "rev_yoy_prev3m": -9.5,
+   "gm_q": "2026Q3",
+   "gm_last": 10.6,
+   "gm_prev2": 1.1,
+   "om_last": -4.3,
+   "nm_last": -1.2,
+   "per": 5331.25,
+   "per_pct": 90,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "3443": {
+   "id": "3443",
+   "name": "創意",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 6730,
+   "chg_1d": 1.7,
+   "chg_1w": 32.2,
+   "chg_1m": 5.1,
+   "chg_3m": 12.3,
+   "chg_1y": 263.8,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 127,
+   "rev_yoy_3m": 111.9,
+   "rev_yoy_prev3m": 131.4,
+   "gm_q": "2026Q3",
+   "gm_last": 20.6,
+   "gm_prev2": 24.4,
+   "om_last": 13.6,
+   "nm_last": 12.1,
+   "per": 133.74,
+   "per_pct": 91,
+   "score": 0,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "down",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "3529": {
+   "id": "3529",
+   "name": "力旺",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 2595,
+   "chg_1d": 10,
+   "chg_1w": 39.1,
+   "chg_1m": 28.1,
+   "chg_3m": -1.7,
+   "chg_1y": 41.4,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 16.6,
+   "rev_yoy_3m": 24.3,
+   "rev_yoy_prev3m": 27.6,
+   "gm_q": "2026Q3",
+   "gm_last": 100,
+   "gm_prev2": 100,
+   "om_last": 63.2,
+   "nm_last": 55.1,
+   "per": 74.12,
+   "per_pct": 12,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "flat",
+    "valuation": "cheap",
+    "trend": "up"
+   }
+  },
+  "3533": {
+   "id": "3533",
+   "name": "嘉澤",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1640,
+   "chg_1d": -5.7,
+   "chg_1w": 5.1,
+   "chg_1m": -1.2,
+   "chg_3m": -6,
+   "chg_1y": 42,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 12.5,
+   "rev_yoy_3m": 16.1,
+   "rev_yoy_prev3m": 15,
+   "gm_q": "2026Q3",
+   "gm_last": 44.8,
+   "gm_prev2": 47.5,
+   "om_last": 22.9,
+   "nm_last": 19.4,
+   "per": 20.9,
+   "per_pct": 56,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3583": {
+   "id": "3583",
+   "name": "辛耘",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 467,
+   "chg_1d": -2.7,
+   "chg_1w": 15.5,
+   "chg_1m": 0.4,
+   "chg_3m": -39.6,
+   "chg_1y": 54.6,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 25.5,
+   "rev_yoy_3m": 15.5,
+   "rev_yoy_prev3m": 1.8,
+   "gm_q": "2026Q3",
+   "gm_last": 41.3,
+   "gm_prev2": 37,
+   "om_last": 16.6,
+   "nm_last": 14.6,
+   "per": 26.68,
+   "per_pct": 46,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3653": {
+   "id": "3653",
+   "name": "健策",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 5100,
+   "chg_1d": -5.8,
+   "chg_1w": 4.4,
+   "chg_1m": -12.1,
+   "chg_3m": -13.3,
+   "chg_1y": 100.4,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 80.7,
+   "rev_yoy_3m": 83.9,
+   "rev_yoy_prev3m": 62.1,
+   "gm_q": "2026Q3",
+   "gm_last": 50,
+   "gm_prev2": 44.3,
+   "om_last": 37.4,
+   "nm_last": 30.5,
+   "per": 93.42,
+   "per_pct": 87,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "3661": {
+   "id": "3661",
+   "name": "世芯-KY",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 4220,
+   "chg_1d": 0.5,
+   "chg_1w": 17.4,
+   "chg_1m": 42.6,
+   "chg_3m": -1.3,
+   "chg_1y": 41.1,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 515.8,
+   "rev_yoy_3m": 428.5,
+   "rev_yoy_prev3m": 54.6,
+   "gm_q": "2026Q3",
+   "gm_last": 18,
+   "gm_prev2": 42.5,
+   "om_last": 13.9,
+   "nm_last": 12.5,
+   "per": 46.71,
+   "per_pct": 49,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "up"
+   }
+  },
+  "3665": {
+   "id": "3665",
+   "name": "貿聯-KY",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1665,
+   "chg_1d": -7,
+   "chg_1w": -0.9,
+   "chg_1m": 13.3,
+   "chg_3m": -28.1,
+   "chg_1y": -0.9,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 80,
+   "rev_yoy_3m": 57.7,
+   "rev_yoy_prev3m": 54.9,
+   "gm_q": "2026Q3",
+   "gm_last": 32.5,
+   "gm_prev2": 29.8,
+   "om_last": 20.5,
+   "nm_last": 15.4,
+   "per": 29.07,
+   "per_pct": 66,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "3711": {
+   "id": "3711",
+   "name": "日月光投控",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 579,
+   "chg_1d": -1.5,
+   "chg_1w": 12.6,
+   "chg_1m": 1.2,
+   "chg_3m": -5.1,
+   "chg_1y": 177,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 47.1,
+   "rev_yoy_3m": 46.1,
+   "rev_yoy_prev3m": 34.9,
+   "gm_q": "2026Q3",
+   "gm_last": 22.1,
+   "gm_prev2": 20.6,
+   "om_last": 13.6,
+   "nm_last": 11.4,
+   "per": 33.75,
+   "per_pct": 83,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "4919": {
+   "id": "4919",
+   "name": "新唐",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 107.5,
+   "chg_1d": 7,
+   "chg_1w": 22.2,
+   "chg_1m": 10,
+   "chg_3m": -13.3,
+   "chg_1y": 112.9,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 17.7,
+   "rev_yoy_3m": 11.5,
+   "rev_yoy_prev3m": 3.7,
+   "gm_q": "2026Q3",
+   "gm_last": 37.4,
+   "gm_prev2": 38.6,
+   "om_last": -6.5,
+   "nm_last": -7.1,
+   "per": 931.43,
+   "per_pct": 93,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "rich",
+    "trend": "down"
+   }
+  },
+  "4979": {
+   "id": "4979",
+   "name": "華星光",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 338.5,
+   "chg_1d": 1.3,
+   "chg_1w": 25.6,
+   "chg_1m": -2.3,
+   "chg_3m": -43.6,
+   "chg_1y": 76.3,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 75.4,
+   "rev_yoy_3m": 70.2,
+   "rev_yoy_prev3m": 26.6,
+   "gm_q": "2026Q3",
+   "gm_last": 27.2,
+   "gm_prev2": 23.9,
+   "om_last": 23.2,
+   "nm_last": 20,
+   "per": 48.76,
+   "per_pct": 44,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "5274": {
+   "id": "5274",
+   "name": "信驊",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 12135,
+   "chg_1d": 5.3,
+   "chg_1w": 26.4,
+   "chg_1m": -4,
+   "chg_3m": -29.1,
+   "chg_1y": 99.8,
+   "above_ma60": false,
+   "rev_month": "2026-11",
+   "rev_yoy_last": 150.7,
+   "rev_yoy_3m": 143.1,
+   "rev_yoy_prev3m": 94.5,
+   "gm_q": "2026Q3",
+   "gm_last": 69.5,
+   "gm_prev2": 70.6,
+   "om_last": 52.2,
+   "nm_last": 41.9,
+   "per": 74.25,
+   "per_pct": 53,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "6187": {
+   "id": "6187",
+   "name": "萬潤",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 810,
+   "chg_1d": -5.5,
+   "chg_1w": 16.9,
+   "chg_1m": -15.5,
+   "chg_3m": -41.1,
+   "chg_1y": 148.5,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 217.7,
+   "rev_yoy_3m": 143.3,
+   "rev_yoy_prev3m": 68.1,
+   "gm_q": "2026Q3",
+   "gm_last": 48.5,
+   "gm_prev2": 53.3,
+   "om_last": 32.9,
+   "nm_last": 24.4,
+   "per": 36.62,
+   "per_pct": 55,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "6213": {
+   "id": "6213",
+   "name": "聯茂",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 586,
+   "chg_1d": 3.4,
+   "chg_1w": 40.9,
+   "chg_1m": 6.4,
+   "chg_3m": 6.5,
+   "chg_1y": 486,
+   "above_ma60": false,
+   "rev_month": "2026-11",
+   "rev_yoy_last": 113.2,
+   "rev_yoy_3m": 114.5,
+   "rev_yoy_prev3m": 80.9,
+   "gm_q": "2026Q3",
+   "gm_last": 34.3,
+   "gm_prev2": 16.7,
+   "om_last": 27.8,
+   "nm_last": 19.6,
+   "per": 40.59,
+   "per_pct": 69,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "6214": {
+   "id": "6214",
+   "name": "精誠",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 188.5,
+   "chg_1d": 3,
+   "chg_1w": 10.6,
+   "chg_1m": 6.8,
+   "chg_3m": 3.3,
+   "chg_1y": 59.7,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 11.6,
+   "rev_yoy_3m": 43.1,
+   "rev_yoy_prev3m": 51.5,
+   "gm_q": "2026Q3",
+   "gm_last": 15.1,
+   "gm_prev2": 18.8,
+   "om_last": 2.8,
+   "nm_last": 2,
+   "per": 19.1,
+   "per_pct": 69,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "up"
+   }
+  },
+  "6274": {
+   "id": "6274",
+   "name": "台燿",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 828,
+   "chg_1d": -3.9,
+   "chg_1w": 9.1,
+   "chg_1m": -17.6,
+   "chg_3m": -42.9,
+   "chg_1y": 111,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 127,
+   "rev_yoy_3m": 124.8,
+   "rev_yoy_prev3m": 119.2,
+   "gm_q": "2026Q3",
+   "gm_last": 36.9,
+   "gm_prev2": 27.4,
+   "om_last": 31,
+   "nm_last": 21.5,
+   "per": 30.22,
+   "per_pct": 53,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "6640": {
+   "id": "6640",
+   "name": "均華",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 783,
+   "chg_1d": -1.8,
+   "chg_1w": 19,
+   "chg_1m": 2.8,
+   "chg_3m": -30.1,
+   "chg_1y": 49.4,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 280.1,
+   "rev_yoy_3m": 128.7,
+   "rev_yoy_prev3m": 74.3,
+   "gm_q": "2026Q3",
+   "gm_last": 41,
+   "gm_prev2": 43.1,
+   "om_last": 20.7,
+   "nm_last": 16.3,
+   "per": 36.34,
+   "per_pct": 45,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "6669": {
+   "id": "6669",
+   "name": "緯穎",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 1550,
+   "chg_1d": -5.5,
+   "chg_1w": -7.2,
+   "chg_1m": -6.1,
+   "chg_3m": -80.1,
+   "chg_1y": -62.1,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 80.9,
+   "rev_yoy_3m": 77.1,
+   "rev_yoy_prev3m": 29.1,
+   "gm_q": "2026Q3",
+   "gm_last": 8.9,
+   "gm_prev2": 8.4,
+   "om_last": 7.5,
+   "nm_last": 5.4,
+   "per": 13.67,
+   "per_pct": 23,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "flat",
+    "valuation": "cheap",
+    "trend": "down"
+   }
+  },
+  "6690": {
+   "id": "6690",
+   "name": "安碁資訊",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 280.5,
+   "chg_1d": 10,
+   "chg_1w": 46.1,
+   "chg_1m": 54.1,
+   "chg_3m": 71,
+   "chg_1y": 74.2,
+   "above_ma60": true,
+   "rev_month": "2026-11",
+   "rev_yoy_last": 25.8,
+   "rev_yoy_3m": 14.3,
+   "rev_yoy_prev3m": 8.1,
+   "gm_q": "2026Q3",
+   "gm_last": 42.2,
+   "gm_prev2": 39,
+   "om_last": 16.3,
+   "nm_last": 13.4,
+   "per": 22.59,
+   "per_pct": 71,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "rich",
+    "trend": "up"
+   }
+  },
+  "6752": {
+   "id": "6752",
+   "name": "叡揚",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 102.5,
+   "chg_1d": 5.8,
+   "chg_1w": 25.6,
+   "chg_1m": 10.5,
+   "chg_3m": 5.7,
+   "chg_1y": -13.1,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 0.1,
+   "rev_yoy_3m": 8.3,
+   "rev_yoy_prev3m": 7.3,
+   "gm_q": "2026Q3",
+   "gm_last": 50.5,
+   "gm_prev2": 46.9,
+   "om_last": 16.4,
+   "nm_last": 14.1,
+   "per": 13.53,
+   "per_pct": 29,
+   "score": 4,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "cheap",
+    "trend": "up"
+   }
+  },
+  "7765": {
+   "id": "7765",
+   "name": "中華資安",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 405.5,
+   "chg_1d": 9.9,
+   "chg_1w": 39.1,
+   "chg_1m": 73.3,
+   "chg_3m": 81.4,
+   "chg_1y": 50.7,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 32.2,
+   "rev_yoy_3m": 22.3,
+   "rev_yoy_prev3m": 6.3,
+   "gm_q": "2026Q3",
+   "gm_last": 43.2,
+   "gm_prev2": 45.9,
+   "om_last": 21.7,
+   "nm_last": 18.8,
+   "per": 31.57,
+   "per_pct": 100,
+   "score": 2,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "down",
+    "valuation": "rich",
+    "trend": "up"
+   }
+  },
+  "7823": {
+   "id": "7823",
+   "name": "奧義賽博-KY創",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 80.8,
+   "chg_1d": 9.9,
+   "chg_1w": 31.4,
+   "chg_1m": 3.7,
+   "chg_3m": -3.6,
+   "chg_1y": -45.4,
+   "above_ma60": true,
+   "rev_month": "2026-10",
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": "2026Q3",
+   "gm_last": 78.9,
+   "gm_prev2": 84.8,
+   "om_last": -29.2,
+   "nm_last": -20.3,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 2,
+   "signals": {
+    "margin": "down",
+    "trend": "up"
+   }
+  },
+  "7974": {
+   "id": "7974",
+   "name": "數聯資安",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 196.5,
+   "chg_1d": 29.7,
+   "chg_1w": null,
+   "chg_1m": null,
+   "chg_3m": null,
+   "chg_1y": 45,
+   "above_ma60": null,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": "2026Q2",
+   "gm_last": 35.5,
+   "gm_prev2": null,
+   "om_last": 10.1,
+   "nm_last": 9.1,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 0,
+   "signals": {}
+  },
+  "8046": {
+   "id": "8046",
+   "name": "南電",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 750,
+   "chg_1d": -4.7,
+   "chg_1w": 5.2,
+   "chg_1m": -22.8,
+   "chg_3m": -38.8,
+   "chg_1y": 200,
+   "above_ma60": false,
+   "rev_month": "2026-11",
+   "rev_yoy_last": 89.2,
+   "rev_yoy_3m": 72.2,
+   "rev_yoy_prev3m": 46.9,
+   "gm_q": "2026Q3",
+   "gm_last": 29.3,
+   "gm_prev2": 20.3,
+   "om_last": 26.4,
+   "nm_last": 20.1,
+   "per": 63.01,
+   "per_pct": 59,
+   "score": 3,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "up",
+    "margin": "up",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "8210": {
+   "id": "8210",
+   "name": "勤誠",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 494,
+   "chg_1d": -3.5,
+   "chg_1w": 4.2,
+   "chg_1m": -17.1,
+   "chg_3m": -50.1,
+   "chg_1y": -44.7,
+   "above_ma60": false,
+   "rev_month": "2026-10",
+   "rev_yoy_last": 15.8,
+   "rev_yoy_3m": 23.4,
+   "rev_yoy_prev3m": 58.9,
+   "gm_q": "2026Q3",
+   "gm_last": 25.8,
+   "gm_prev2": 32.7,
+   "om_last": 18.6,
+   "nm_last": 13.9,
+   "per": 13.42,
+   "per_pct": 31,
+   "score": 1,
+   "scoreOf": 4,
+   "signals": {
+    "momentum": "flat",
+    "margin": "down",
+    "valuation": "fair",
+    "trend": "down"
+   }
+  },
+  "NVDA": {
+   "id": "NVDA",
+   "name": "輝達",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 150.57,
+   "chg_1d": -0.8,
+   "chg_1w": 0.9,
+   "chg_1m": -27.2,
+   "chg_3m": -34.1,
+   "chg_1y": -17.9,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "AMD": {
+   "id": "AMD",
+   "name": "超微",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 490.43,
+   "chg_1d": 7.1,
+   "chg_1w": 20.8,
+   "chg_1m": 1.3,
+   "chg_3m": 7.5,
+   "chg_1y": 127.1,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "AVGO": {
+   "id": "AVGO",
+   "name": "博通",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 344.08,
+   "chg_1d": 1.1,
+   "chg_1w": 14.4,
+   "chg_1m": 3.6,
+   "chg_3m": -3.7,
+   "chg_1y": -9.7,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "MU": {
+   "id": "MU",
+   "name": "美光",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 761.1,
+   "chg_1d": 5.8,
+   "chg_1w": 26.6,
+   "chg_1m": -11,
+   "chg_3m": -20.6,
+   "chg_1y": 235.8,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "MSFT": {
+   "id": "MSFT",
+   "name": "微軟",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 467.11,
+   "chg_1d": -2,
+   "chg_1w": -4.7,
+   "chg_1m": -10.3,
+   "chg_3m": -8.4,
+   "chg_1y": -2.9,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "GOOGL": {
+   "id": "GOOGL",
+   "name": "Alphabet",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 291.71,
+   "chg_1d": 0,
+   "chg_1w": 6.8,
+   "chg_1m": 4.2,
+   "chg_3m": -14.8,
+   "chg_1y": -8.2,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "AMZN": {
+   "id": "AMZN",
+   "name": "亞馬遜",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 258.78,
+   "chg_1d": -1.4,
+   "chg_1w": 5.9,
+   "chg_1m": 3.2,
+   "chg_3m": 0,
+   "chg_1y": 13,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "META": {
+   "id": "META",
+   "name": "Meta",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 627.51,
+   "chg_1d": -2.9,
+   "chg_1w": 2.9,
+   "chg_1m": 1,
+   "chg_3m": 2.8,
+   "chg_1y": -5.1,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "IBM": {
+   "id": "IBM",
+   "name": "IBM",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 274.67,
+   "chg_1d": 8.7,
+   "chg_1w": 12.8,
+   "chg_1m": 9.9,
+   "chg_3m": 17,
+   "chg_1y": -10.8,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "HON": {
+   "id": "HON",
+   "name": "漢威聯合",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 237.32,
+   "chg_1d": 0.4,
+   "chg_1w": 5.4,
+   "chg_1m": 5.9,
+   "chg_3m": 14.3,
+   "chg_1y": 17.7,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "IONQ": {
+   "id": "IONQ",
+   "name": "IonQ",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 34.64,
+   "chg_1d": 20.3,
+   "chg_1w": 47.2,
+   "chg_1m": 15.5,
+   "chg_3m": -11.2,
+   "chg_1y": -36.7,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "RGTI": {
+   "id": "RGTI",
+   "name": "Rigetti",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 12.03,
+   "chg_1d": 16.1,
+   "chg_1w": 53.2,
+   "chg_1m": 8.5,
+   "chg_3m": -20.8,
+   "chg_1y": -60,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "QBTS": {
+   "id": "QBTS",
+   "name": "D-Wave",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 10.64,
+   "chg_1d": 13.4,
+   "chg_1w": 52,
+   "chg_1m": 2.6,
+   "chg_3m": -36.7,
+   "chg_1y": -63,
+   "above_ma60": false,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 0,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "down"
+   }
+  },
+  "LSCC": {
+   "id": "LSCC",
+   "name": "萊迪思",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 143.97,
+   "chg_1d": 18.1,
+   "chg_1w": 46.6,
+   "chg_1m": 35.9,
+   "chg_3m": 26.7,
+   "chg_1y": 89.9,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "LAES": {
+   "id": "LAES",
+   "name": "SEALSQ",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 3.53,
+   "chg_1d": 17.3,
+   "chg_1w": 229.9,
+   "chg_1m": 157.7,
+   "chg_3m": 47.1,
+   "chg_1y": -30.5,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "NET": {
+   "id": "NET",
+   "name": "Cloudflare",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 373.65,
+   "chg_1d": 13.2,
+   "chg_1w": 31.9,
+   "chg_1m": 36.6,
+   "chg_3m": 31.3,
+   "chg_1y": 83,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "CRWD": {
+   "id": "CRWD",
+   "name": "CrowdStrike",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 271.62,
+   "chg_1d": 13.5,
+   "chg_1w": 29.8,
+   "chg_1m": 11,
+   "chg_3m": 26.4,
+   "chg_1y": 111.7,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "S": {
+   "id": "S",
+   "name": "SentinelOne",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 26.58,
+   "chg_1d": 3.7,
+   "chg_1w": 10.3,
+   "chg_1m": 15,
+   "chg_3m": 34.2,
+   "chg_1y": 56.6,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "PANW": {
+   "id": "PANW",
+   "name": "Palo Alto Networks",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 461.91,
+   "chg_1d": 14.2,
+   "chg_1w": 29.7,
+   "chg_1m": 31.9,
+   "chg_3m": 39.2,
+   "chg_1y": 136.1,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "FTNT": {
+   "id": "FTNT",
+   "name": "Fortinet",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 164.58,
+   "chg_1d": 11.3,
+   "chg_1w": 21.9,
+   "chg_1m": 28.5,
+   "chg_3m": 5.3,
+   "chg_1y": 93.2,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "ZS": {
+   "id": "ZS",
+   "name": "Zscaler",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 302.75,
+   "chg_1d": 14.3,
+   "chg_1w": 31.1,
+   "chg_1m": 34.5,
+   "chg_3m": 70.3,
+   "chg_1y": 25.2,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "OKTA": {
+   "id": "OKTA",
+   "name": "Okta",
+   "market": "us",
+   "date": "2026-12-03",
+   "close": 232.17,
+   "chg_1d": 10.4,
+   "chg_1w": 15.1,
+   "chg_1m": 22.4,
+   "chg_3m": 36.2,
+   "chg_1y": 170.3,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  },
+  "00875": {
+   "id": "00875",
+   "name": "國泰網路資安 ETF",
+   "market": "tw",
+   "date": "2026-12-04",
+   "close": 68.85,
+   "chg_1d": 6.9,
+   "chg_1w": 12.2,
+   "chg_1m": 15.7,
+   "chg_3m": 24.7,
+   "chg_1y": 81.9,
+   "above_ma60": true,
+   "rev_month": null,
+   "rev_yoy_last": null,
+   "rev_yoy_3m": null,
+   "rev_yoy_prev3m": null,
+   "gm_q": null,
+   "gm_last": null,
+   "gm_prev2": null,
+   "om_last": null,
+   "nm_last": null,
+   "per": null,
+   "per_pct": null,
+   "score": 1,
+   "scoreOf": 1,
+   "signals": {
+    "trend": "up"
+   }
+  }
+ },
+ "industries": {
+  "ai-server": {
+   "segments": [
+    {
+     "id": "gpu-asic",
+     "name": "GPU / ASIC 設計",
+     "layer": "上游｜晶片與封裝",
+     "n": 5,
+     "chg_1d": 1.1,
+     "chg_1w": 17.4,
+     "chg_1m": 3.6,
+     "chg_3m": -1.3,
+     "chg_1y": 41.1,
+     "gm": 19.3,
+     "rev_yoy_3m": 270.2,
+     "revYoy": [
+      [
+       "2024-11",
+       21.9
+      ],
+      [
+       "2024-12",
+       25.1
+      ],
+      [
+       "2025-01",
+       7
+      ],
+      [
+       "2025-02",
+       15
+      ],
+      [
+       "2025-03",
+       12.6
+      ],
+      [
+       "2025-04",
+       -11.4
+      ],
+      [
+       "2025-05",
+       -23.9
+      ],
+      [
+       "2025-06",
+       -25.2
+      ],
+      [
+       "2025-07",
+       -34.5
+      ],
+      [
+       "2025-08",
+       -3.7
+      ],
+      [
+       "2025-09",
+       18.3
+      ],
+      [
+       "2025-10",
+       45.1
+      ],
+      [
+       "2025-11",
+       26.4
+      ],
+      [
+       "2025-12",
+       3.2
+      ],
+      [
+       "2026-01",
+       25.8
+      ],
+      [
+       "2026-02",
+       -8.5
+      ],
+      [
+       "2026-03",
+       -6.6
+      ],
+      [
+       "2026-04",
+       62.3
+      ],
+      [
+       "2026-05",
+       49.3
+      ],
+      [
+       "2026-06",
+       59.6
+      ],
+      [
+       "2026-07",
+       170.1
+      ],
+      [
+       "2026-08",
+       192.3
+      ],
+      [
+       "2026-09",
+       296.9
+      ],
+      [
+       "2026-10",
+       321.4
+      ]
+     ]
+    },
+    {
+     "id": "foundry",
+     "name": "晶圓代工",
+     "layer": "上游｜晶片與封裝",
+     "n": 1,
+     "chg_1d": -2.4,
+     "chg_1w": 3.7,
+     "chg_1m": 0.9,
+     "chg_3m": -7.4,
+     "chg_1y": 63.2,
+     "gm": 66.4,
+     "rev_yoy_3m": 55.9,
+     "revYoy": [
+      [
+       "2024-11",
+       34
+      ],
+      [
+       "2024-12",
+       57.8
+      ],
+      [
+       "2025-01",
+       35.9
+      ],
+      [
+       "2025-02",
+       43.1
+      ],
+      [
+       "2025-03",
+       46.5
+      ],
+      [
+       "2025-04",
+       48.1
+      ],
+      [
+       "2025-05",
+       39.6
+      ],
+      [
+       "2025-06",
+       26.9
+      ],
+      [
+       "2025-07",
+       25.8
+      ],
+      [
+       "2025-08",
+       33.8
+      ],
+      [
+       "2025-09",
+       31.4
+      ],
+      [
+       "2025-10",
+       16.9
+      ],
+      [
+       "2025-11",
+       24.5
+      ],
+      [
+       "2025-12",
+       20.4
+      ],
+      [
+       "2026-01",
+       36.8
+      ],
+      [
+       "2026-02",
+       22.2
+      ],
+      [
+       "2026-03",
+       45.2
+      ],
+      [
+       "2026-04",
+       17.5
+      ],
+      [
+       "2026-05",
+       30.1
+      ],
+      [
+       "2026-06",
+       67.9
+      ],
+      [
+       "2026-07",
+       44.7
+      ],
+      [
+       "2026-08",
+       53.3
+      ],
+      [
+       "2026-09",
+       54.6
+      ],
+      [
+       "2026-10",
+       59.7
+      ]
+     ]
+    },
+    {
+     "id": "adv-pkg",
+     "name": "先進封裝 CoWoS",
+     "layer": "上游｜晶片與封裝",
+     "n": 2,
+     "chg_1d": -1.9,
+     "chg_1w": 8.2,
+     "chg_1m": 1.1,
+     "chg_3m": -6.3,
+     "chg_1y": 120.1,
+     "gm": 44.3,
+     "rev_yoy_3m": 51,
+     "revYoy": [
+      [
+       "2024-11",
+       15.6
+      ],
+      [
+       "2024-12",
+       31.9
+      ],
+      [
+       "2025-01",
+       20.1
+      ],
+      [
+       "2025-02",
+       28.1
+      ],
+      [
+       "2025-03",
+       32.1
+      ],
+      [
+       "2025-04",
+       31
+      ],
+      [
+       "2025-05",
+       21.4
+      ],
+      [
+       "2025-06",
+       16.2
+      ],
+      [
+       "2025-07",
+       12.8
+      ],
+      [
+       "2025-08",
+       20.3
+      ],
+      [
+       "2025-09",
+       20.2
+      ],
+      [
+       "2025-10",
+       11.8
+      ],
+      [
+       "2025-11",
+       17.8
+      ],
+      [
+       "2025-12",
+       15.8
+      ],
+      [
+       "2026-01",
+       29
+      ],
+      [
+       "2026-02",
+       19.1
+      ],
+      [
+       "2026-03",
+       29.9
+      ],
+      [
+       "2026-04",
+       18.4
+      ],
+      [
+       "2026-05",
+       29.4
+      ],
+      [
+       "2026-06",
+       50.4
+      ],
+      [
+       "2026-07",
+       44
+      ],
+      [
+       "2026-08",
+       49.5
+      ],
+      [
+       "2026-09",
+       50
+      ],
+      [
+       "2026-10",
+       53.4
+      ]
+     ]
+    },
+    {
+     "id": "pkg-equip",
+     "name": "先進封裝設備",
+     "layer": "上游｜晶片與封裝",
+     "n": 4,
+     "chg_1d": -4.1,
+     "chg_1w": 16.2,
+     "chg_1m": 1.6,
+     "chg_3m": -37,
+     "chg_1y": 52,
+     "gm": 41.1,
+     "rev_yoy_3m": 86.9,
+     "revYoy": [
+      [
+       "2024-11",
+       109.8
+      ],
+      [
+       "2024-12",
+       49.5
+      ],
+      [
+       "2025-01",
+       18.4
+      ],
+      [
+       "2025-02",
+       40
+      ],
+      [
+       "2025-03",
+       37.1
+      ],
+      [
+       "2025-04",
+       32
+      ],
+      [
+       "2025-05",
+       49.7
+      ],
+      [
+       "2025-06",
+       47.4
+      ],
+      [
+       "2025-07",
+       16.5
+      ],
+      [
+       "2025-08",
+       24
+      ],
+      [
+       "2025-09",
+       27.9
+      ],
+      [
+       "2025-10",
+       -20.1
+      ],
+      [
+       "2025-11",
+       -12
+      ],
+      [
+       "2025-12",
+       29.9
+      ],
+      [
+       "2026-01",
+       28.2
+      ],
+      [
+       "2026-02",
+       33.8
+      ],
+      [
+       "2026-03",
+       12.9
+      ],
+      [
+       "2026-04",
+       18.5
+      ],
+      [
+       "2026-05",
+       4.3
+      ],
+      [
+       "2026-06",
+       7.8
+      ],
+      [
+       "2026-07",
+       57.9
+      ],
+      [
+       "2026-08",
+       31
+      ],
+      [
+       "2026-09",
+       74.5
+      ],
+      [
+       "2026-10",
+       124.1
+      ]
+     ]
+    },
+    {
+     "id": "hbm",
+     "name": "HBM 高頻寬記憶體",
+     "layer": "上游｜晶片與封裝",
+     "n": 1,
+     "chg_1d": 5.8,
+     "chg_1w": 26.6,
+     "chg_1m": -11,
+     "chg_3m": -20.6,
+     "chg_1y": 235.8,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "bmc",
+     "name": "BMC 遠端管理晶片",
+     "layer": "上游｜晶片與封裝",
+     "n": 1,
+     "chg_1d": 5.3,
+     "chg_1w": 26.4,
+     "chg_1m": -4,
+     "chg_3m": -29.1,
+     "chg_1y": 99.8,
+     "gm": 69.5,
+     "rev_yoy_3m": 143.1,
+     "revYoy": [
+      [
+       "2024-12",
+       131.3
+      ],
+      [
+       "2025-01",
+       93.4
+      ],
+      [
+       "2025-02",
+       108.6
+      ],
+      [
+       "2025-03",
+       110.3
+      ],
+      [
+       "2025-04",
+       69.4
+      ],
+      [
+       "2025-05",
+       74.5
+      ],
+      [
+       "2025-06",
+       55
+      ],
+      [
+       "2025-07",
+       28.3
+      ],
+      [
+       "2025-08",
+       9.9
+      ],
+      [
+       "2025-09",
+       15
+      ],
+      [
+       "2025-10",
+       6.5
+      ],
+      [
+       "2025-11",
+       23.4
+      ],
+      [
+       "2025-12",
+       18.4
+      ],
+      [
+       "2026-01",
+       28.5
+      ],
+      [
+       "2026-02",
+       65.9
+      ],
+      [
+       "2026-03",
+       63.6
+      ],
+      [
+       "2026-04",
+       81.6
+      ],
+      [
+       "2026-05",
+       68.7
+      ],
+      [
+       "2026-06",
+       67.5
+      ],
+      [
+       "2026-07",
+       97.6
+      ],
+      [
+       "2026-08",
+       118.4
+      ],
+      [
+       "2026-09",
+       100.9
+      ],
+      [
+       "2026-10",
+       177.8
+      ],
+      [
+       "2026-11",
+       150.7
+      ]
+     ]
+    },
+    {
+     "id": "abf",
+     "name": "ABF 載板",
+     "layer": "上游｜材料與電路板",
+     "n": 3,
+     "chg_1d": -4.7,
+     "chg_1w": 9.3,
+     "chg_1m": -22,
+     "chg_3m": -34,
+     "chg_1y": 347.3,
+     "gm": 29.3,
+     "rev_yoy_3m": 62.9,
+     "revYoy": [
+      [
+       "2024-12",
+       13.8
+      ],
+      [
+       "2025-01",
+       2.9
+      ],
+      [
+       "2025-02",
+       30.2
+      ],
+      [
+       "2025-03",
+       19.2
+      ],
+      [
+       "2025-04",
+       19.3
+      ],
+      [
+       "2025-05",
+       21.1
+      ],
+      [
+       "2025-06",
+       23.2
+      ],
+      [
+       "2025-07",
+       15.8
+      ],
+      [
+       "2025-08",
+       19.7
+      ],
+      [
+       "2025-09",
+       19.2
+      ],
+      [
+       "2025-10",
+       39.8
+      ],
+      [
+       "2025-11",
+       37.1
+      ],
+      [
+       "2025-12",
+       26.9
+      ],
+      [
+       "2026-01",
+       45
+      ],
+      [
+       "2026-02",
+       12.8
+      ],
+      [
+       "2026-03",
+       25.1
+      ],
+      [
+       "2026-04",
+       27.6
+      ],
+      [
+       "2026-05",
+       33
+      ],
+      [
+       "2026-06",
+       36.3
+      ],
+      [
+       "2026-07",
+       43.7
+      ],
+      [
+       "2026-08",
+       40.6
+      ],
+      [
+       "2026-09",
+       57.8
+      ],
+      [
+       "2026-10",
+       67.6
+      ],
+      [
+       "2026-11",
+       89.2
+      ]
+     ]
+    },
+    {
+     "id": "ccl",
+     "name": "CCL 銅箔基板",
+     "layer": "上游｜材料與電路板",
+     "n": 3,
+     "chg_1d": -2.7,
+     "chg_1w": 24,
+     "chg_1m": 6.4,
+     "chg_3m": -20.7,
+     "chg_1y": 241.2,
+     "gm": 36.9,
+     "rev_yoy_3m": 124.8,
+     "revYoy": [
+      [
+       "2024-12",
+       40.8
+      ],
+      [
+       "2025-01",
+       35
+      ],
+      [
+       "2025-02",
+       81.6
+      ],
+      [
+       "2025-03",
+       39
+      ],
+      [
+       "2025-04",
+       34.7
+      ],
+      [
+       "2025-05",
+       10.8
+      ],
+      [
+       "2025-06",
+       21.3
+      ],
+      [
+       "2025-07",
+       24.6
+      ],
+      [
+       "2025-08",
+       15
+      ],
+      [
+       "2025-09",
+       25.6
+      ],
+      [
+       "2025-10",
+       38.8
+      ],
+      [
+       "2025-11",
+       28.3
+      ],
+      [
+       "2025-12",
+       35.8
+      ],
+      [
+       "2026-01",
+       55.5
+      ],
+      [
+       "2026-02",
+       27.3
+      ],
+      [
+       "2026-03",
+       56.6
+      ],
+      [
+       "2026-04",
+       93.6
+      ],
+      [
+       "2026-05",
+       114.6
+      ],
+      [
+       "2026-06",
+       107.7
+      ],
+      [
+       "2026-07",
+       121.5
+      ],
+      [
+       "2026-08",
+       129.8
+      ],
+      [
+       "2026-09",
+       114.8
+      ],
+      [
+       "2026-10",
+       127
+      ],
+      [
+       "2026-11",
+       169.7
+      ]
+     ]
+    },
+    {
+     "id": "pcb",
+     "name": "PCB 印刷電路板",
+     "layer": "上游｜材料與電路板",
+     "n": 2,
+     "chg_1d": -6.7,
+     "chg_1w": 0,
+     "chg_1m": 8.7,
+     "chg_3m": -13.4,
+     "chg_1y": 64.6,
+     "gm": 36.8,
+     "rev_yoy_3m": 66.3,
+     "revYoy": [
+      [
+       "2024-11",
+       8.4
+      ],
+      [
+       "2024-12",
+       29.3
+      ],
+      [
+       "2025-01",
+       0.4
+      ],
+      [
+       "2025-02",
+       40
+      ],
+      [
+       "2025-03",
+       33.3
+      ],
+      [
+       "2025-04",
+       36.5
+      ],
+      [
+       "2025-05",
+       27.4
+      ],
+      [
+       "2025-06",
+       26.7
+      ],
+      [
+       "2025-07",
+       33.3
+      ],
+      [
+       "2025-08",
+       34.4
+      ],
+      [
+       "2025-09",
+       49.1
+      ],
+      [
+       "2025-10",
+       47.5
+      ],
+      [
+       "2025-11",
+       40.9
+      ],
+      [
+       "2025-12",
+       29.3
+      ],
+      [
+       "2026-01",
+       49.8
+      ],
+      [
+       "2026-02",
+       32.3
+      ],
+      [
+       "2026-03",
+       43.8
+      ],
+      [
+       "2026-04",
+       43.6
+      ],
+      [
+       "2026-05",
+       67
+      ],
+      [
+       "2026-06",
+       60.1
+      ],
+      [
+       "2026-07",
+       67
+      ],
+      [
+       "2026-08",
+       71
+      ],
+      [
+       "2026-09",
+       54.5
+      ],
+      [
+       "2026-10",
+       73.3
+      ]
+     ]
+    },
+    {
+     "id": "cooling",
+     "name": "散熱（氣冷 → 液冷）",
+     "layer": "中游｜系統零組件",
+     "n": 4,
+     "chg_1d": -6,
+     "chg_1w": 3.7,
+     "chg_1m": -8.6,
+     "chg_3m": -23,
+     "chg_1y": 52.4,
+     "gm": 33.3,
+     "rev_yoy_3m": 44.8,
+     "revYoy": [
+      [
+       "2024-11",
+       24.8
+      ],
+      [
+       "2024-12",
+       36.6
+      ],
+      [
+       "2025-01",
+       13.7
+      ],
+      [
+       "2025-02",
+       77.8
+      ],
+      [
+       "2025-03",
+       59.6
+      ],
+      [
+       "2025-04",
+       65.8
+      ],
+      [
+       "2025-05",
+       32
+      ],
+      [
+       "2025-06",
+       38.8
+      ],
+      [
+       "2025-07",
+       34.5
+      ],
+      [
+       "2025-08",
+       36.2
+      ],
+      [
+       "2025-09",
+       52.7
+      ],
+      [
+       "2025-10",
+       51.3
+      ],
+      [
+       "2025-11",
+       48
+      ],
+      [
+       "2025-12",
+       68.8
+      ],
+      [
+       "2026-01",
+       79
+      ],
+      [
+       "2026-02",
+       34.6
+      ],
+      [
+       "2026-03",
+       57.1
+      ],
+      [
+       "2026-04",
+       33.9
+      ],
+      [
+       "2026-05",
+       49.2
+      ],
+      [
+       "2026-06",
+       59.9
+      ],
+      [
+       "2026-07",
+       74.2
+      ],
+      [
+       "2026-08",
+       60.8
+      ],
+      [
+       "2026-09",
+       34
+      ],
+      [
+       "2026-10",
+       39.5
+      ]
+     ]
+    },
+    {
+     "id": "power",
+     "name": "電源與備援電池",
+     "layer": "中游｜系統零組件",
+     "n": 2,
+     "chg_1d": -4,
+     "chg_1w": 9.1,
+     "chg_1m": 4.7,
+     "chg_3m": -31.6,
+     "chg_1y": 38,
+     "gm": 30,
+     "rev_yoy_3m": 26.4,
+     "revYoy": [
+      [
+       "2024-11",
+       5.1
+      ],
+      [
+       "2024-12",
+       15.4
+      ],
+      [
+       "2025-01",
+       18.8
+      ],
+      [
+       "2025-02",
+       37.5
+      ],
+      [
+       "2025-03",
+       30.7
+      ],
+      [
+       "2025-04",
+       24.1
+      ],
+      [
+       "2025-05",
+       19.6
+      ],
+      [
+       "2025-06",
+       18.6
+      ],
+      [
+       "2025-07",
+       14.5
+      ],
+      [
+       "2025-08",
+       28.3
+      ],
+      [
+       "2025-09",
+       42
+      ],
+      [
+       "2025-10",
+       35.3
+      ],
+      [
+       "2025-11",
+       25.9
+      ],
+      [
+       "2025-12",
+       25
+      ],
+      [
+       "2026-01",
+       24.5
+      ],
+      [
+       "2026-02",
+       24.2
+      ],
+      [
+       "2026-03",
+       30.5
+      ],
+      [
+       "2026-04",
+       34.2
+      ],
+      [
+       "2026-05",
+       36.7
+      ],
+      [
+       "2026-06",
+       46.2
+      ],
+      [
+       "2026-07",
+       42.7
+      ],
+      [
+       "2026-08",
+       30
+      ],
+      [
+       "2026-09",
+       18.4
+      ],
+      [
+       "2026-10",
+       31.1
+      ]
+     ]
+    },
+    {
+     "id": "rail-chassis",
+     "name": "滑軌與機殼",
+     "layer": "中游｜系統零組件",
+     "n": 2,
+     "chg_1d": -4.8,
+     "chg_1w": 3.4,
+     "chg_1m": -13.5,
+     "chg_3m": -49.5,
+     "chg_1y": 29.9,
+     "gm": 57,
+     "rev_yoy_3m": 133.7,
+     "revYoy": [
+      [
+       "2024-11",
+       16.7
+      ],
+      [
+       "2024-12",
+       32.3
+      ],
+      [
+       "2025-01",
+       44.4
+      ],
+      [
+       "2025-02",
+       141.8
+      ],
+      [
+       "2025-03",
+       70.3
+      ],
+      [
+       "2025-04",
+       86.7
+      ],
+      [
+       "2025-05",
+       53.7
+      ],
+      [
+       "2025-06",
+       42.9
+      ],
+      [
+       "2025-07",
+       37.3
+      ],
+      [
+       "2025-08",
+       50.8
+      ],
+      [
+       "2025-09",
+       65.9
+      ],
+      [
+       "2025-10",
+       76.7
+      ],
+      [
+       "2025-11",
+       66.1
+      ],
+      [
+       "2025-12",
+       61
+      ],
+      [
+       "2026-01",
+       90.5
+      ],
+      [
+       "2026-02",
+       40.4
+      ],
+      [
+       "2026-03",
+       41.8
+      ],
+      [
+       "2026-04",
+       41.8
+      ],
+      [
+       "2026-05",
+       104.7
+      ],
+      [
+       "2026-06",
+       159.3
+      ],
+      [
+       "2026-07",
+       198.5
+      ],
+      [
+       "2026-08",
+       192.4
+      ],
+      [
+       "2026-09",
+       105
+      ],
+      [
+       "2026-10",
+       103.5
+      ]
+     ]
+    },
+    {
+     "id": "connector",
+     "name": "高速連接器與線材",
+     "layer": "中游｜系統零組件",
+     "n": 2,
+     "chg_1d": -6.3,
+     "chg_1w": 2.1,
+     "chg_1m": 6.1,
+     "chg_3m": -17.1,
+     "chg_1y": 20.6,
+     "gm": 38.6,
+     "rev_yoy_3m": 36.9,
+     "revYoy": [
+      [
+       "2024-11",
+       19.6
+      ],
+      [
+       "2024-12",
+       29.7
+      ],
+      [
+       "2025-01",
+       17.4
+      ],
+      [
+       "2025-02",
+       43
+      ],
+      [
+       "2025-03",
+       28.3
+      ],
+      [
+       "2025-04",
+       27
+      ],
+      [
+       "2025-05",
+       14.8
+      ],
+      [
+       "2025-06",
+       17.6
+      ],
+      [
+       "2025-07",
+       15.8
+      ],
+      [
+       "2025-08",
+       12.4
+      ],
+      [
+       "2025-09",
+       25.1
+      ],
+      [
+       "2025-10",
+       18.5
+      ],
+      [
+       "2025-11",
+       18.8
+      ],
+      [
+       "2025-12",
+       36
+      ],
+      [
+       "2026-01",
+       32.9
+      ],
+      [
+       "2026-02",
+       16.4
+      ],
+      [
+       "2026-03",
+       22.8
+      ],
+      [
+       "2026-04",
+       16.9
+      ],
+      [
+       "2026-05",
+       25.1
+      ],
+      [
+       "2026-06",
+       40.5
+      ],
+      [
+       "2026-07",
+       39.1
+      ],
+      [
+       "2026-08",
+       36.8
+      ],
+      [
+       "2026-09",
+       27.7
+      ],
+      [
+       "2026-10",
+       46.3
+      ]
+     ]
+    },
+    {
+     "id": "optics",
+     "name": "光通訊與 CPO",
+     "layer": "中游｜系統零組件",
+     "n": 4,
+     "chg_1d": -5.8,
+     "chg_1w": 18.3,
+     "chg_1m": -7.4,
+     "chg_3m": -48.3,
+     "chg_1y": 82.3,
+     "gm": 21.1,
+     "rev_yoy_3m": 53.8,
+     "revYoy": [
+      [
+       "2024-12",
+       -14
+      ],
+      [
+       "2025-01",
+       29.4
+      ],
+      [
+       "2025-02",
+       45.4
+      ],
+      [
+       "2025-03",
+       44.3
+      ],
+      [
+       "2025-04",
+       60.8
+      ],
+      [
+       "2025-05",
+       48.5
+      ],
+      [
+       "2025-06",
+       41.9
+      ],
+      [
+       "2025-07",
+       21.3
+      ],
+      [
+       "2025-08",
+       37.9
+      ],
+      [
+       "2025-09",
+       27.8
+      ],
+      [
+       "2025-10",
+       24.7
+      ],
+      [
+       "2025-11",
+       26.5
+      ],
+      [
+       "2025-12",
+       28.1
+      ],
+      [
+       "2026-01",
+       37.4
+      ],
+      [
+       "2026-02",
+       16.5
+      ],
+      [
+       "2026-03",
+       21.9
+      ],
+      [
+       "2026-04",
+       12.1
+      ],
+      [
+       "2026-05",
+       25.6
+      ],
+      [
+       "2026-06",
+       8.1
+      ],
+      [
+       "2026-07",
+       29.9
+      ],
+      [
+       "2026-08",
+       25.3
+      ],
+      [
+       "2026-09",
+       63.1
+      ],
+      [
+       "2026-10",
+       72.9
+      ],
+      [
+       "2026-11",
+       202.4
+      ]
+     ]
+    },
+    {
+     "id": "switch",
+     "name": "資料中心交換器",
+     "layer": "中游｜系統零組件",
+     "n": 1,
+     "chg_1d": -9,
+     "chg_1w": 0.6,
+     "chg_1m": 13.4,
+     "chg_3m": -29,
+     "chg_1y": 72.5,
+     "gm": 17.6,
+     "rev_yoy_3m": 72.2,
+     "revYoy": [
+      [
+       "2024-11",
+       83.2
+      ],
+      [
+       "2024-12",
+       96
+      ],
+      [
+       "2025-01",
+       112.8
+      ],
+      [
+       "2025-02",
+       141.5
+      ],
+      [
+       "2025-03",
+       127.3
+      ],
+      [
+       "2025-04",
+       153.4
+      ],
+      [
+       "2025-05",
+       108.3
+      ],
+      [
+       "2025-06",
+       184.8
+      ],
+      [
+       "2025-07",
+       163.4
+      ],
+      [
+       "2025-08",
+       172.3
+      ],
+      [
+       "2025-09",
+       142
+      ],
+      [
+       "2025-10",
+       114.7
+      ],
+      [
+       "2025-11",
+       79.7
+      ],
+      [
+       "2025-12",
+       67.6
+      ],
+      [
+       "2026-01",
+       71.9
+      ],
+      [
+       "2026-02",
+       82.7
+      ],
+      [
+       "2026-03",
+       44.4
+      ],
+      [
+       "2026-04",
+       53.9
+      ],
+      [
+       "2026-05",
+       56.6
+      ],
+      [
+       "2026-06",
+       61.2
+      ],
+      [
+       "2026-07",
+       71.7
+      ],
+      [
+       "2026-08",
+       59.4
+      ],
+      [
+       "2026-09",
+       66.1
+      ],
+      [
+       "2026-10",
+       91.2
+      ]
+     ]
+    },
+    {
+     "id": "odm",
+     "name": "伺服器 ODM 組裝",
+     "layer": "下游｜組裝與需求端",
+     "n": 5,
+     "chg_1d": -2.7,
+     "chg_1w": -0.1,
+     "chg_1m": -6.1,
+     "chg_3m": -21.1,
+     "chg_1y": 0,
+     "gm": 5.9,
+     "rev_yoy_3m": 77.1,
+     "revYoy": [
+      [
+       "2024-11",
+       36.4
+      ],
+      [
+       "2024-12",
+       49
+      ],
+      [
+       "2025-01",
+       34.9
+      ],
+      [
+       "2025-02",
+       56.4
+      ],
+      [
+       "2025-03",
+       70.3
+      ],
+      [
+       "2025-04",
+       58.2
+      ],
+      [
+       "2025-05",
+       58.2
+      ],
+      [
+       "2025-06",
+       70.6
+      ],
+      [
+       "2025-07",
+       27.4
+      ],
+      [
+       "2025-08",
+       17.8
+      ],
+      [
+       "2025-09",
+       18.7
+      ],
+      [
+       "2025-10",
+       27.4
+      ],
+      [
+       "2025-11",
+       36.5
+      ],
+      [
+       "2025-12",
+       96.9
+      ],
+      [
+       "2026-01",
+       61.9
+      ],
+      [
+       "2026-02",
+       43.2
+      ],
+      [
+       "2026-03",
+       47.1
+      ],
+      [
+       "2026-04",
+       36.5
+      ],
+      [
+       "2026-05",
+       39.2
+      ],
+      [
+       "2026-06",
+       53.8
+      ],
+      [
+       "2026-07",
+       60.8
+      ],
+      [
+       "2026-08",
+       52
+      ],
+      [
+       "2026-09",
+       76.7
+      ],
+      [
+       "2026-10",
+       80.9
+      ]
+     ]
+    },
+    {
+     "id": "csp",
+     "name": "雲端服務商（需求端）",
+     "layer": "下游｜組裝與需求端",
+     "n": 4,
+     "chg_1d": -1.7,
+     "chg_1w": 4.4,
+     "chg_1m": 2.1,
+     "chg_3m": -4.2,
+     "chg_1y": -4,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    }
+   ],
+   "pillars": [
+    {
+     "title": "台積電仍在成長軌道",
+     "kpi": "台積電近 3 個月營收年增率 > 20%",
+     "value": 55.9,
+     "status": "ok"
+    },
+    {
+     "title": "組裝端出貨強勁",
+     "kpi": "廣達近 3 個月營收年增率 > 15%",
+     "value": 119.4,
+     "status": "ok"
+    },
+    {
+     "title": "散熱進入液冷放量",
+     "kpi": "奇鋐近 3 個月營收年增率 > 20%",
+     "value": 44.5,
+     "status": "ok"
+    },
+    {
+     "title": "高階材料具定價權",
+     "kpi": "台光電最近一季毛利率 > 25%",
+     "value": 37.7,
+     "status": "ok"
+    }
+   ]
+  },
+  "pqc-quantum": {
+   "segments": [
+    {
+     "id": "qc-big",
+     "name": "大型科技廠的量子部門",
+     "layer": "矛｜量子電腦",
+     "n": 3,
+     "chg_1d": 0.4,
+     "chg_1w": 6.8,
+     "chg_1m": 5.9,
+     "chg_3m": 14.3,
+     "chg_1y": -8.2,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "qc-pure",
+     "name": "純量子股",
+     "layer": "矛｜量子電腦",
+     "n": 3,
+     "chg_1d": 16.1,
+     "chg_1w": 52,
+     "chg_1m": 8.5,
+     "chg_3m": -20.8,
+     "chg_1y": -60,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "qc-hybrid",
+     "name": "量子 + 經典混合運算",
+     "layer": "矛｜量子電腦",
+     "n": 1,
+     "chg_1d": -0.8,
+     "chg_1w": 0.9,
+     "chg_1m": -27.2,
+     "chg_3m": -34.1,
+     "chg_1y": -17.9,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "pqc-ip",
+     "name": "安全 IP 與 PUF",
+     "layer": "盾｜後量子密碼 PQC",
+     "n": 1,
+     "chg_1d": 10,
+     "chg_1w": 39.1,
+     "chg_1m": 28.1,
+     "chg_3m": -1.7,
+     "chg_1y": 41.4,
+     "gm": 100,
+     "rev_yoy_3m": 24.3,
+     "revYoy": [
+      [
+       "2024-11",
+       14
+      ],
+      [
+       "2024-12",
+       5.1
+      ],
+      [
+       "2025-01",
+       20.2
+      ],
+      [
+       "2025-02",
+       4.4
+      ],
+      [
+       "2025-03",
+       6.7
+      ],
+      [
+       "2025-04",
+       11.3
+      ],
+      [
+       "2025-05",
+       -3.9
+      ],
+      [
+       "2025-06",
+       -0.4
+      ],
+      [
+       "2025-07",
+       7.2
+      ],
+      [
+       "2025-08",
+       -13.1
+      ],
+      [
+       "2025-09",
+       52.7
+      ],
+      [
+       "2025-10",
+       10.9
+      ],
+      [
+       "2025-11",
+       7.2
+      ],
+      [
+       "2025-12",
+       -36.9
+      ],
+      [
+       "2026-01",
+       22.4
+      ],
+      [
+       "2026-02",
+       11.7
+      ],
+      [
+       "2026-03",
+       30.4
+      ],
+      [
+       "2026-04",
+       12.9
+      ],
+      [
+       "2026-05",
+       12
+      ],
+      [
+       "2026-06",
+       47
+      ],
+      [
+       "2026-07",
+       23.8
+      ],
+      [
+       "2026-08",
+       42.8
+      ],
+      [
+       "2026-09",
+       13.5
+      ],
+      [
+       "2026-10",
+       16.6
+      ]
+     ]
+    },
+    {
+     "id": "pqc-chip",
+     "name": "安全晶片 / 安全元件",
+     "layer": "盾｜後量子密碼 PQC",
+     "n": 4,
+     "chg_1d": 12.2,
+     "chg_1w": 34.4,
+     "chg_1m": 22.9,
+     "chg_3m": 6.7,
+     "chg_1y": 101.4,
+     "gm": 54,
+     "rev_yoy_3m": 139.6,
+     "revYoy": [
+      [
+       "2024-11",
+       -8.8
+      ],
+      [
+       "2024-12",
+       -4.8
+      ],
+      [
+       "2025-01",
+       -6.5
+      ],
+      [
+       "2025-02",
+       5.3
+      ],
+      [
+       "2025-03",
+       -1
+      ],
+      [
+       "2025-04",
+       -3.3
+      ],
+      [
+       "2025-05",
+       -2.4
+      ],
+      [
+       "2025-06",
+       -5
+      ],
+      [
+       "2025-07",
+       -6.5
+      ],
+      [
+       "2025-08",
+       -6.9
+      ],
+      [
+       "2025-09",
+       3.5
+      ],
+      [
+       "2025-10",
+       17
+      ],
+      [
+       "2025-11",
+       17.4
+      ],
+      [
+       "2025-12",
+       24.4
+      ],
+      [
+       "2026-01",
+       47.4
+      ],
+      [
+       "2026-02",
+       40.6
+      ],
+      [
+       "2026-03",
+       42.7
+      ],
+      [
+       "2026-04",
+       91.9
+      ],
+      [
+       "2026-05",
+       92
+      ],
+      [
+       "2026-06",
+       95.5
+      ],
+      [
+       "2026-07",
+       149.7
+      ],
+      [
+       "2026-08",
+       150.8
+      ],
+      [
+       "2026-09",
+       130.7
+      ],
+      [
+       "2026-10",
+       137.3
+      ]
+     ]
+    },
+    {
+     "id": "pqc-deploy",
+     "name": "遷移與服務",
+     "layer": "盾｜後量子密碼 PQC",
+     "n": 3,
+     "chg_1d": 9.9,
+     "chg_1w": 31.9,
+     "chg_1m": 36.6,
+     "chg_3m": 31.3,
+     "chg_1y": 50.7,
+     "gm": 40.8,
+     "rev_yoy_3m": 21.1,
+     "revYoy": [
+      [
+       "2024-11",
+       0
+      ],
+      [
+       "2024-12",
+       12.7
+      ],
+      [
+       "2025-01",
+       1.5
+      ],
+      [
+       "2025-02",
+       -2.1
+      ],
+      [
+       "2025-03",
+       5.4
+      ],
+      [
+       "2025-04",
+       6.2
+      ],
+      [
+       "2025-05",
+       2.5
+      ],
+      [
+       "2025-06",
+       5.8
+      ],
+      [
+       "2025-07",
+       5.1
+      ],
+      [
+       "2025-08",
+       -1.7
+      ],
+      [
+       "2025-09",
+       13.7
+      ],
+      [
+       "2025-10",
+       -5.3
+      ],
+      [
+       "2025-11",
+       20.1
+      ],
+      [
+       "2025-12",
+       -17.6
+      ],
+      [
+       "2026-01",
+       27.8
+      ],
+      [
+       "2026-02",
+       -6.3
+      ],
+      [
+       "2026-03",
+       15.1
+      ],
+      [
+       "2026-04",
+       41.3
+      ],
+      [
+       "2026-05",
+       4.3
+      ],
+      [
+       "2026-06",
+       8.9
+      ],
+      [
+       "2026-07",
+       6.6
+      ],
+      [
+       "2026-08",
+       14.5
+      ],
+      [
+       "2026-09",
+       26.1
+      ],
+      [
+       "2026-10",
+       22.8
+      ]
+     ]
+    }
+   ],
+   "pillars": [
+    {
+     "title": "量子安全 IP 有實際授權收入",
+     "kpi": "力旺近 3 個月營收年增率 > 0%",
+     "value": 24.3,
+     "status": "ok"
+    },
+    {
+     "title": "純量子股估值未過熱",
+     "kpi": "IonQ 近 3 個月股價漲幅 < 100%（過熱時降低追價）",
+     "value": -11.2,
+     "status": "ok"
+    },
+    {
+     "title": "網路層 PQC 採用擴大",
+     "kpi": "主要瀏覽器 / CDN 預設啟用 ML-KEM 混合金鑰交換（人工追蹤）",
+     "status": "manual"
+    }
+   ]
+  },
+  "cybersecurity": {
+   "segments": [
+    {
+     "id": "endpoint",
+     "name": "端點防護 EDR / XDR",
+     "layer": "國際｜資安平台",
+     "n": 2,
+     "chg_1d": 8.6,
+     "chg_1w": 20.1,
+     "chg_1m": 13,
+     "chg_3m": 30.3,
+     "chg_1y": 84.2,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "network-sec",
+     "name": "網路安全 / 防火牆",
+     "layer": "國際｜資安平台",
+     "n": 2,
+     "chg_1d": 12.8,
+     "chg_1w": 25.8,
+     "chg_1m": 30.2,
+     "chg_3m": 22.3,
+     "chg_1y": 114.7,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "zero-trust",
+     "name": "零信任 / 邊緣安全",
+     "layer": "國際｜資安平台",
+     "n": 2,
+     "chg_1d": 13.8,
+     "chg_1w": 31.5,
+     "chg_1m": 35.5,
+     "chg_3m": 50.8,
+     "chg_1y": 54.1,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "identity",
+     "name": "身分識別",
+     "layer": "國際｜資安平台",
+     "n": 1,
+     "chg_1d": 10.4,
+     "chg_1w": 15.1,
+     "chg_1m": 22.4,
+     "chg_3m": 36.2,
+     "chg_1y": 170.3,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    },
+    {
+     "id": "tw-soc",
+     "name": "資安監控服務 SOC / MDR",
+     "layer": "台灣｜資安服務與代理",
+     "n": 4,
+     "chg_1d": 9.9,
+     "chg_1w": 39.1,
+     "chg_1m": 54.1,
+     "chg_3m": 71,
+     "chg_1y": 47.9,
+     "gm": 42.7,
+     "rev_yoy_3m": 18.3,
+     "revYoy": [
+      [
+       "2024-12",
+       14.7
+      ],
+      [
+       "2025-01",
+       12.5
+      ],
+      [
+       "2025-02",
+       21.3
+      ],
+      [
+       "2025-03",
+       10.7
+      ],
+      [
+       "2025-04",
+       19.5
+      ],
+      [
+       "2025-05",
+       10.9
+      ],
+      [
+       "2025-06",
+       9.4
+      ],
+      [
+       "2025-07",
+       5.5
+      ],
+      [
+       "2025-08",
+       3.3
+      ],
+      [
+       "2025-09",
+       19.1
+      ],
+      [
+       "2025-10",
+       1.6
+      ],
+      [
+       "2025-11",
+       22.9
+      ],
+      [
+       "2025-12",
+       -6.7
+      ],
+      [
+       "2026-01",
+       33.6
+      ],
+      [
+       "2026-02",
+       -1
+      ],
+      [
+       "2026-03",
+       23.8
+      ],
+      [
+       "2026-04",
+       44.7
+      ],
+      [
+       "2026-05",
+       6.5
+      ],
+      [
+       "2026-06",
+       6.8
+      ],
+      [
+       "2026-07",
+       9.2
+      ],
+      [
+       "2026-08",
+       5.8
+      ],
+      [
+       "2026-09",
+       20
+      ],
+      [
+       "2026-10",
+       20.4
+      ],
+      [
+       "2026-11",
+       25.8
+      ]
+     ]
+    },
+    {
+     "id": "tw-si",
+     "name": "系統整合與代理",
+     "layer": "台灣｜資安服務與代理",
+     "n": 4,
+     "chg_1d": 6.3,
+     "chg_1w": 22,
+     "chg_1m": 17.6,
+     "chg_3m": 19.4,
+     "chg_1y": 39,
+     "gm": 18.9,
+     "rev_yoy_3m": 45,
+     "revYoy": [
+      [
+       "2024-11",
+       25.1
+      ],
+      [
+       "2024-12",
+       17.1
+      ],
+      [
+       "2025-01",
+       15.8
+      ],
+      [
+       "2025-02",
+       19.1
+      ],
+      [
+       "2025-03",
+       21.5
+      ],
+      [
+       "2025-04",
+       27.7
+      ],
+      [
+       "2025-05",
+       10.8
+      ],
+      [
+       "2025-06",
+       27
+      ],
+      [
+       "2025-07",
+       18.1
+      ],
+      [
+       "2025-08",
+       22.9
+      ],
+      [
+       "2025-09",
+       13.5
+      ],
+      [
+       "2025-10",
+       12.8
+      ],
+      [
+       "2025-11",
+       1.4
+      ],
+      [
+       "2025-12",
+       2.4
+      ],
+      [
+       "2026-01",
+       31.7
+      ],
+      [
+       "2026-02",
+       -1.6
+      ],
+      [
+       "2026-03",
+       16.9
+      ],
+      [
+       "2026-04",
+       11.1
+      ],
+      [
+       "2026-05",
+       21.9
+      ],
+      [
+       "2026-06",
+       14.1
+      ],
+      [
+       "2026-07",
+       27.1
+      ],
+      [
+       "2026-08",
+       32.3
+      ],
+      [
+       "2026-09",
+       44.5
+      ],
+      [
+       "2026-10",
+       40.7
+      ]
+     ]
+    },
+    {
+     "id": "tw-etf",
+     "name": "產業基準 ETF",
+     "layer": "台灣｜資安服務與代理",
+     "n": 1,
+     "chg_1d": 6.9,
+     "chg_1w": 12.2,
+     "chg_1m": 15.7,
+     "chg_3m": 24.7,
+     "chg_1y": 81.9,
+     "gm": null,
+     "rev_yoy_3m": null,
+     "revYoy": []
+    }
+   ],
+   "pillars": [
+    {
+     "title": "國際平台成長未放緩",
+     "kpi": "CrowdStrike 近 3 個月股價表現優於 -15%",
+     "value": 26.4,
+     "status": "ok"
+    },
+    {
+     "title": "台灣資安服務有獲利",
+     "kpi": "安碁資訊最近一季毛利率 > 20%",
+     "value": 42.2,
+     "status": "ok"
+    },
+    {
+     "title": "台股資安營收成長",
+     "kpi": "精誠近 3 個月營收年增率 > 0%",
+     "value": 43.1,
+     "status": "ok"
+    }
+   ]
+  }
+ }
+}

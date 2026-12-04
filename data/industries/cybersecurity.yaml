@@ -1,0 +1,91 @@
+slug: cybersecurity
+order: 3
+name: 資安
+en: Cybersecurity
+oneliner: 美國是「平台」生意（高毛利訂閱制），台灣是「服務與代理」生意（政策驅動、規模小）。兩者要分開看。
+updated: 2026-12-04
+
+layers:
+  - name: 國際｜資安平台
+    en: Global Platforms
+    segments:
+      - id: endpoint
+        name: 端點防護 EDR / XDR
+        en: Endpoint Detection & Response
+        role: 裝在每台電腦 / 伺服器上的偵測與回應代理程式，把遙測資料送到雲端分析。就是 SOC 每天看的告警來源。
+        moat: 高。資料量越多偵測越準；平台化後客戶不易換。
+        companies: [CRWD, S]
+      - id: network-sec
+        name: 網路安全 / 防火牆
+        en: Next-Gen Firewall / SASE
+        role: 次世代防火牆 NGFW 守住網路邊界，並延伸到雲端版 SASE。
+        moat: 高。硬體 + 訂閱，安裝基數大。
+        companies: [PANW, FTNT]
+      - id: zero-trust
+        name: 零信任 / 邊緣安全
+        en: Zero Trust / SSE / Edge
+        role: 「永不信任、持續驗證」——不管在公司內外，每次連線都檢查身分與裝置狀態。
+        moat: 中高。雲端網路規模。
+        companies: [ZS, NET]
+      - id: identity
+        name: 身分識別
+        en: Identity & Access Management
+        role: 單一登入 SSO、多因素驗證 MFA。攻擊者越來越常「登入」而不是「入侵」。
+        moat: 中高。整合深、轉換成本高。
+        companies: [OKTA]
+
+  - name: 台灣｜資安服務與代理
+    en: Taiwan · Services & Distribution
+    segments:
+      - id: tw-soc
+        name: 資安監控服務 SOC / MDR
+        en: Managed Security Services
+        role: 幫政府與企業 24 小時監控告警、事件應變 (IR)、滲透測試。
+        moat: 中。政府標案資格與人力；毛利率受人力成本影響。
+        companies: ["7765", "7974", "7823", "6690"]
+      - id: tw-si
+        name: 系統整合與代理
+        en: System Integration / Distribution
+        role: 代理國外資安產品並幫客戶導入。營收跟著國外原廠產品週期與政府預算走。
+        moat: 低到中。代理權可能被收回；毛利率偏低。
+        companies: ["3029", "6214", "6752", "2480"]
+      - id: tw-etf
+        name: 產業基準 ETF
+        en: Benchmark ETF
+        role: 追蹤全球資安股，拿來比較個股是否跑贏產業。
+        moat: —
+        companies: ["00875"]
+
+thesis:
+  stance: 國際平台正面；台股資安看政策與獲利品質
+  summary: >-
+    資安支出是企業最後才砍的預算，訂閱制讓營收可預測。AI 同時讓攻擊和防守都升級，
+    平台整合（一家廠商包辦）是主旋律。台股資安規模小、偏服務，重點看政府預算與毛利率能否維持。
+  drivers:
+    - 平台整合 (Platformization)：客戶從十幾家工具收斂到少數平台
+    - AI 驅動的 SOC 自動化，以及「保護 AI 本身」的新需求
+    - 台灣《資通安全管理法》與政府資安預算、金融業資安要求
+    - PQC 遷移成為新的合規需求（見量子產業頁）
+  pillars:
+    - title: 國際平台成長未放緩
+      kpi: CrowdStrike 近 3 個月股價表現優於 -15%
+      auto: { stock: CRWD, metric: chg_3m, op: ">", value: -15 }
+    - title: 台灣資安服務有獲利
+      kpi: 安碁資訊最近一季毛利率 > 20%
+      auto: { stock: "6690", metric: gm_last, op: ">", value: 20 }
+    - title: 台股資安營收成長
+      kpi: 精誠近 3 個月營收年增率 > 0%
+      auto: { stock: "6214", metric: rev_yoy_3m, op: ">", value: 0 }
+  catalysts:
+    - { when: 每季, what: CRWD / PANW / ZS 財報的 ARR 年經常性收入 與 NRR 淨收入留存率 }
+    - { when: 每年 4–5 月, what: RSA Conference（產品與併購趨勢） }
+    - { when: 每年, what: 台灣政府資安預算編列 }
+    - { when: 不定期, what: 重大資安事件（反而常是資安股的買盤催化劑） }
+  bear:
+    - 美國資安股估值高（常見 10 倍以上營收），成長一放緩就修正
+    - 平台整合 = 大者恆大，小廠被淘汰
+    - 台灣資安廠規模小、成交量低，代理型公司毛利率薄
+    - 重大當機事件（如 2024 年 CrowdStrike 更新事故）造成信任與法律風險
+  invalidation:
+    - 主要平台 NRR 淨收入留存率連續兩季明顯下滑
+    - 台灣政府資安預算刪減

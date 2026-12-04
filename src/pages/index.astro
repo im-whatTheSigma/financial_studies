@@ -1,0 +1,136 @@
+---
+import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
+import { industries, summary, companies, pct, tone, SIGNAL_TEXT } from '../lib/data';
+import { href } from '../lib/site';
+import { getCollection } from 'astro:content';
+
+const logs = (await getCollection('log')).sort((a, b) => +b.data.date - +a.data.date);
+const latest = logs[0];
+
+// ── Heatmap: every segment × timeframe, median % change of its companies ──
+const frames = [['chg_1d', '1日'], ['chg_1w', '1週'], ['chg_1m', '1月'], ['chg_3m', '3月'], ['chg_1y', '1年']] as const;
+const scale: Record<string, number> = { chg_1d: 3, chg_1w: 6, chg_1m: 12, chg_3m: 25, chg_1y: 60 }; // color saturates here
+const rows = industries.flatMap((ind) =>
+  (summary.industries[ind.slug]?.segments ?? []).map((s: any) => ({ ...s, label: s.name, ind: ind.name })),
+);
+const heatFor = (ind: (typeof industries)[number]) => {
+  const rs = (summary.industries[ind.slug]?.segments ?? []) as any[];
+  const data = rs.flatMap((r, i) =>
+    frames.map(([k, name], x) => {
+      const v = r[k];
+      return [x, rs.length - 1 - i, v == null ? 0 : Math.max(-1, Math.min(1, v / scale[k])), v, `${r.name} · ${name}`];
+    }),
+  );
+  return {
+    rows: rs.length,
+    option: {
+      grid: { left: 8, right: 8, top: 24, bottom: 4, containLabel: true },
+      xAxis: { type: 'category', data: frames.map((f) => f[1]), position: 'top', axisLine: { show: false }, splitLine: { show: false } },
+      yAxis: { type: 'category', data: rs.map((r) => r.name).reverse(), axisLine: { show: false }, splitLine: { show: false } },
+      visualMap: { show: false, min: -1, max: 1, dimension: 2, inRange: { color: ['var(--down)', 'var(--mid)', 'var(--up)'] } },
+      tooltip: { formatter: 'fmt:heat' },
+      series: [{
+        type: 'heatmap', data,
+        label: { show: true, formatter: 'fmt:heatLabel', color: 'var(--ink)', fontSize: 11 },
+        itemStyle: { borderColor: 'var(--surface)', borderWidth: 2, borderRadius: 4 },
+      }],
+    },
+  };
+};
+
+// ── Signal table: all stocks with a score, best first ──
+const stocks = Object.values(summary.stocks as Record<string, any>)
+  .filter((s) => s.market === 'tw' && s.scoreOf >= 3)
+  .sort((a, b) => b.score / b.scoreOf - a.score / a.scoreOf || (b.rev_yoy_3m ?? 0) - (a.rev_yoy_3m ?? 0));
+
+const pillarsBroken = industries.flatMap((ind) =>
+  (summary.industries[ind.slug]?.pillars ?? []).filter((p: any) => p.status === 'broken').map((p: any) => ({ ...p, ind })),
+);
+---
+<Base>
+  <h1>今日 <small>Today</small></h1>
+  <p class="lead">
+    {latest ? <>{latest.data.summary ?? latest.data.title} <a href={href(`/log/${latest.id}/`)}>閱讀今日筆記 →</a></> : '每日筆記尚未產生。'}
+  </p>
+
+  <div class="grid g4">
+    {industries.map((ind) => {
+      const ps = summary.industries[ind.slug]?.pillars ?? [];
+      const ok = ps.filter((p: any) => p.status === 'ok').length;
+      const auto = ps.filter((p: any) => p.status !== 'manual').length;
+      return (
+        <a class="card tile" href={href(`/industry/${ind.slug}/`)}>
+          <div class="label">{ind.name}</div>
+          <div class="value">{ok}/{auto}</div>
+          <div class="label">論點支柱成立 · {ind.thesis.stance}</div>
+        </a>
+      );
+    })}
+  </div>
+  {pillarsBroken.length > 0 && (
+    <p class="sub" style="margin-top:10px">⚠️ 未通過的論點支柱：{pillarsBroken.map((p) => `${p.ind.name}「${p.title}」`).join('、')}</p>
+  )}
+
+  <h2>產業熱力圖 <span class="en">Segment Heatmap</span></h2>
+  <p class="sub">每格 = 該環節成分股漲跌幅的中位數。顏色在各欄的典型波動處飽和（1日 ±3%、1年 ±60%），數字是實際值。</p>
+  <div class="grid">
+    {industries.map((ind) => {
+      const h = heatFor(ind);
+      return (
+        <div class="card">
+          <b><a href={href(`/industry/${ind.slug}/`)}>{ind.name}</a></b>
+          <Chart option={h.option} label={`${ind.name}各環節漲跌幅熱力圖`} height={h.rows * 28 + 40} />
+        </div>
+      );
+    })}
+  </div>
+  <div class="card" style="margin-top:12px">
+    <details>
+      <summary>全部環節表格檢視</summary>
+      <div class="scroll"><table>
+        <thead><tr><th>產業</th><th>環節</th>{frames.map((f) => <th class="n">{f[1]}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => <tr><td>{r.ind}</td><td>{r.label}</td>{frames.map(([k]) => <td class:list={['n', tone(r[k])]}>{pct(r[k])}</td>)}</tr>)}</tbody>
+      </table></div>
+    </details>
+  </div>
+
+  <h2>台股訊號表 <span class="en">Signals</span></h2>
+  <p class="sub">四個機械式規則，通過越多分數越高。這是篩選起點，不是買賣建議——點進個股看論點與反方。</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>公司</th><th class="n">分數</th><th>訊號</th><th class="n">近3月營收年增</th><th class="n">毛利率</th><th class="n">本益比位階</th><th class="n">1月</th></tr></thead>
+      <tbody>
+        {stocks.map((s) => (
+          <tr>
+            <td><a href={href(`/stock/${s.id}/`)}>{s.name}</a> <span class="en">{s.id}</span></td>
+            <td class="n">{s.score}/{s.scoreOf}</td>
+            <td>{Object.entries(s.signals).map(([k, v]) => { const [c, t] = SIGNAL_TEXT[k][v as string]; return <span class:list={['sig', c]}>{t}</span>; })}</td>
+            <td class:list={['n', tone(s.rev_yoy_3m)]}>{pct(s.rev_yoy_3m)}</td>
+            <td class="n">{s.gm_last == null ? '—' : `${s.gm_last.toFixed(1)}%`}</td>
+            <td class="n">{s.per_pct == null ? '—' : `${s.per_pct}%`}</td>
+            <td class:list={['n', tone(s.chg_1m)]}>{pct(s.chg_1m)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>訊號規則 <span class="en">Rules</span></h2>
+  <div class="card">
+    <ul class="tight">
+      <li><b>營收動能</b>：近 3 個月營收年增率平均 &lt; 0 → 衰退；高於前 3 個月 → 加速；其餘 → 持平。</li>
+      <li><b>毛利率</b>：最近一季毛利率比前兩季平均高 1 個百分點以上 → 升；低 1 個百分點以上 → 降。</li>
+      <li><b>估值位階</b>：目前本益比在近 5 年的百分位，&lt; 30% 偏低、&gt; 70% 偏高。</li>
+      <li><b>趨勢</b>：收盤價在 60 日均線（季線）之上 / 之下。</li>
+      <li>分數 = 營收加速 + 毛利率升 + 估值不偏高 + 站上季線。美股只有趨勢一項，所以不列入此表。</li>
+    </ul>
+  </div>
+
+  {logs.length > 1 && (
+    <>
+      <h2>近期筆記</h2>
+      <ul class="tight">{logs.slice(1, 8).map((l) => <li><a href={href(`/log/${l.id}/`)}>{l.data.title}</a></li>)}</ul>
+    </>
+  )}
+</Base>

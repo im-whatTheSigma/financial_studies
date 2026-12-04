@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
+import { glossary, industries } from '../lib/data';
+import { getCollection } from 'astro:content';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+// 出現次數：在產業資料與每日筆記全文中出現幾次（含別名）。常出現的就是最該先記住的。
+const corpus = [
+  ...readdirSync('data/industries').map((f) => readFileSync(join('data/industries', f), 'utf8')),
+  ...(await getCollection('log')).map((l) => l.body ?? ''),
+].join('\n');
+const count = (s: string) => corpus.split(s).length - 1;
+const terms = glossary
+  .map((g) => ({ ...g, n: [g.term, ...(g.aka ?? [])].reduce((a, s) => a + count(s), 0) }))
+  .sort((a, b) => b.n - a.n);
+const top = terms.slice(0, 15).reverse();
+const option = {
+  grid: { left: 8, right: 24, top: 8, bottom: 8, containLabel: true },
+  tooltip: { trigger: 'axis' },
+  xAxis: { type: 'value', minInterval: 1 },
+  yAxis: { type: 'category', data: top.map((t) => t.term), splitLine: { show: false } },
+  series: [{ name: '出現次數', type: 'bar', barMaxWidth: 14, data: top.map((t) => t.n), itemStyle: { color: 'var(--s1)', borderRadius: [0, 4, 4, 0] } }],
+};
+---
+<Base title="名詞庫" description="產業研究常見名詞的白話解釋。">
+  <h1>名詞庫 <small>Glossary</small></h1>
+  <p class="lead">看到不懂的名詞就查。剛開始 90% 都不懂很正常，出現越多次的越該先記住。</p>
+
+  <h2>最常出現的 15 個名詞</h2>
+  <p class="sub">統計範圍：{industries.length} 個產業頁與所有每日筆記。</p>
+  <div class="card"><Chart option={option} label="名詞出現次數排行" height={420} /></div>
+
+  <h2>全部名詞（{terms.length}）</h2>
+  <p><input class="search" type="search" placeholder="搜尋，例如 CoWoS、液冷、PQC" aria-label="搜尋名詞" id="q" /></p>
+  <div class="card scroll">
+    <table id="terms">
+      <thead><tr><th>名詞</th><th>英文</th><th>白話解釋</th><th class="n">次數</th></tr></thead>
+      <tbody>
+        {terms.map((t) => (
+          <tr data-k={[t.term, ...(t.aka ?? []), t.en, t.def].join(' ').toLowerCase()}>
+            <td><b>{t.term}</b>{t.aka && <div class="en">{t.aka.join('、')}</div>}</td>
+            <td class="en">{t.en}</td>
+            <td>{t.def}</td>
+            <td class="n">{t.n}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="sub" id="none" hidden>沒有符合的名詞。</p>
+  </div>
+  <script is:inline>
+    const q = document.getElementById('q');
+    q.addEventListener('input', () => {
+      const v = q.value.trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll('#terms tbody tr').forEach((tr) => {
+        const hit = !v || tr.dataset.k.includes(v);
+        tr.hidden = !hit;
+        shown += hit;
+      });
+      document.getElementById('none').hidden = shown > 0;
+    });
+  </script>
+</Base>

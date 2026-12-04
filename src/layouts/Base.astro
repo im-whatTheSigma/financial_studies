@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import { industries, summary } from '../lib/data';
+import { href } from '../lib/site';
+
+interface Props { title?: string; description?: string }
+const { title, description = '每日更新的產業鏈研究筆記：產業架構、零組件、毛利率、論點與反方論點。' } = Astro.props;
+const path = Astro.url.pathname;
+const at = (p: string) => (path === href(p) || (p !== '/' && path.startsWith(href(p))) ? 'page' : undefined);
+const updated = summary.updatedAt
+  ? new Date(summary.updatedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', dateStyle: 'medium', timeStyle: 'short' })
+  : '尚未抓取資料';
+---
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · 產業研究` : '產業研究 Financial Studies'}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <a class="brand" href={href('/')}>產業研究</a>
+        <nav aria-label="主選單">
+          <a href={href('/')} aria-current={path === href('/') ? 'page' : undefined}>今日</a>
+          {industries.map((i) => <a href={href(`/industry/${i.slug}/`)} aria-current={at(`/industry/${i.slug}/`)}>{i.name}</a>)}
+          <a href={href('/glossary/')} aria-current={at('/glossary/')}>名詞庫</a>
+          <a href={href('/log/')} aria-current={at('/log/')}>日誌</a>
+        </nav>
+        <span class="stamp">資料更新：{updated}</span>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        本站為個人研究筆記與公開資料整理，訊號為公開的機械式規則，不構成投資建議；作者非持牌投資顧問，投資請自負風險。
+        資料來源：FinMind（台股）、Yahoo Finance（美股）。台股慣例<span class="up">紅漲</span><span class="down">綠跌</span>。
+      </div>
+    </footer>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+    <script is:inline src={href('/charts.js')}></script>
+  </body>
+</html>

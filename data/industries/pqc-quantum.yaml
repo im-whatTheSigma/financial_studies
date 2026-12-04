@@ -1,0 +1,83 @@
+slug: pqc-quantum
+order: 2
+name: 量子電腦與後量子密碼
+en: Quantum Computing & Post-Quantum Cryptography (PQC)
+oneliner: 量子電腦是「矛」（可能破解 RSA/ECC），PQC 是「盾」（換成量子也解不開的加密）。盾的時程比矛更確定。
+updated: 2026-12-04
+
+layers:
+  - name: 矛｜量子電腦
+    en: The Spear · Quantum Hardware
+    segments:
+      - id: qc-big
+        name: 大型科技廠的量子部門
+        en: Big-tech Quantum Programs
+        role: 超導路線為主，有完整路線圖與研發預算。量子只是集團的一小部分，股價不會因量子大漲大跌。
+        moat: 極高。研發資金與人才。
+        companies: [IBM, GOOGL, HON]
+      - id: qc-pure
+        name: 純量子股
+        en: Pure-play Quantum
+        role: 離子阱 (Trapped Ion)、超導 (Superconducting)、量子退火 (Annealing) 等不同路線的新創，營收很小、虧損，股價靠題材與路線圖。
+        moat: 技術路線尚未收斂，誰會贏還不知道。
+        companies: [IONQ, RGTI, QBTS]
+      - id: qc-hybrid
+        name: 量子 + 經典混合運算
+        en: Hybrid Quantum-Classical
+        role: 量子電腦需要大量 GPU 做錯誤校正與模擬，GPU 廠以軟體平台（CUDA-Q）卡位。
+        moat: 生態系。
+        companies: [NVDA]
+
+  - name: 盾｜後量子密碼 PQC
+    en: The Shield · Post-Quantum Cryptography
+    segments:
+      - id: pqc-ip
+        name: 安全 IP 與 PUF
+        en: Security IP / PUF
+        role: PUF 物理不可複製函數 = 晶片的「指紋」，用來產生金鑰；再加上 PQC 演算法 IP 授權給晶片設計公司。
+        moat: 高。IP 授權模式，毛利率極高。
+        companies: ["3529"]
+      - id: pqc-chip
+        name: 安全晶片 / 安全元件
+        en: Secure MCU / Secure Element / Secure Flash
+        role: 放在裝置裡保存金鑰、驗證韌體的晶片。法規要求換成 PQC 演算法 → 硬體需要換代。
+        moat: 中高。需要安全認證（Common Criteria、FIPS 140-3）。
+        companies: ["2344", "4919", LSCC, LAES]
+      - id: pqc-deploy
+        name: 遷移與服務
+        en: Migration & Services
+        role: 盤點企業哪裡用了 RSA/ECC（密碼盤點 Crypto Inventory）、規劃換成 PQC、在網路層先上線混合金鑰交換。
+        moat: 中。服務型，靠客戶關係與認證。
+        companies: ["2412", NET, "7765"]
+
+thesis:
+  stance: 盾（PQC）偏正面；矛（純量子股）高度投機
+  summary: >-
+    PQC 有明確的法規時程推動（NIST 標準已定案、美國政府設定遷移期限），是「確定會發生、只是多快」的換代需求。
+    量子電腦則是「可能很大、但不知道何時」——純量子股適合當觀察，不適合重押。
+  drivers:
+    - NIST 於 2024 年 8 月正式發布 PQC 標準：FIPS 203 (ML-KEM)、FIPS 204 (ML-DSA)、FIPS 205 (SLH-DSA)
+    - 美國 NSA CNSA 2.0 時程：國安系統新採購約 2027 年起需支援 PQC，2035 年前完成遷移
+    - NIST IR 8547 草案：RSA / ECC 約 2030 年後不建議使用、2035 年後禁用
+    - 「先收集、後解密」(Harvest Now, Decrypt Later) 風險 → 長期機密資料現在就得換
+  pillars:
+    - title: 量子安全 IP 有實際授權收入
+      kpi: 力旺近 3 個月營收年增率 > 0%
+      auto: { stock: "3529", metric: rev_yoy_3m, op: ">", value: 0 }
+    - title: 純量子股估值未過熱
+      kpi: IonQ 近 3 個月股價漲幅 < 100%（過熱時降低追價）
+      auto: { stock: IONQ, metric: chg_3m, op: "<", value: 100 }
+    - title: 網路層 PQC 採用擴大
+      kpi: 主要瀏覽器 / CDN 預設啟用 ML-KEM 混合金鑰交換（人工追蹤）
+  catalysts:
+    - { when: 不定期, what: NIST 追加演算法標準（HQC 等）與 IR 8547 定稿 }
+    - { when: 每年, what: IBM / Google 量子路線圖更新、錯誤校正 (QEC) 里程碑 }
+    - { when: 2027 年起, what: CNSA 2.0 對國安系統新採購的 PQC 要求生效 }
+  bear:
+    - 純量子股營收極小、持續增資稀釋，股價與基本面脫鉤
+    - 量子電腦破解 RSA 的時間點可能比預期晚很多（十年以上）
+    - PQC 大部分是軟體升級，硬體換代帶來的營收對台廠可能很小
+    - 題材股容易在新聞出來時見高點
+  invalidation:
+    - 主要政府延後 PQC 遷移期限
+    - 力旺 PQC/PUF 相關授權連續多季無新進展
