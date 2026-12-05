@@ -17,6 +17,8 @@ Astro + GitHub Pages，CI/CD 與 hacking blog 相同。
 - `data/companies.yaml` — 公司名冊（做什麼）
 - `data/glossary.yaml` — 名詞庫
 - `data/market/` — 自動產生，不要手改
+- `data/portfolio/orders.yaml` — 模擬投組委託簿（NT$500,000，純現股）；`state.json` 由 `npm run portfolio` 重算
+- `src/content/ops/` — 模擬投組每日操作想法
 - `scripts/fetch.mjs` / `scripts/signals.mjs` — 抓資料 / 算訊號（規則寫在首頁）
 
 ## 新增一個產業

@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "fetch": "node scripts/fetch.mjs",
     "signals": "node scripts/signals.mjs",
-    "update": "node scripts/fetch.mjs && node scripts/signals.mjs"
+    "update": "node scripts/fetch.mjs && node scripts/signals.mjs && node scripts/portfolio.mjs",
+    "portfolio": "node scripts/portfolio.mjs"
   },
   "dependencies": {
     "astro": "^7.3.8",

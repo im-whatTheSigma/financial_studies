@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Chart from '../components/Chart.astro';
+import { portfolio as P, companies, industries, positions as posOf, summary, pct, tone } from '../lib/data';
+import { href } from '../lib/site';
+import { getCollection, render } from 'astro:content';
+
+const ops = (await getCollection('ops')).sort((a, b) => +b.data.date - +a.data.date);
+const opsRendered = await Promise.all(ops.map(async (o) => ({ o, Content: (await render(o)).Content })));
+const S = summary.stocks as Record<string, any>;
+const nt = (v: number | null | undefined) => (v == null ? '—' : Math.round(v).toLocaleString('en-US'));
+const signed = (v: number) => `${v > 0 ? '+' : ''}${nt(v)}`;
+const stockUrl = (id: string) => (posOf(id).length ? href(`/stock/${id}/`) : null);
+const indOf = (id: string) => posOf(id)[0]?.ind;
+const indColor = Object.fromEntries(industries.map((i, n) => [i.slug, `var(--s${n + 1})`]));
+
+// Allocation: actual holdings, or (before the first fill) the pending buys at the latest close
+const live = P?.positions?.length > 0;
+const est = (P?.pending ?? []).filter((o: any) => o.side === 'buy').map((o: any) => ({ id: o.id, name: o.name, value: o.shares * (S[o.id]?.close ?? 0) }));
+const items = live ? P.positions.map((p: any) => ({ id: p.id, name: p.name, value: p.value })) : est;
+const total = live ? P.nav : P?.capital ?? 0;
+const cashV = live ? P.cash : total - est.reduce((s: number, x: any) => s + x.value, 0);
+const alloc = [...items.map((x: any) => ({ ...x, w: (x.value / total) * 100, color: indColor[indOf(x.id)?.slug] ?? 'var(--s4)', group: indOf(x.id)?.name ?? '其他' })), { id: 'cash', name: '現金', w: (cashV / total) * 100, color: 'var(--axis)', group: '現金' }]
+  .sort((a, b) => a.w - b.w);
+const groups = [...new Set(alloc.map((a) => a.group))];
+const allocOption = {
+  grid: { left: 4, right: 40, top: 28, bottom: 0, containLabel: true },
+  legend: { data: groups },
+  tooltip: { trigger: 'item', valueFormatter: 'fmt:plain' },
+  xAxis: { type: 'value', axisLabel: { formatter: 'fmt:pctAxis' } },
+  yAxis: { type: 'category', data: alloc.map((a) => a.name), splitLine: { show: false } },
+  series: groups.map((g) => ({
+    name: g, type: 'bar', stack: 'w', barMaxWidth: 16,
+    itemStyle: { color: alloc.find((a) => a.group === g)!.color, borderRadius: [0, 4, 4, 0] },
+    label: { show: true, position: 'right', formatter: '{c}%', color: 'var(--ink-2)', fontSize: 11 },
+    data: alloc.map((a) => (a.group === g ? +a.w.toFixed(1) : null)),
+  })),
+};
+// group exposure for the table under the chart
+const exposure = groups.map((g) => ({ g, w: alloc.filter((a) => a.group === g).reduce((s, a) => s + a.w, 0) }));
+
+// NAV vs benchmark (same unit, NT$ → one axis)
+const navOption = P?.series?.length > 0 && {
+  grid: { left: 4, right: 16, top: 32, bottom: 0, containLabel: true },
+  legend: { data: ['模擬投組', `${companies[P.benchmark]?.name ?? P.benchmark}（同額買進持有）`] },
+  tooltip: { trigger: 'axis', valueFormatter: 'fmt:plain' },
+  dataZoom: [{ type: 'inside' }],
+  xAxis: { type: 'category', data: P.series.map((r: any) => r[0]), axisLabel: { hideOverlap: true } },
+  yAxis: { type: 'value', scale: true },
+  series: [
+    { name: '模擬投組', type: 'line', data: P.series.map((r: any) => r[1]), showSymbol: P.series.length < 3, symbolSize: 8, lineStyle: { width: 2, color: 'var(--s1)' }, itemStyle: { color: 'var(--s1)' },
+      markLine: { silent: true, symbol: 'none', data: [{ yAxis: P.capital }], lineStyle: { color: 'var(--axis)', type: 'dashed' }, label: { formatter: '本金', color: 'var(--ink-2)' } } },
+    { name: `${companies[P.benchmark]?.name ?? P.benchmark}（同額買進持有）`, type: 'line', data: P.series.map((r: any) => r[2]), showSymbol: P.series.length < 3, symbolSize: 8, lineStyle: { width: 2, color: 'var(--s2)', type: 'dashed' }, itemStyle: { color: 'var(--s2)' } },
+  ],
+};
+const opsByDate = (d: string) => [...(P?.fills ?? []).filter((f: any) => f.date === d), ...(P?.pending ?? []).filter((o: any) => o.date === d).map((o: any) => ({ ...o, pending: true }))];
+const sideText: Record<string, string> = { buy: '買進', sell: '賣出', dividend: '股利', split: '分割' };
+const isoDay = (d: Date) => d.toISOString().slice(0, 10);
+const nextTradeNote = P?.pending?.length ? `${P.pending.length} 筆委託待成交（以委託日收盤價成交）` : '';
+---
+<Base title="模擬投組" description="假設 50 萬台幣的模擬投資組合，每日記錄操作想法與損益。">
+  <div class="page-head">
+    <h1>模擬投組 <small>Paper Portfolio</small></h1>
+    <p class="lead">假設有 NT$500,000，只做台股現股買賣（含零股），每天寫下操作想法並記錄損益。這是研究用的紙上模擬，不是真實帳戶，也不是投資建議。</p>
+    <p class="meta">起始日 {P?.start} · 資料至 {P?.asOf ?? '尚未成交'} · {nextTradeNote}</p>
+  </div>
+
+  {P && (
+    <div class="tiles" style="--n:6">
+      <div class="card tile"><span class="label">總資產</span><span class="value">{nt(P.nav)}</span><span class="foot">本金 {nt(P.capital)}</span></div>
+      <div class="card tile"><span class="label">總報酬</span><span class:list={['value', tone(P.ret)]}>{pct(P.ret, 2)}</span><span class:list={['foot', tone(P.nav - P.capital)]}>{signed(P.nav - P.capital)} 元</span></div>
+      <div class="card tile"><span class="label">對比 {companies[P.benchmark]?.name}</span><span class:list={['value', tone(P.benchRet == null ? null : P.ret - P.benchRet)]}>{P.benchRet == null ? '—' : pct(+(P.ret - P.benchRet).toFixed(2), 2)}</span><span class="foot">基準報酬 {pct(P.benchRet, 2)}</span></div>
+      <div class="card tile"><span class="label">現金比重</span><span class="value">{((P.cash / P.nav) * 100).toFixed(1)}%</span><span class="foot">{nt(P.cash)} 元</span></div>
+      <div class="card tile"><span class="label">未實現損益</span><span class:list={['value', tone(P.unrealized)]}>{signed(P.unrealized)}</span><span class:list={['foot', tone(P.realized)]}>已實現 {signed(P.realized)} · 勝率 {P.winRate == null ? '—' : `${P.winRate}%`}</span></div>
+      <div class="card tile"><span class="label">最大回撤</span><span class:list={['value', tone(P.maxDrawdown)]}>{P.maxDrawdown ? `${P.maxDrawdown.toFixed(2)}%` : '—'}</span><span class="foot">手續費 {nt(P.fees)} · 稅 {nt(P.taxes)}</span></div>
+    </div>
+  )}
+
+  <section>
+    <h2>淨值走勢 <span class="en">NAV vs Benchmark</span></h2>
+    <p class="sub">模擬投組的總資產，和「同一天把 50 萬全部買進 {companies[P?.benchmark]?.name}」相比。虛線是本金。</p>
+    <div class="card">
+      {navOption ? <Chart option={navOption} label="模擬投組淨值與基準比較" height={300} ranges={[['1月', 21], ['3月', 63], ['全部', 10000]]} defaultRange={10000} />
+        : <p class="table-empty">第一批委託會在 {P?.pending?.[0]?.date} 收盤成交，之後每天更新淨值。</p>}
+    </div>
+  </section>
+
+  <section>
+    <h2>{live ? '目前配置' : '預估配置'} <span class="en">Allocation</span></h2>
+    <p class="sub">{live ? '各持股佔總資產比重，顏色代表所屬產業。' : '尚未成交，以最新收盤價估算第一批委託成交後的配置。'} 單一個股上限 {(P?.limits?.max_position ?? 0.25) * 100}%、現金下限 {(P?.limits?.min_cash ?? 0.1) * 100}%。</p>
+    <div class="card">
+      <Chart option={allocOption} label="模擬投組配置比重" height={alloc.length * 28 + 50}>
+        <table><thead><tr><th>類別</th><th class="n">比重</th></tr></thead><tbody>{exposure.map((e) => <tr><td>{e.g}</td><td class="n">{e.w.toFixed(1)}%</td></tr>)}</tbody></table>
+      </Chart>
+    </div>
+  </section>
+
+  {live && (
+    <section>
+      <h2>持股 <span class="en">Holdings</span></h2>
+      <p class="sub">成本含買進手續費。點欄位標題排序。</p>
+      <div class="card scroll">
+        <table>
+          <thead><tr><th data-sort="text">股票</th><th class="n" data-sort="num">股數</th><th class="n" data-sort="num">成本</th><th class="n" data-sort="num">收盤</th><th class="n" data-sort="num">市值</th><th class="n" data-sort="num">權重</th><th class="n" data-sort="num">損益</th><th class="n" data-sort="num">報酬</th><th>持有理由</th></tr></thead>
+          <tbody>
+            {P.positions.map((p: any) => (
+              <tr>
+                <td class="nowrap" data-v={p.name}>{stockUrl(p.id) ? <a href={stockUrl(p.id)}>{p.name}</a> : p.name} <span class="en">{p.id}</span></td>
+                <td class="n" data-v={p.shares}>{nt(p.shares)}</td>
+                <td class="n" data-v={p.avgCost}>{p.avgCost.toLocaleString('en-US')}</td>
+                <td class="n" data-v={p.close}>{p.close.toLocaleString('en-US')}</td>
+                <td class="n" data-v={p.value}>{nt(p.value)}</td>
+                <td class="n" data-v={p.weight}>{p.weight}%</td>
+                <td class:list={['n', tone(p.upl)]} data-v={p.upl}>{signed(p.upl)}</td>
+                <td class:list={['n', tone(p.uplPct)]} data-v={p.uplPct}>{pct(p.uplPct, 2)}</td>
+                <td class="muted" style="min-width:240px">{p.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section>
+    <h2>每日操作想法 <span class="en">Daily Decisions</span></h2>
+    <p class="sub">每天 10:00 寫下判斷與委託，當日收盤價成交。之後回頭看，判斷對錯一目了然。</p>
+    <div class="stack">
+      {opsRendered.map(({ o, Content }, i) => {
+        // orders placed in this entry: front matter `orders:` (e.g. a weekend plan for Monday), else the entry's own date
+        const linked = opsByDate(isoDay(o.data.orders ?? o.data.date));
+        return (
+          <details class="card" open={i === 0}>
+            <summary><b style="color:var(--ink)">{isoDay(o.data.date)} · {o.data.title}</b>{o.data.summary && <div class="meta" style="margin-top:2px">{o.data.summary}</div>}</summary>
+            <div class="prose" style="margin-top:12px"><Content /></div>
+            {linked.length > 0 && (
+              <div class="scroll" style="margin-top:12px">
+                <table>
+                  <thead><tr><th>委託日</th><th>動作</th><th>股票</th><th class="n">股數</th><th class="n">成交價</th><th class="n">金額</th><th>狀態</th></tr></thead>
+                  <tbody>{linked.map((f: any) => (
+                    <tr>
+                      <td class="nowrap muted">{f.date}</td>
+                      <td class:list={['nowrap', f.side === 'buy' ? 'up' : f.side === 'sell' ? 'down' : '']}>{sideText[f.side ?? f.type]}</td>
+                      <td class="nowrap">{f.name} <span class="en">{f.id}</span></td>
+                      <td class="n">{nt(f.shares)}</td>
+                      <td class="n">{f.pending ? '—' : f.price.toLocaleString('en-US')}</td>
+                      <td class="n">{f.pending ? `≈ ${nt(f.shares * (S[f.id]?.close ?? 0))}` : nt(f.amount)}</td>
+                      <td class="nowrap muted">{f.pending ? '待成交' : `${f.fillDate} 成交`}</td>
+                    </tr>
+                  ))}</tbody>
+                </table>
+              </div>
+            )}
+          </details>
+        );
+      })}
+    </div>
+  </section>
+
+  <section>
+    <h2>交易紀錄 <span class="en">Trade Log</span></h2>
+    <p class="sub">所有成交（含費用與稅）。賣出列會顯示已實現損益。</p>
+    <div class="card scroll">
+      {(P?.fills ?? []).length === 0 ? <p class="table-empty">尚無成交。</p> : (
+        <table>
+          <thead><tr><th data-sort="text">成交日</th><th data-sort="text">動作</th><th data-sort="text">股票</th><th class="n" data-sort="num">股數</th><th class="n" data-sort="num">價格</th><th class="n" data-sort="num">金額</th><th class="n" data-sort="num">費用+稅</th><th class="n" data-sort="num">已實現</th><th>理由</th></tr></thead>
+          <tbody>
+            {[...P.fills].reverse().map((f: any) => (
+              <tr>
+                <td class="nowrap muted" data-v={f.fillDate}>{f.fillDate}</td>
+                <td class:list={['nowrap', f.side === 'buy' ? 'up' : f.side === 'sell' ? 'down' : '']} data-v={f.side}>{sideText[f.side]}</td>
+                <td class="nowrap" data-v={f.name}>{f.name} <span class="en">{f.id}</span></td>
+                <td class="n" data-v={f.shares}>{nt(f.shares)}{f.wanted && f.wanted !== f.shares ? ` / ${f.wanted}` : ''}</td>
+                <td class="n" data-v={f.price}>{f.price.toLocaleString('en-US')}</td>
+                <td class="n" data-v={f.amount}>{nt(f.amount)}</td>
+                <td class="n" data-v={f.fee + f.tax}>{nt(f.fee + f.tax)}</td>
+                <td class:list={['n', tone(f.pnl)]} data-v={f.pnl ?? ''}>{f.pnl == null ? '' : `${signed(f.pnl)}（${pct(f.pnlPct, 1)}）`}</td>
+                <td class="muted" style="min-width:220px">{f.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      {(P?.rejected ?? []).length > 0 && <p class="meta">未成交：{P.rejected.map((r: any) => `${r.date} ${r.name} ${sideText[r.side]}（${r.why}）`).join('、')}</p>}
+    </div>
+  </section>
+
+  <section>
+    <h2>規則 <span class="en">Rules</span></h2>
+    <div class="card">
+      <ul class="tight">
+        <li><b>範圍</b>：只做台股上市櫃普通股現股買賣（含零股）。不融資融券、不質押、不借券、不當沖、不買衍生品、不買興櫃。</li>
+        <li><b>成交</b>：每天 10:00 寫下決策，以當日收盤價成交（避免用到盤後才知道的資訊）；休市順延。</li>
+        <li><b>成本</b>：手續費 0.1425%（每筆最低 20 元），賣出證交稅 0.3%，不打折。</li>
+        <li><b>風控</b>：單一個股 ≤ {(P?.limits?.max_position ?? 0.25) * 100}%、單一環節 ≤ {(P?.limits?.max_segment ?? 0.3) * 100}%、現金 ≥ {(P?.limits?.min_cash ?? 0.1) * 100}%；每天最多 {P?.limits?.max_trades_per_day ?? 3} 筆。</li>
+        <li><b>賣出條件</b>：對應的論點支柱失效、從成本跌超過 15% 時強制重新檢討、權重超過上限時減碼。</li>
+        <li><b>透明</b>：委託簿在 <code>data/portfolio/orders.yaml</code>，損益由腳本每天重算，任何人都能驗證。</li>
+      </ul>
+    </div>
+  </section>
+</Base>

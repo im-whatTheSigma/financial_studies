@@ -29,6 +29,7 @@ const updated = summary.updatedAt
         <a class="brand" href={href('/')}>產業研究</a>
         <nav aria-label="主選單">
           <a href={href('/')} aria-current={path === href('/') ? 'page' : undefined}>今日</a>
+          <a href={href('/portfolio/')} aria-current={at('/portfolio/')}>模擬投組</a>
           {industries.map((i) => <a href={href(`/industry/${i.slug}/`)} aria-current={at(`/industry/${i.slug}/`)}>{i.name}</a>)}
           <a href={href('/glossary/')} aria-current={at('/glossary/')}>名詞庫</a>
           <a href={href('/log/')} aria-current={at('/log/')}>日誌</a>

@@ -3,7 +3,7 @@
 // The rules are deliberately simple and printed on the site so anyone can check them.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { companies, industries, universe, readJson, STOCKS, DATA } from './lib.mjs';
+import { companies, industries, industryIds as universe, readJson, STOCKS, DATA } from './lib.mjs';
 
 const median = (xs) => {
   const v = xs.filter((x) => x != null && Number.isFinite(x)).sort((a, b) => a - b);

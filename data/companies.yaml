@@ -85,3 +85,6 @@ OKTA: { name: Okta, en: Okta, market: us, what: 身分識別與存取管理 IAM 
 "6752": { name: 叡揚, en: Gss, market: tw, what: 軟體與資安解決方案 }
 "2480": { name: 敦陽科, en: Stark Technology, market: tw, what: 系統整合與資安建置 }
 "00875": { name: 國泰網路資安 ETF, en: Cathay Cybersecurity ETF, market: tw, what: 追蹤全球網路資安股的 ETF，當作產業基準 }
+
+# ── 基準 (Benchmark) ──
+"0050": { name: 元大台灣50, en: Yuanta Taiwan Top 50 ETF, market: tw, what: 追蹤台灣市值前 50 大公司的 ETF，模擬投組的比較基準 }

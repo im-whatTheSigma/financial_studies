@@ -33,6 +33,7 @@ export const industries: Industry[] = readdirSync(join(DATA, 'industries'))
 
 export const glossary: { term: string; aka?: string[]; en: string; def: string }[] = yaml('glossary.yaml');
 
+export const portfolio = json('portfolio/state.json');
 export const summary = json('market/summary.json') ?? { updatedAt: null, stocks: {}, industries: {} };
 export const stockData = (id: string) => json(`market/stocks/${id}.json`);
 

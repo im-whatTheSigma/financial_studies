@@ -33,13 +33,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain data/market)" ]; then
+          if [ -z "$(git status --porcelain data/market data/portfolio)" ]; then
             echo "No market changes."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market
+          git add data/market data/portfolio
           git commit -m "Update market data $(TZ=Asia/Taipei date +%F)"
           git push
           gh workflow run deploy.yml --ref main

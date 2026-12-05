@@ -1,0 +1,103 @@
+{
+ "generatedAt": "2026-12-05T05:41:22.653Z",
+ "asOf": null,
+ "start": "2026-12-07",
+ "capital": 500000,
+ "benchmark": "0050",
+ "limits": {
+  "max_position": 0.25,
+  "max_segment": 0.3,
+  "min_cash": 0.1,
+  "max_trades_per_day": 3
+ },
+ "nav": 500000,
+ "cash": 500000,
+ "invested": 0,
+ "ret": 0,
+ "benchRet": null,
+ "realized": 0,
+ "unrealized": 0,
+ "fees": 0,
+ "taxes": 0,
+ "dividends": 0,
+ "maxDrawdown": 0,
+ "winRate": null,
+ "positions": [],
+ "series": [],
+ "fills": [],
+ "rejected": [],
+ "pending": [
+  {
+   "date": "2026-12-07",
+   "id": "2330",
+   "side": "buy",
+   "shares": 44,
+   "reason": "核心持股。CoWoS 與先進製程獨占，近 3 月營收年增 55.9% 且加速，本益比在 5 年中位（50%）",
+   "i": 0,
+   "name": "台積電"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "6274",
+   "side": "buy",
+   "shares": 48,
+   "reason": "高階 CCL 單機價值量提升；營收年增 125% 且加速，3 個月跌 43% 後本益比位階 53%，比台光電（85%）便宜",
+   "i": 1,
+   "name": "台燿"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "3661",
+   "side": "buy",
+   "shares": 9,
+   "reason": "ASIC 設計服務；營收年增 428% 大幅加速、站上季線，本益比位階 49%",
+   "i": 2,
+   "name": "世芯-KY"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "2345",
+   "side": "buy",
+   "shares": 19,
+   "reason": "AI 叢集網路交換器；營收年增 72% 加速，本益比位階 11%（5 年低檔）",
+   "i": 3,
+   "name": "智邦"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "3017",
+   "side": "buy",
+   "shares": 10,
+   "reason": "液冷放量論點；營收年增 44.5% 但在放緩，先小部位觀察",
+   "i": 4,
+   "name": "奇鋐"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "2344",
+   "side": "buy",
+   "shares": 254,
+   "reason": "記憶體上行週期 + TrustME 安全快閃（PQC）；營收年增 268% 加速，本益比 7.7（位階 28%）",
+   "i": 5,
+   "name": "華邦電"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "3529",
+   "side": "buy",
+   "shares": 9,
+   "reason": "PQC / PUF 安全 IP，毛利率近 100%；站上季線、本益比位階 12%",
+   "i": 6,
+   "name": "力旺"
+  },
+  {
+   "date": "2026-12-07",
+   "id": "6752",
+   "side": "buy",
+   "shares": 195,
+   "reason": "台股資安中唯一 4/4 訊號；本益比 13.5、位階 29%，不追 3 個月已漲 70% 的資安服務股",
+   "i": 7,
+   "name": "叡揚"
+  }
+ ]
+}
