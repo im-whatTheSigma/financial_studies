@@ -6,10 +6,10 @@ import { href } from '../lib/site';
 interface Props { title?: string; description?: string }
 const { title, description = '每日更新的產業鏈研究筆記：產業架構、零組件、毛利率、論點與反方論點。' } = Astro.props;
 const path = Astro.url.pathname;
-const at = (p: string) => (path === href(p) || (p !== '/' && path.startsWith(href(p))) ? 'page' : undefined);
+const at = (p: string) => (path.startsWith(href(p)) ? 'page' : undefined);
 const updated = summary.updatedAt
-  ? new Date(summary.updatedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', dateStyle: 'medium', timeStyle: 'short' })
-  : '尚未抓取資料';
+  ? new Date(summary.updatedAt).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
+  : '尚未抓取';
 ---
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -19,6 +19,9 @@ const updated = summary.updatedAt
     <title>{title ? `${title} · 產業研究` : '產業研究 Financial Studies'}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <script is:inline>
+      try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+    </script>
   </head>
   <body>
     <header class="top">
@@ -30,7 +33,7 @@ const updated = summary.updatedAt
           <a href={href('/glossary/')} aria-current={at('/glossary/')}>名詞庫</a>
           <a href={href('/log/')} aria-current={at('/log/')}>日誌</a>
         </nav>
-        <span class="stamp">資料更新：{updated}</span>
+        <button class="theme-btn" type="button" id="theme" aria-label="切換深淺色" title="切換深淺色">◐</button>
       </div>
     </header>
     <main class="wrap" id="main">
@@ -38,11 +41,12 @@ const updated = summary.updatedAt
     </main>
     <footer>
       <div class="wrap">
+        資料更新：{updated}（台北時間）。資料來源：FinMind（台股）、Yahoo Finance（美股）。台股慣例<span class="up">紅漲</span><span class="down">綠跌</span>。<br />
         本站為個人研究筆記與公開資料整理，訊號為公開的機械式規則，不構成投資建議；作者非持牌投資顧問，投資請自負風險。
-        資料來源：FinMind（台股）、Yahoo Finance（美股）。台股慣例<span class="up">紅漲</span><span class="down">綠跌</span>。
       </div>
     </footer>
     <script is:inline src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
     <script is:inline src={href('/charts.js')}></script>
+    <script is:inline src={href('/ui.js')}></script>
   </body>
 </html>

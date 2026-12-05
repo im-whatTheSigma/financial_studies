@@ -42,7 +42,9 @@ export const positions = (id: string) =>
     ind.layers.flatMap((l) => l.segments.filter((s) => s.companies.includes(id)).map((s) => ({ ind, layer: l, seg: s }))),
   );
 
-export const allIds = [...new Set(industries.flatMap((i) => i.layers.flatMap((l) => l.segments.flatMap((s) => s.companies))))];
+export const industriesOf = (id: string) => [...new Set(positions(id).map((p) => p.ind.slug))];
+
+export const allIds =[...new Set(industries.flatMap((i) => i.layers.flatMap((l) => l.segments.flatMap((s) => s.companies))))];
 
 // ── formatting ──
 export const pct = (v: number | null | undefined, digits = 1) =>

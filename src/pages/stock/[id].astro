@@ -14,13 +14,18 @@ const d = stockData(id) ?? {};
 const pos = positions(id);
 const cur = c.market === 'tw' ? 'NT$' : 'US$';
 
-// 股價 + 60 日均線 (one axis, two series)
+// Peers: other companies in the same segments, for quick comparison
+const peers = [...new Set(pos.flatMap((p) => p.seg.companies))].filter((x) => x !== id);
+const S = summary.stocks as Record<string, any>;
+
+// 股價 + 60 日均線 (one axis, two series), zoomable
 const price: [string, number][] = d.price ?? [];
 const ma = price.map((_, i) => (i < 59 ? null : +(price.slice(i - 59, i + 1).reduce((s, r) => s + r[1], 0) / 60).toFixed(2)));
 const priceOption = {
-  grid: { left: 8, right: 16, top: 32, bottom: 8, containLabel: true },
+  grid: { left: 4, right: 16, top: 32, bottom: 0, containLabel: true },
   legend: { data: ['收盤價', '60 日均線'] },
   tooltip: { trigger: 'axis' },
+  dataZoom: [{ type: 'inside' }],
   xAxis: { type: 'category', data: price.map((r) => r[0]), axisLabel: { hideOverlap: true } },
   yAxis: { type: 'value', scale: true },
   series: [
@@ -31,17 +36,18 @@ const priceOption = {
 
 // 月營收 (bars) and its YoY (separate chart — never two y-axes)
 const rev: [string, number, number | null][] = (d.rev ?? []).slice(-24);
+const revLabels = rev.map((r) => r[0].slice(2).replace('-', '/'));
 const revOption = {
-  grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
-  tooltip: { trigger: 'axis', valueFormatter: 'fmt:yi' },
-  xAxis: { type: 'category', data: rev.map((r) => r[0].slice(2).replace('-', '/')) },
+  grid: { left: 4, right: 8, top: 24, bottom: 0, containLabel: true },
+  tooltip: { trigger: 'axis', valueFormatter: 'fmt:yi', axisPointer: { type: 'shadow' } },
+  xAxis: { type: 'category', data: revLabels },
   yAxis: { type: 'value', name: '億元', axisLabel: { formatter: 'fmt:yiAxis' } },
   series: [{ name: '月營收', type: 'bar', barMaxWidth: 16, data: rev.map((r) => r[1]), itemStyle: { color: 'var(--s1)', borderRadius: [4, 4, 0, 0] } }],
 };
 const yoyOption = {
-  grid: { left: 8, right: 16, top: 16, bottom: 8, containLabel: true },
+  grid: { left: 4, right: 8, top: 24, bottom: 0, containLabel: true },
   tooltip: { trigger: 'axis', valueFormatter: 'fmt:pct' },
-  xAxis: { type: 'category', data: rev.map((r) => r[0].slice(2).replace('-', '/')) },
+  xAxis: { type: 'category', data: revLabels },
   yAxis: { type: 'value', axisLabel: { formatter: 'fmt:pctAxis' } },
   series: [{
     name: '年增率', type: 'line', data: rev.map((r) => r[2]), symbolSize: 8, lineStyle: { width: 2, color: 'var(--s1)' }, itemStyle: { color: 'var(--s1)', borderColor: 'var(--surface)', borderWidth: 2 },
@@ -49,16 +55,16 @@ const yoyOption = {
   }],
 };
 
-// 三率 (all percentages → one axis is fine)
+// 三率 (all percentages → one axis)
 const fin = d.fin ?? [];
 const finOption = {
-  grid: { left: 8, right: 16, top: 32, bottom: 8, containLabel: true },
+  grid: { left: 4, right: 16, top: 32, bottom: 0, containLabel: true },
   legend: { data: ['毛利率', '營益率', '淨利率'] },
   tooltip: { trigger: 'axis', valueFormatter: 'fmt:plain' },
   xAxis: { type: 'category', data: fin.map((f: any) => f.q) },
   yAxis: { type: 'value', axisLabel: { formatter: 'fmt:pctAxis' } },
   series: [['gm', '毛利率', 'var(--s1)'], ['om', '營益率', 'var(--s2)'], ['nm', '淨利率', 'var(--s3)']].map(([k, n, col]) => ({
-    name: n, type: 'line', data: fin.map((f: any) => f[k]), symbolSize: 8,
+    name: n, type: 'line', data: fin.map((f: any) => f[k]), symbolSize: 8, emphasis: { focus: 'series' },
     lineStyle: { width: 2, color: col }, itemStyle: { color: col, borderColor: 'var(--surface)', borderWidth: 2 },
   })),
 };
@@ -66,8 +72,9 @@ const finOption = {
 // 本益比 with its 5-year 10th/90th percentile band
 const per = d.per;
 const perOption = per && {
-  grid: { left: 8, right: 48, top: 16, bottom: 8, containLabel: true },
+  grid: { left: 4, right: 40, top: 16, bottom: 0, containLabel: true },
   tooltip: { trigger: 'axis', valueFormatter: 'fmt:plain' },
+  dataZoom: [{ type: 'inside' }],
   xAxis: { type: 'category', data: per.series.map((r: any) => r[0]), axisLabel: { hideOverlap: true } },
   yAxis: { type: 'value', scale: true },
   series: [{
@@ -79,62 +86,106 @@ const perOption = per && {
     },
   }],
 };
+const fmtNum = (v: number) => (v >= 1000 ? v.toLocaleString('en-US', { maximumFractionDigits: 0 }) : v.toLocaleString('en-US', { maximumFractionDigits: 2 }));
 ---
 <Base title={`${c.name} ${id}`} description={c.what}>
-  <h1>{c.name} <small>{c.en} · {id}</small></h1>
-  <p class="lead">{c.what}</p>
-  <p class="sub">
-    在產業鏈的位置：
-    {pos.map((p, i) => <>{i > 0 && '、'}<a href={href(`/industry/${p.ind.slug}/`)}>{p.ind.name}</a> › {p.seg.name}</>)}
-  </p>
+  <div class="page-head">
+    <h1>{c.name} <small>{c.en} · {id}</small></h1>
+    <p class="lead">{c.what}</p>
+    <p class="meta">
+      在產業鏈的位置：
+      {pos.map((p, i) => <>{i > 0 && '、'}<a href={href(`/industry/${p.ind.slug}/#${p.seg.id}`)}>{p.ind.name} › {p.seg.name}</a></>)}
+    </p>
+  </div>
 
   {m ? (
     <>
-      <div class="grid g4">
-        <div class="card tile"><div class="label">收盤 {m.date}</div><div class="value">{cur} {m.close?.toLocaleString()}</div><div class:list={['label', tone(m.chg_1d)]}>{pct(m.chg_1d)} 今日</div></div>
-        <div class="card tile"><div class="label">漲跌 1月 / 3月 / 1年</div><div class="value" style="font-size:18px"><span class={tone(m.chg_1m)}>{pct(m.chg_1m, 0)}</span> / <span class={tone(m.chg_3m)}>{pct(m.chg_3m, 0)}</span> / <span class={tone(m.chg_1y)}>{pct(m.chg_1y, 0)}</span></div></div>
-        {m.rev_yoy_3m != null && <div class="card tile"><div class="label">近3月營收年增（{m.rev_month}）</div><div class:list={['value', tone(m.rev_yoy_3m)]}>{pct(m.rev_yoy_3m)}</div><div class="label">前3月 {pct(m.rev_yoy_prev3m)}</div></div>}
-        {m.gm_last != null && <div class="card tile"><div class="label">毛利率（{m.gm_q}）</div><div class="value">{m.gm_last.toFixed(1)}%</div><div class="label">營益率 {m.om_last?.toFixed(1)}% · 淨利率 {m.nm_last?.toFixed(1)}%</div></div>}
-        {m.per != null && <div class="card tile"><div class="label">本益比</div><div class="value">{m.per.toFixed(1)}</div><div class="label">近 5 年百分位 {m.per_pct}%</div></div>}
+      <div class="tiles" style={`--n:${3 + [m.rev_yoy_3m, m.gm_last, m.per].filter((v) => v != null).length}`}>
+        <div class="card tile"><span class="label">收盤 · {m.date}</span><span class="value">{fmtNum(m.close)}</span><span class:list={['foot', tone(m.chg_1d)]}>{cur} · 今日 {pct(m.chg_1d)}</span></div>
+        <div class="card tile"><span class="label">近 1 月</span><span class:list={['value', tone(m.chg_1m)]}>{pct(m.chg_1m)}</span><span class:list={['foot', tone(m.chg_1w)]}>近 1 週 {pct(m.chg_1w)}</span></div>
+        <div class="card tile"><span class="label">近 3 月</span><span class:list={['value', tone(m.chg_3m)]}>{pct(m.chg_3m)}</span><span class:list={['foot', tone(m.chg_1y)]}>近 1 年 {pct(m.chg_1y)}</span></div>
+        {m.rev_yoy_3m != null && <div class="card tile"><span class="label">近 3 月營收年增</span><span class:list={['value', tone(m.rev_yoy_3m)]}>{pct(m.rev_yoy_3m)}</span><span class="foot">前 3 月 {pct(m.rev_yoy_prev3m)} · 至 {m.rev_month}</span></div>}
+        {m.gm_last != null && <div class="card tile"><span class="label">毛利率 · {m.gm_q}</span><span class="value">{m.gm_last.toFixed(1)}%</span><span class="foot">營益率 {m.om_last?.toFixed(1)}% · 淨利率 {m.nm_last?.toFixed(1)}%</span></div>}
+        {m.per != null && <div class="card tile"><span class="label">本益比</span><span class="value">{m.per.toFixed(1)}</span><span class="foot">近 5 年百分位 {m.per_pct}%</span></div>}
       </div>
-      <p style="margin-top:12px">
+      <p class="meta">
         {Object.entries(m.signals).map(([k, v]) => { const [cl, t] = SIGNAL_TEXT[k][v as string]; return <span class:list={['sig', cl]}>{t}</span>; })}
-        {m.scoreOf > 0 && <span class="sub">分數 {m.score}/{m.scoreOf}（規則見<a href={href('/')}>首頁</a>）</span>}
+        {m.scoreOf > 0 && <span>分數 {m.score}/{m.scoreOf}（規則見<a href={href('/')}>首頁</a>）</span>}
       </p>
     </>
-  ) : <p class="sub">尚無市場資料。</p>}
+  ) : <p class="meta">尚無市場資料。</p>}
 
-  {price.length > 0 && (<><h2>股價 <span class="en">Price</span></h2><div class="card"><Chart option={priceOption} label={`${c.name} 近一年股價與 60 日均線`} /></div></>)}
+  {price.length > 0 && (
+    <section>
+      <h2>股價 <span class="en">Price</span></h2>
+      <p class="sub">滾輪或雙指可縮放，拖曳可平移。虛線是 60 日均線（季線）。</p>
+      <div class="card">
+        <Chart option={priceOption} label={`${c.name} 股價與 60 日均線`} ranges={[['1月', 21], ['3月', 63], ['6月', 126], ['1年', 250]]} defaultRange={250} />
+      </div>
+    </section>
+  )}
 
   {rev.length > 0 && (
-    <>
+    <section>
       <h2>月營收 <span class="en">Monthly Revenue</span></h2>
-      <div class="grid g2">
-        <div class="card"><b>營收（億元）</b><Chart option={revOption} label={`${c.name} 月營收`} height={260} /></div>
-        <div class="card"><b>年增率 YoY</b><Chart option={yoyOption} label={`${c.name} 月營收年增率`} height={260}>
-          <table><thead><tr><th>月份</th><th class="n">營收（億）</th><th class="n">年增率</th></tr></thead>
-          <tbody>{[...rev].reverse().map((r) => <tr><td>{r[0]}</td><td class="n">{(r[1] / 1e8).toFixed(1)}</td><td class:list={['n', tone(r[2])]}>{pct(r[2])}</td></tr>)}</tbody></table>
-        </Chart></div>
+      <p class="sub">台股每月 10 日前公布上個月營收。年增率去掉季節性，比月增率更能看出趨勢。</p>
+      <div class="grid cols-2">
+        <div class="card"><div class="card-title">營收 <span class="en">億元</span></div><Chart option={revOption} label={`${c.name} 月營收`} height={260} /></div>
+        <div class="card"><div class="card-title">年增率 <span class="en">YoY</span></div><Chart option={yoyOption} label={`${c.name} 月營收年增率`} height={260} /></div>
       </div>
-    </>
+      <div class="card" style="margin-top:12px">
+        <details>
+          <summary>月營收表格</summary>
+          <div class="scroll"><table><thead><tr><th>月份</th><th class="n">營收（億）</th><th class="n">年增率</th></tr></thead>
+          <tbody>{[...rev].reverse().map((r) => <tr><td>{r[0]}</td><td class="n">{(r[1] / 1e8).toFixed(1)}</td><td class:list={['n', tone(r[2])]}>{pct(r[2])}</td></tr>)}</tbody></table></div>
+        </details>
+      </div>
+    </section>
   )}
 
   {fin.length > 0 && (
-    <>
+    <section>
       <h2>三率 <span class="en">Gross / Operating / Net Margin</span></h2>
-      <p class="sub">毛利率看產品定價權，營益率看本業效率，淨利率含業外。</p>
+      <p class="sub">毛利率看產品定價權，營益率看本業效率，淨利率含業外。點圖例可隱藏某條線。</p>
       <div class="card"><Chart option={finOption} label={`${c.name} 季度三率走勢`}>
         <table><thead><tr><th>季度</th><th class="n">毛利率</th><th class="n">營益率</th><th class="n">淨利率</th><th class="n">EPS</th></tr></thead>
         <tbody>{[...fin].reverse().map((f: any) => <tr><td>{f.q}</td><td class="n">{f.gm}%</td><td class="n">{f.om}%</td><td class="n">{f.nm}%</td><td class="n">{f.eps ?? '—'}</td></tr>)}</tbody></table>
       </Chart></div>
-    </>
+    </section>
   )}
 
   {perOption && (
-    <>
+    <section>
       <h2>本益比位階 <span class="en">P/E Band</span></h2>
-      <p class="sub">虛線為近 5 年本益比的第 10 與第 90 百分位。</p>
-      <div class="card"><Chart option={perOption} label={`${c.name} 近 5 年本益比`} height={260} /></div>
-    </>
+      <p class="sub">虛線為近 5 年本益比的第 10 與第 90 百分位：靠近上緣 = 市場給的評價已經很高。</p>
+      <div class="card"><Chart option={perOption} label={`${c.name} 近 5 年本益比`} height={260} ranges={[['1年', 50], ['3年', 150], ['5年', 260]]} defaultRange={260} /></div>
+    </section>
+  )}
+
+  {peers.length > 0 && (
+    <section>
+      <h2>同環節比較 <span class="en">Peers</span></h2>
+      <p class="sub">和同一環節的公司放在一起看。點欄位標題排序。</p>
+      <div class="card scroll">
+        <table>
+          <thead><tr><th data-sort="text">公司</th><th class="n" data-sort="num">1月</th><th class="n" data-sort="num">3月</th><th class="n" data-sort="num">營收年增</th><th class="n" data-sort="num">毛利率</th><th class="n" data-sort="num">本益比</th></tr></thead>
+          <tbody>
+            {[id, ...peers].map((p) => {
+              const x = S[p];
+              return (
+                <tr>
+                  <td class="nowrap" data-v={companies[p]?.name}>{p === id ? <b>{c.name}</b> : <a href={href(`/stock/${p}/`)}>{companies[p]?.name}</a>} <span class="en">{p}</span></td>
+                  <td class:list={['n', tone(x?.chg_1m)]} data-v={x?.chg_1m}>{pct(x?.chg_1m)}</td>
+                  <td class:list={['n', tone(x?.chg_3m)]} data-v={x?.chg_3m}>{pct(x?.chg_3m)}</td>
+                  <td class:list={['n', tone(x?.rev_yoy_3m)]} data-v={x?.rev_yoy_3m}>{pct(x?.rev_yoy_3m)}</td>
+                  <td class="n" data-v={x?.gm_last}>{x?.gm_last == null ? '—' : `${x.gm_last.toFixed(1)}%`}</td>
+                  <td class="n" data-v={x?.per}>{x?.per == null ? '—' : x.per.toFixed(1)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
   )}
 </Base>

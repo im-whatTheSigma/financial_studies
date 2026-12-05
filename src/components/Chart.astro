@@ -1,11 +1,23 @@
 ---
 // One ECharts chart. `option` is plain JSON (colors as var(--token), formatters as "fmt:name").
+//   links:  url per data index → clicking a mark navigates there
+//   ranges: [label, points] buttons that zoom the x-axis to the last N points (needs dataZoom in option)
 // Put a table view in the default slot; it is shown under a <details> toggle.
-interface Props { option: object; label: string; tall?: boolean; height?: number }
-const { option, label, tall, height } = Astro.props;
+interface Props {
+  option: object; label: string; height?: number; links?: (string | null)[];
+  ranges?: [string, number][]; defaultRange?: number;
+}
+const { option, label, height = 320, links, ranges, defaultRange } = Astro.props;
+const id = 'c' + Math.random().toString(36).slice(2, 9);
 const hasTable = Astro.slots.has('default');
+const pick = defaultRange ?? ranges?.at(-1)?.[1];
 ---
-<div class:list={['chart', { tall }]} style={height ? `height:${height}px` : undefined} role="img" aria-label={label} data-option={JSON.stringify(option)}></div>
+{ranges && (
+  <div class="chart-tools" data-range-for={id} role="group" aria-label="期間">
+    {ranges.map(([t, n]) => <button type="button" class="seg-btn" data-days={n} aria-pressed={String(n === pick)}>{t}</button>)}
+  </div>
+)}
+<div class="chart" id={id} style={`height:${height}px`} role="img" aria-label={label} data-option={JSON.stringify(option)} data-links={links ? JSON.stringify(links) : undefined}></div>
 {hasTable && (
   <details>
     <summary>表格檢視</summary>

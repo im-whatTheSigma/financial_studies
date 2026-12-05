@@ -10,7 +10,10 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 <Base title={entry.data.title} description={entry.data.summary}>
-  <p class="sub"><a href={href('/log/')}>← 日誌</a> · {entry.id}</p>
-  <h1>{entry.data.title}</h1>
+  <div class="page-head">
+    <p class="meta" style="margin:0 0 8px"><a href={href('/log/')}>← 日誌</a> · {entry.id}</p>
+    <h1>{entry.data.title}</h1>
+    {entry.data.summary && <p class="lead">{entry.data.summary}</p>}
+  </div>
   <article class="prose"><Content /></article>
 </Base>

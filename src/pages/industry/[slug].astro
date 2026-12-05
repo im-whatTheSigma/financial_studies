@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Chart from '../../components/Chart.astro';
-import { industries, summary, companies, pct, tone, type Industry } from '../../lib/data';
+import { industries, summary, companies, pct, tone, SIGNAL_TEXT, type Industry } from '../../lib/data';
 import { href } from '../../lib/site';
 
 export function getStaticPaths() {
@@ -12,164 +12,228 @@ const S = summary.stocks as Record<string, any>;
 const agg = summary.industries[ind.slug] ?? { segments: [], pillars: [] };
 const segAgg = Object.fromEntries(agg.segments.map((s: any) => [s.id, s]));
 const layerColor = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s4)'];
+const allSegs = ind.layers.flatMap((l) => l.segments.map((s) => ({ ...s, layer: l.name })));
+const stockUrl = (id: string) => href(`/stock/${id}/`);
 
 // ── 毛利率：each TW company's latest quarter, colored by layer ──
-const marginRows = ind.layers.flatMap((l, li) =>
-  l.segments.flatMap((seg) => seg.companies.filter((id) => S[id]?.gm_last != null).map((id) => ({ id, li, seg: seg.name, gm: S[id].gm_last, om: S[id].om_last, q: S[id].gm_q }))),
-).filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i)
- .sort((a, b) => a.gm - b.gm);
+const marginRows = ind.layers
+  .flatMap((l, li) =>
+    l.segments.flatMap((seg) =>
+      seg.companies.filter((id) => S[id]?.gm_last != null).map((id) => ({ id, li, seg: seg.name, gm: S[id].gm_last, om: S[id].om_last, q: S[id].gm_q })),
+    ),
+  )
+  .filter((r, i, a) => a.findIndex((x) => x.id === r.id) === i)
+  .sort((a, b) => a.gm - b.gm);
+const usedLayers = ind.layers.map((l, i) => ({ l, i })).filter(({ i }) => marginRows.some((r) => r.li === i));
 const marginOption = {
-  grid: { left: 8, right: 24, top: 28, bottom: 8, containLabel: true },
-  legend: { data: ind.layers.filter((_, i) => marginRows.some((r) => r.li === i)).map((l) => l.name) },
+  grid: { left: 4, right: 24, top: 28, bottom: 0, containLabel: true },
+  legend: { data: usedLayers.map(({ l }) => l.name) },
   tooltip: { trigger: 'item', formatter: 'fmt:margin' },
   xAxis: { type: 'value', axisLabel: { formatter: 'fmt:pctAxis' } },
   yAxis: { type: 'category', data: marginRows.map((r) => companies[r.id].name), splitLine: { show: false } },
-  series: ind.layers.map((l, li) => ({
+  series: usedLayers.map(({ l, i }) => ({
     name: l.name, type: 'bar', stack: 'gm', barMaxWidth: 14,
-    itemStyle: { color: layerColor[li % 4], borderRadius: [0, 4, 4, 0] },
-    data: marginRows.map((r) => (r.li === li ? r.gm : null)),
+    itemStyle: { color: layerColor[i % 4], borderRadius: [0, 4, 4, 0] },
+    emphasis: { focus: 'series' },
+    data: marginRows.map((r) => (r.li === i ? r.gm : null)),
   })),
 };
 
 // ── 營收年增率熱力圖：segment × month (TW companies only) ──
 const yoySegs = agg.segments.filter((s: any) => s.revYoy?.length);
 const months = [...new Set(yoySegs.flatMap((s: any) => s.revYoy.map((r: any) => r[0])))].sort().slice(-18) as string[];
-const yoyData = yoySegs.flatMap((s: any, yi: number) =>
-  months.map((m, x) => {
+const yoyData: any[] = [];
+const yoyLinks: string[] = [];
+yoySegs.forEach((s: any, yi: number) =>
+  months.forEach((m, x) => {
     const v = s.revYoy.find((r: any) => r[0] === m)?.[1] ?? null;
-    const y = yoySegs.length - 1 - yi;
-    return [x, y, v == null ? 0 : Math.max(-1, Math.min(1, v / 50)), v, `${s.name} · ${m}`];
+    yoyData.push([x, yoySegs.length - 1 - yi, v == null ? 0 : Math.max(-1, Math.min(1, v / 50)), v, `${s.name} · ${m}`, 1]);
+    yoyLinks.push(`#${s.id}`);
   }),
 );
 const yoyOption = {
-  grid: { left: 8, right: 8, top: 8, bottom: 8, containLabel: true },
+  grid: { left: 4, right: 4, top: 4, bottom: 0, containLabel: true },
   xAxis: { type: 'category', data: months.map((m) => m.slice(2).replace('-', '/')), axisLine: { show: false }, splitLine: { show: false } },
   yAxis: { type: 'category', data: yoySegs.map((s: any) => s.name).reverse(), axisLine: { show: false }, splitLine: { show: false } },
   visualMap: { show: false, min: -1, max: 1, dimension: 2, inRange: { color: ['var(--down)', 'var(--mid)', 'var(--up)'] } },
   tooltip: { formatter: 'fmt:heat' },
-  series: [{ type: 'heatmap', data: yoyData, itemStyle: { borderColor: 'var(--surface)', borderWidth: 2, borderRadius: 3 } }],
+  series: [{ type: 'heatmap', data: yoyData, itemStyle: { borderColor: 'var(--surface)', borderWidth: 2, borderRadius: 3 }, emphasis: { itemStyle: { borderColor: 'var(--ink)', borderWidth: 1 } } }],
 };
 
 // ── 估值 vs 成長 scatter (TW, single color, labeled) ──
-const pts = [...new Set(ind.layers.flatMap((l) => l.segments.flatMap((s) => s.companies)))]
-  .filter((id) => S[id]?.per != null && S[id]?.rev_yoy_3m != null && S[id].per < 150)
-  .map((id) => [S[id].rev_yoy_3m, +S[id].per.toFixed(1), companies[id].name, id]);
+const ptIds = [...new Set(allSegs.flatMap((s) => s.companies))].filter((id) => S[id]?.per != null && S[id]?.rev_yoy_3m != null && S[id].per < 150);
 const scatterOption = {
-  grid: { left: 8, right: 24, top: 16, bottom: 28, containLabel: true },
+  grid: { left: 4, right: 32, top: 16, bottom: 28, containLabel: true },
   tooltip: { trigger: 'item', formatter: 'fmt:scatter' },
-  xAxis: { type: 'value', name: '近3月營收年增率', nameLocation: 'middle', nameGap: 26, axisLabel: { formatter: 'fmt:pctAxis' } },
+  xAxis: { type: 'value', name: '近3月營收年增率', nameLocation: 'middle', nameGap: 28, axisLabel: { formatter: 'fmt:pctAxis' } },
   yAxis: { type: 'value', name: '本益比' },
   series: [{
-    type: 'scatter', symbolSize: 10, data: pts,
+    type: 'scatter', symbolSize: 10, data: ptIds.map((id) => [S[id].rev_yoy_3m, +S[id].per.toFixed(1), companies[id].name]),
     itemStyle: { color: 'var(--s1)', borderColor: 'var(--surface)', borderWidth: 2 },
+    emphasis: { scale: 1.6 },
     label: { show: true, position: 'right', formatter: 'fmt:scatterLabel', color: 'var(--ink-2)', fontSize: 11 },
+    labelLayout: { hideOverlap: true },
   }],
 };
 
 const statusText: Record<string, string> = { ok: '✅ 成立', broken: '❌ 未通過', manual: '👁 人工追蹤', nodata: '… 無資料' };
 ---
 <Base title={ind.name} description={ind.oneliner}>
-  <h1>{ind.name} <small>{ind.en}</small></h1>
-  <p class="lead">{ind.oneliner}</p>
-  <p class="sub">結構更新：{ind.updated} · 立場：<b>{ind.thesis.stance}</b></p>
+  <div class="page-head">
+    <h1>{ind.name} <small>{ind.en}</small></h1>
+    <p class="lead">{ind.oneliner}</p>
+    <p class="meta">立場：<b>{ind.thesis.stance}</b> · 結構更新 {ind.updated}</p>
+  </div>
 
-  <h2>① 產業鏈 <span class="en">Value Chain</span></h2>
-  <p class="sub">由上游到下游。點公司看個股頁。</p>
-  <div class="chain">
-    {ind.layers.map((l) => (
-      <div class="layer">
-        <h3>{l.name}</h3>
-        {l.segments.map((s) => (
-          <div class="seg">
-            <b>{s.name}</b> <span class="en">{s.en}</span>
-            <p>{s.role}</p>
-            <div class="chips">{s.companies.map((id) => <a class="chip" href={href(`/stock/${id}/`)}>{companies[id]?.name ?? id}</a>)}</div>
+  <section>
+    <h2>① 產業鏈 <span class="en">Value Chain</span></h2>
+    <p class="sub">由上游到下游。點環節看它做什麼、門檻在哪、有哪些公司；滑過公司名稱，會亮出它出現在哪些環節。</p>
+    <div class="chain" style={`--layers:${ind.layers.length}`}>
+      {ind.layers.map((l) => (
+        <div class="layer">
+          <h3>{l.name}</h3>
+          {l.segments.map((s) => {
+            const a = segAgg[s.id];
+            return (
+              <button type="button" class="seg" data-seg={s.id} data-companies={s.companies.join(' ')} aria-pressed="false">
+                <span class="seg-name">{s.name}</span>
+                <span class="seg-en">{s.en}</span>
+                <span class="seg-n"><span>{s.companies.length} 家</span><span class={tone(a?.chg_1m)}>1月 {pct(a?.chg_1m)}</span></span>
+              </button>
+            );
+          })}
+        </div>
+      ))}
+    </div>
+
+    {allSegs.map((s) => {
+      const a = segAgg[s.id] ?? {};
+      return (
+        <div class="card detail" data-seg={s.id} id={`d-${s.id}`} hidden>
+          <div class="card-title"><span>{s.name} <span class="en">{s.en}</span></span><span class="en">{s.layer}</span></div>
+          <p>{s.role}</p>
+          <dl class="detail-grid">
+            <div><dt>進入門檻 Moat</dt><dd>{s.moat ?? '—'}</dd></div>
+            {s.bom && <div><dt>成本占比 BOM</dt><dd>{s.bom}</dd></div>}
+            <div><dt>環節中位數</dt><dd>毛利率 {a.gm == null ? '—' : `${a.gm.toFixed(1)}%`} · 營收年增 <span class={tone(a.rev_yoy_3m)}>{pct(a.rev_yoy_3m)}</span> · 3月 <span class={tone(a.chg_3m)}>{pct(a.chg_3m)}</span></dd></div>
+          </dl>
+          <div class="scroll">
+            <table>
+              <thead><tr><th data-sort="text">公司</th><th>做什麼</th><th class="n" data-sort="num">1月</th><th class="n" data-sort="num">營收年增</th><th class="n" data-sort="num">毛利率</th><th>訊號</th></tr></thead>
+              <tbody>
+                {s.companies.map((id) => {
+                  const m = S[id];
+                  return (
+                    <tr>
+                      <td class="nowrap" data-v={companies[id]?.name}><a href={stockUrl(id)} data-company={id}>{companies[id]?.name ?? id}</a> <span class="en">{id}</span></td>
+                      <td>{companies[id]?.what}</td>
+                      <td class:list={['n', tone(m?.chg_1m)]} data-v={m?.chg_1m}>{pct(m?.chg_1m)}</td>
+                      <td class:list={['n', tone(m?.rev_yoy_3m)]} data-v={m?.rev_yoy_3m}>{pct(m?.rev_yoy_3m)}</td>
+                      <td class="n" data-v={m?.gm_last}>{m?.gm_last == null ? '—' : `${m.gm_last.toFixed(1)}%`}</td>
+                      <td>{m && Object.entries(m.signals).map(([k, v]) => { const [c, t] = SIGNAL_TEXT[k][v as string]; return <span class:list={['sig', c]}>{t}</span>; })}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        ))}
-      </div>
-    ))}
-  </div>
+        </div>
+      );
+    })}
+  </section>
 
-  <h2>② 零組件與門檻 <span class="en">Components & Moats</span></h2>
-  <p class="sub">毛利率、營收年增為該環節台股成分股的中位數。</p>
-  <div class="card scroll">
-    <table>
-      <thead><tr><th>環節</th><th>進入門檻</th>{ind.layers[0].segments[0].bom !== undefined && <th>成本占比</th>}<th class="n">毛利率</th><th class="n">近3月營收年增</th><th class="n">1月漲跌</th></tr></thead>
-      <tbody>
-        {ind.layers.flatMap((l) => l.segments).map((s) => {
-          const a = segAgg[s.id] ?? {};
-          return (
-            <tr>
-              <td><b>{s.name}</b></td>
-              <td>{s.moat ?? '—'}</td>
-              {ind.layers[0].segments[0].bom !== undefined && <td>{s.bom ?? '—'}</td>}
-              <td class="n">{a.gm == null ? '—' : `${a.gm.toFixed(1)}%`}</td>
-              <td class:list={['n', tone(a.rev_yoy_3m)]}>{pct(a.rev_yoy_3m)}</td>
-              <td class:list={['n', tone(a.chg_1m)]}>{pct(a.chg_1m)}</td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  </div>
+  <section>
+    <h2>② 環節總覽 <span class="en">Segments</span></h2>
+    <p class="sub">各環節台股成分股的中位數。點欄位標題排序，找出最賺錢、成長最快的環節。</p>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th data-sort="text">環節</th><th data-sort="text">位置</th><th class="n" data-sort="num">毛利率</th><th class="n" data-sort="num">近3月營收年增</th><th class="n" data-sort="num">1月</th><th class="n" data-sort="num">3月</th></tr></thead>
+        <tbody>
+          {allSegs.map((s) => {
+            const a = segAgg[s.id] ?? {};
+            return (
+              <tr>
+                <td class="nowrap" data-v={s.name}><a href={`#${s.id}`}>{s.name}</a></td>
+                <td class="nowrap muted" data-v={s.layer}>{s.layer}</td>
+                <td class="n" data-v={a.gm}>{a.gm == null ? '—' : `${a.gm.toFixed(1)}%`}</td>
+                <td class:list={['n', tone(a.rev_yoy_3m)]} data-v={a.rev_yoy_3m}>{pct(a.rev_yoy_3m)}</td>
+                <td class:list={['n', tone(a.chg_1m)]} data-v={a.chg_1m}>{pct(a.chg_1m)}</td>
+                <td class:list={['n', tone(a.chg_3m)]} data-v={a.chg_3m}>{pct(a.chg_3m)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   {marginRows.length > 0 && (
-    <>
+    <section>
       <h2>③ 哪裡最賺？毛利率比較 <span class="en">Gross Margin</span></h2>
-      <p class="sub">各台股公司最近一季毛利率。毛利率高 = 有定價權；營收大但毛利低 = 靠量取勝。</p>
+      <p class="sub">各台股公司最近一季毛利率，顏色代表所在位置。毛利率高 = 有定價權；營收大但毛利低 = 靠量取勝。點長條看個股，點圖例可隱藏某一層。</p>
       <div class="card">
-        <Chart option={marginOption} label="各公司最近一季毛利率長條圖" height={Math.max(260, marginRows.length * 22 + 60)}>
+        <Chart option={marginOption} links={marginRows.map((r) => stockUrl(r.id))} label="各公司最近一季毛利率長條圖" height={Math.max(260, marginRows.length * 22 + 50)}>
           <table>
             <thead><tr><th>公司</th><th>環節</th><th class="n">季度</th><th class="n">毛利率</th><th class="n">營益率</th></tr></thead>
             <tbody>{[...marginRows].reverse().map((r) => <tr><td>{companies[r.id].name}</td><td>{r.seg}</td><td class="n">{r.q}</td><td class="n">{r.gm.toFixed(1)}%</td><td class="n">{r.om?.toFixed(1)}%</td></tr>)}</tbody>
           </table>
         </Chart>
       </div>
-    </>
+    </section>
   )}
 
   {yoySegs.length > 0 && (
-    <>
+    <section>
       <h2>④ 營收動能 <span class="en">Monthly Revenue YoY</span></h2>
-      <p class="sub">各環節月營收年增率中位數。顏色在 ±50% 飽和，滑過看數字。由綠轉紅 = 景氣升溫。</p>
+      <p class="sub">各環節月營收年增率中位數（顏色在 ±50% 飽和）。由綠轉紅 = 景氣升溫。點格子打開那個環節。</p>
       <div class="card">
-        <Chart option={yoyOption} label="各環節月營收年增率熱力圖" height={Math.max(220, yoySegs.length * 28 + 50)} />
+        <Chart option={yoyOption} links={yoyLinks} label="各環節月營收年增率熱力圖" height={yoySegs.length * 28 + 30} />
       </div>
-    </>
+    </section>
   )}
 
-  {pts.length > 2 && (
-    <>
+  {ptIds.length > 2 && (
+    <section>
       <h2>⑤ 估值 vs 成長 <span class="en">Valuation vs Growth</span></h2>
-      <p class="sub">右下角 = 成長快、本益比低（值得研究為什麼市場不買單）；左上角 = 成長慢、本益比高。</p>
+      <p class="sub">右下角 = 成長快、本益比低（值得研究市場為什麼不買單）；左上角 = 成長慢、本益比高。點圓點看個股。</p>
       <div class="card">
-        <Chart option={scatterOption} label="本益比與營收成長散佈圖" height={380} />
+        <Chart option={scatterOption} links={ptIds.map(stockUrl)} label="本益比與營收成長散佈圖" height={400} />
       </div>
-    </>
+    </section>
   )}
 
-  <h2>⑥ 投資論點 <span class="en">Thesis</span></h2>
-  <div class="card">
-    <p style="margin-top:0">{ind.thesis.summary}</p>
-    <b>成長驅動 Drivers</b>
-    <ul class="tight">{ind.thesis.drivers.map((d) => <li>{d}</li>)}</ul>
-    <b>論點支柱 Pillars</b>（每日自動檢查）
-    <div class="scroll">
-      <table>
-        <thead><tr><th>支柱</th><th>檢查條件</th><th class="n">目前值</th><th>狀態</th></tr></thead>
-        <tbody>{agg.pillars.map((p: any) => <tr><td>{p.title}</td><td>{p.kpi}</td><td class="n">{p.value == null ? '—' : p.value.toFixed(1)}</td><td class="status">{statusText[p.status]}</td></tr>)}</tbody>
-      </table>
+  <section>
+    <h2>⑥ 投資論點 <span class="en">Thesis</span></h2>
+    <div class="card stack">
+      <p>{ind.thesis.summary}</p>
+      <div>
+        <div class="list-title">成長驅動 <span class="en">Drivers</span></div>
+        <ul class="tight">{ind.thesis.drivers.map((d) => <li>{d}</li>)}</ul>
+      </div>
+      <div>
+        <div class="list-title">論點支柱 <span class="en">Pillars · 每日自動檢查</span></div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>支柱</th><th>檢查條件</th><th class="n">目前值</th><th>狀態</th></tr></thead>
+            <tbody>{agg.pillars.map((p: any) => <tr><td>{p.title}</td><td>{p.kpi}</td><td class="n">{p.value == null ? '—' : p.value.toFixed(1)}</td><td class="status">{statusText[p.status]}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <h2>⑦ 拷問：反方論點 <span class="en">Bear Case</span></h2>
-  <div class="grid g2">
-    <div class="card"><b>反方怎麼說</b><ul class="tight">{ind.thesis.bear.map((d) => <li>{d}</li>)}</ul></div>
-    <div class="card"><b>出現這些就代表論點錯了 <span class="en">Invalidation</span></b><ul class="tight">{ind.thesis.invalidation.map((d) => <li>{d}</li>)}</ul></div>
-  </div>
+  <section>
+    <h2>⑦ 拷問：反方論點 <span class="en">Bear Case</span></h2>
+    <div class="grid cols-2">
+      <div class="card"><div class="list-title">反方怎麼說</div><ul class="tight">{ind.thesis.bear.map((d) => <li>{d}</li>)}</ul></div>
+      <div class="card"><div class="list-title">出現這些就代表論點錯了 <span class="en">Invalidation</span></div><ul class="tight">{ind.thesis.invalidation.map((d) => <li>{d}</li>)}</ul></div>
+    </div>
+  </section>
 
-  <h2>催化劑 <span class="en">Catalysts</span></h2>
-  <div class="card scroll">
-    <table><tbody>{ind.thesis.catalysts.map((c) => <tr><td style="white-space:nowrap">{c.when}</td><td>{c.what}</td></tr>)}</tbody></table>
-  </div>
+  <section>
+    <h2>催化劑 <span class="en">Catalysts</span></h2>
+    <div class="card scroll">
+      <table><tbody>{ind.thesis.catalysts.map((c) => <tr><td class="nowrap muted" style="width:140px">{c.when}</td><td>{c.what}</td></tr>)}</tbody></table>
+    </div>
+  </section>
 </Base>
