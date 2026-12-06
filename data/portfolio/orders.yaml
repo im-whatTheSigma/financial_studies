@@ -30,3 +30,5 @@ orders:
   - { date: 2026-12-07, id: "2344", side: buy, shares: 254, reason: 記憶體上行週期 + TrustME 安全快閃（PQC）；營收年增 268% 加速，本益比 7.7（位階 28%） }
   - { date: 2026-12-07, id: "3529", side: buy, shares: 9, reason: PQC / PUF 安全 IP，毛利率近 100%；站上季線、本益比位階 12% }
   - { date: 2026-12-07, id: "6752", side: buy, shares: 195, reason: 台股資安中唯一 4/4 訊號；本益比 13.5、位階 29%，不追 3 個月已漲 70% 的資安服務股 }
+  # ── 2026-12-06 事件：台積電 2026Q2 現金股利，除息交易日 12/10、發放日 2027-01-07（來源：台積電董事會決議，商周/中央社 https://www.businessweekly.com.tw/business/blog/3022209 ）──
+  - { date: 2026-12-10, id: "2330", type: dividend, cash_per_share: 7, reason: 台積電 2026Q2 現金股利每股 7 元，12/10 除息（12/7 買進、12/9 前持有即可參與） }

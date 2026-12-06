@@ -3,7 +3,7 @@ order: 3
 name: 資安
 en: Cybersecurity
 oneliner: 美國是「平台」生意（高毛利訂閱制），台灣是「服務與代理」生意（政策驅動、規模小）。兩者要分開看。
-updated: 2026-12-04
+updated: 2026-12-06
 
 layers:
   - name: 國際｜資安平台
@@ -81,6 +81,7 @@ thesis:
     - { when: 每年 4–5 月, what: RSA Conference（產品與併購趨勢） }
     - { when: 每年, what: 台灣政府資安預算編列 }
     - { when: 不定期, what: 重大資安事件（反而常是資安股的買盤催化劑） }
+    - { when: CrowdStrike FY2028 下半年, what: CrowdStrike 以換股併購 Zscaler（約 439 億美元，2026-11-23 宣布）預計完成，需 Zscaler 股東與監管核准 }
   bear:
     - 美國資安股估值高（常見 10 倍以上營收），成長一放緩就修正
     - 平台整合 = 大者恆大，小廠被淘汰

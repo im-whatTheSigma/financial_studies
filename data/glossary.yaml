@@ -50,3 +50,6 @@
 - { term: ARR, en: Annual Recurring Revenue, def: 年經常性收入，訂閱制公司最重要的指標。 }
 - { term: NRR, en: Net Revenue Retention, def: 淨收入留存率，老客戶今年比去年多付多少錢。超過 110% 算健康。 }
 - { term: 平台整合, aka: [Platformization], en: Platformization, def: 客戶把多家資安工具換成單一廠商平台的趨勢。 }
+- { term: 除息, aka: [除息日, Ex-Dividend], en: Ex-Dividend Date, def: 從這天起買進的股票領不到這次股利；股價會先扣掉股利金額，之後漲回去叫「填息」。 }
+- { term: 混合金鑰交換, aka: [Hybrid Key Exchange], en: Hybrid Key Exchange, def: 連線時同時用傳統演算法（如 ECDH）和 PQC（如 ML-KEM）交換金鑰，兩個都被破解才會失守，是遷移期的過渡做法。 }
+- { term: 10-Q, en: Form 10-Q (Quarterly Report), def: 美國上市公司每季必須交給 SEC 的財務報告；延遲交出通常代表會計或法規問題還沒處理完。 }
