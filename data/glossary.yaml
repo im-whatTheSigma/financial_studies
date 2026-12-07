@@ -53,3 +53,6 @@
 - { term: 除息, aka: [除息日, Ex-Dividend], en: Ex-Dividend Date, def: 從這天起買進的股票領不到這次股利；股價會先扣掉股利金額，之後漲回去叫「填息」。 }
 - { term: 混合金鑰交換, aka: [Hybrid Key Exchange], en: Hybrid Key Exchange, def: 連線時同時用傳統演算法（如 ECDH）和 PQC（如 ML-KEM）交換金鑰，兩個都被破解才會失守，是遷移期的過渡做法。 }
 - { term: 10-Q, en: Form 10-Q (Quarterly Report), def: 美國上市公司每季必須交給 SEC 的財務報告；延遲交出通常代表會計或法規問題還沒處理完。 }
+- { term: 內控重大缺失, aka: [Material Weakness, 重大缺失], en: Material Weakness, def: 公司財報的內部控制有漏洞，可能讓重大錯誤沒被及時發現；不代表財報已經錯，但市場會要求更高的風險折價。 }
+- { term: NT 10-Q, aka: [延遲申報通知], en: Notification of Late Filing (Form 12b-25), def: 美國上市公司來不及交季報時先送 SEC 的通知，可多拿 5 個日曆天；大型公司很少用，通常代表有調查或會計問題。 }
+- { term: 年線, aka: [240 日均線], en: 240-Day Moving Average, def: 過去約一年（240 個交易日）收盤價的平均，常被當作長期多空的分界。 }
