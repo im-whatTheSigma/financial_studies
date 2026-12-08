@@ -56,3 +56,6 @@
 - { term: 內控重大缺失, aka: [Material Weakness, 重大缺失], en: Material Weakness, def: 公司財報的內部控制有漏洞，可能讓重大錯誤沒被及時發現；不代表財報已經錯，但市場會要求更高的風險折價。 }
 - { term: NT 10-Q, aka: [延遲申報通知], en: Notification of Late Filing (Form 12b-25), def: 美國上市公司來不及交季報時先送 SEC 的通知，可多拿 5 個日曆天；大型公司很少用，通常代表有調查或會計問題。 }
 - { term: 年線, aka: [240 日均線], en: 240-Day Moving Average, def: 過去約一年（240 個交易日）收盤價的平均，常被當作長期多空的分界。 }
+- { term: 國安基金, aka: [國家金融安定基金], en: National Financial Stabilization Fund, def: 政府在股市因非經濟因素劇烈波動時進場買股、穩定市場的基金；2026 年 12 月規模 5,000 億元，正在修法擴編。 }
+- { term: 漲跌停, aka: [漲停, 跌停], en: Daily Price Limit, def: 台股上市櫃股票單日漲跌幅上限 10%，碰到上限叫漲停、下限叫跌停；興櫃股沒有這個限制。 }
+- { term: 權利金, aka: [Royalty], en: Royalty, def: IP 公司在客戶晶片量產後按出貨量或售價抽成的收入；和簽約時收的一次性授權金不同，會跟著客戶出貨波動。 }
