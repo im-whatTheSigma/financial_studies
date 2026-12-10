@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-09T07:50:29.778Z",
- "asOf": "2026-12-09",
+ "generatedAt": "2026-12-10T11:27:37.140Z",
+ "asOf": "2026-12-10",
  "start": "2026-12-07",
  "capital": 500000,
  "benchmark": "0050",
@@ -10,16 +10,16 @@
   "min_cash": 0.1,
   "max_trades_per_day": 3
  },
- "nav": 497831,
- "cash": 216809,
- "invested": 281022,
- "ret": -0.43,
- "benchRet": -1.31,
+ "nav": 501530,
+ "cash": 217117,
+ "invested": 284413,
+ "ret": 0.31,
+ "benchRet": -0.6,
  "realized": 329,
- "unrealized": -2498,
+ "unrealized": 893,
  "fees": 440,
  "taxes": 35,
- "dividends": 0,
+ "dividends": 308,
  "maxDrawdown": -0.35,
  "winRate": 100,
  "positions": [
@@ -28,49 +28,49 @@
    "name": "台積電",
    "shares": 44,
    "avgCost": 2143.05,
-   "close": 2120,
-   "value": 93280,
-   "upl": -1014,
-   "uplPct": -1.08,
+   "close": 2110,
+   "value": 92840,
+   "upl": -1454,
+   "uplPct": -1.54,
    "since": "2026-12-07",
    "reason": "核心持股。CoWoS 與先進製程獨占，近 3 月營收年增 55.9% 且加速，本益比在 5 年中位（50%）",
-   "weight": 18.7
+   "weight": 18.5
   },
   {
    "id": "3661",
    "name": "世芯-KY",
    "shares": 9,
    "avgCost": 4090.78,
-   "close": 4050,
-   "value": 36450,
-   "upl": -367,
-   "uplPct": -1,
+   "close": 4160,
+   "value": 37440,
+   "upl": 623,
+   "uplPct": 1.69,
    "since": "2026-12-07",
    "reason": "ASIC 設計服務；營收年增 428% 大幅加速、站上季線，本益比位階 49%",
-   "weight": 7.3
+   "weight": 7.5
   },
   {
    "id": "2345",
    "name": "智邦",
    "shares": 19,
    "avgCost": 1457.05,
-   "close": 1660,
-   "value": 31540,
-   "upl": 3856,
-   "uplPct": 13.93,
+   "close": 1685,
+   "value": 32015,
+   "upl": 4331,
+   "uplPct": 15.64,
    "since": "2026-12-07",
    "reason": "AI 叢集網路交換器；營收年增 72% 加速，本益比位階 11%（5 年低檔）",
-   "weight": 6.3
+   "weight": 6.4
   },
   {
    "id": "6274",
    "name": "台燿",
    "shares": 48,
    "avgCost": 747.06,
-   "close": 651,
-   "value": 31248,
-   "upl": -4611,
-   "uplPct": -12.86,
+   "close": 663,
+   "value": 31824,
+   "upl": -4035,
+   "uplPct": -11.25,
    "since": "2026-12-07",
    "reason": "高階 CCL 單機價值量提升；營收年增 125% 且加速，3 個月跌 43% 後本益比位階 53%，比台光電（85%）便宜",
    "weight": 6.3
@@ -86,17 +86,17 @@
    "uplPct": -6.17,
    "since": "2026-12-07",
    "reason": "記憶體上行週期 + TrustME 安全快閃（PQC）；營收年增 268% 加速，本益比 7.7（位階 28%）",
-   "weight": 5.6
+   "weight": 5.5
   },
   {
    "id": "3017",
    "name": "奇鋐",
    "shares": 10,
    "avgCost": 2573.7,
-   "close": 2545,
-   "value": 25450,
-   "upl": -287,
-   "uplPct": -1.12,
+   "close": 2535,
+   "value": 25350,
+   "upl": -387,
+   "uplPct": -1.5,
    "since": "2026-12-07",
    "reason": "液冷放量論點；營收年增 44.5% 但在放緩，先小部位觀察",
    "weight": 5.1
@@ -106,26 +106,26 @@
    "name": "叡揚",
    "shares": 195,
    "avgCost": 99.24,
-   "close": 101.5,
-   "value": 19793,
-   "upl": 441,
-   "uplPct": 2.28,
+   "close": 108.5,
+   "value": 21158,
+   "upl": 1806,
+   "uplPct": 9.33,
    "since": "2026-12-07",
    "reason": "台股資安中唯一 4/4 訊號；本益比 13.5、位階 29%，不追 3 個月已漲 70% 的資安服務股",
-   "weight": 4
+   "weight": 4.2
   },
   {
    "id": "3529",
    "name": "力旺",
    "shares": 5,
    "avgCost": 2854.11,
-   "close": 3115,
-   "value": 15575,
-   "upl": 1304,
-   "uplPct": 9.14,
+   "close": 3220,
+   "value": 16100,
+   "upl": 1829,
+   "uplPct": 12.82,
    "since": "2026-12-07",
    "reason": "PQC / PUF 安全 IP，毛利率近 100%；站上季線、本益比位階 12%",
-   "weight": 3.1
+   "weight": 3.2
   }
  ],
  "series": [
@@ -143,6 +143,11 @@
    "2026-12-09",
    497830,
    493453
+  ],
+  [
+   "2026-12-10",
+   501529,
+   496999
   ]
  ],
  "fills": [
@@ -273,18 +278,21 @@
    "pnl": 329,
    "pnlPct": 2.88,
    "reason": "減碼約一半修正 12/7 的追價：一個月漲 51.2%，但 11 月營收年增 9.7%、近 3 月年增從 24.3% 降到 13.3%；PQC 論點支柱仍成立，留 5 股"
+  },
+  {
+   "date": "2026-12-10",
+   "fillDate": "2026-12-10",
+   "id": "2330",
+   "name": "台積電",
+   "side": "dividend",
+   "shares": 44,
+   "price": 7,
+   "amount": 308,
+   "fee": 0,
+   "tax": 0,
+   "reason": "台積電 2026Q2 現金股利每股 7 元，12/10 除息（12/7 買進、12/9 前持有即可參與）"
   }
  ],
  "rejected": [],
- "pending": [
-  {
-   "date": "2026-12-10",
-   "id": "2330",
-   "type": "dividend",
-   "cash_per_share": 7,
-   "reason": "台積電 2026Q2 現金股利每股 7 元，12/10 除息（12/7 買進、12/9 前持有即可參與）",
-   "i": 8,
-   "name": "台積電"
-  }
- ]
+ "pending": []
 }
