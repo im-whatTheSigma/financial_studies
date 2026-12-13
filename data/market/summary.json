@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12T12:26:34.405Z",
+ "updatedAt": "2026-12-13T10:10:55.260Z",
  "stocks": {
   "2059": {
    "id": "2059",
@@ -567,7 +567,7 @@
    "om_last": 27.6,
    "nm_last": 20.4,
    "per": 16.25,
-   "per_pct": 58,
+   "per_pct": 57,
    "score": 3,
    "scoreOf": 4,
    "signals": {
@@ -855,7 +855,7 @@
    "om_last": 63.2,
    "nm_last": 55.1,
    "per": 97.2,
-   "per_pct": 50,
+   "per_pct": 51,
    "score": 2,
    "scoreOf": 4,
    "signals": {
@@ -919,7 +919,7 @@
    "om_last": 16.6,
    "nm_last": 14.6,
    "per": 21.07,
-   "per_pct": 31,
+   "per_pct": 30,
    "score": 3,
    "scoreOf": 4,
    "signals": {
@@ -1553,7 +1553,7 @@
    "om_last": 18.6,
    "nm_last": 13.9,
    "per": 10.75,
-   "per_pct": 12,
+   "per_pct": 11,
    "score": 1,
    "scoreOf": 4,
    "signals": {
