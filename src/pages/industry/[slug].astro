@@ -76,7 +76,8 @@ const scatterOption = {
   }],
 };
 
-const statusText: Record<string, string> = { ok: '✅ 成立', broken: '❌ 未通過', manual: '👁 人工追蹤', nodata: '… 無資料' };
+// [class, text]: the word carries the status; the .sig dot only repeats it
+const statusText: Record<string, [string, string]> = { ok: ['good', '成立'], broken: ['bad', '未通過'], manual: ['', '人工追蹤'], nodata: ['', '無資料'] };
 ---
 <Base title={ind.name} description={ind.oneliner}>
   <div class="page-head">
@@ -87,7 +88,7 @@ const statusText: Record<string, string> = { ok: '✅ 成立', broken: '❌ 未�
 
   <section>
     <h2>① 產業鏈 <span class="en">Value Chain</span></h2>
-    <p class="sub">由上游到下游。點環節看它做什麼、門檻在哪、有哪些公司；滑過公司名稱，會亮出它出現在哪些環節。</p>
+    <p class="sub">由上游到下游。點環節看它做什麼、門檻在哪、有哪些公司；滑過或用 Tab 移到公司名稱，會亮出它出現在哪些環節。</p>
     <div class="chain" style={`--layers:${ind.layers.length}`}>
       {ind.layers.map((l) => (
         <div class="layer">
@@ -215,7 +216,7 @@ const statusText: Record<string, string> = { ok: '✅ 成立', broken: '❌ 未�
         <div class="scroll">
           <table>
             <thead><tr><th>支柱</th><th>檢查條件</th><th class="n">目前值</th><th>狀態</th></tr></thead>
-            <tbody>{agg.pillars.map((p: any) => <tr><td>{p.title}</td><td>{p.kpi}</td><td class="n">{p.value == null ? '—' : p.value.toFixed(1)}</td><td class="status">{statusText[p.status]}</td></tr>)}</tbody>
+            <tbody>{agg.pillars.map((p: any) => <tr><td>{p.title}</td><td>{p.kpi}</td><td class="n">{p.value == null ? '—' : p.value.toFixed(1)}</td><td class="status"><span class:list={['sig', statusText[p.status]?.[0]]}>{statusText[p.status]?.[1] ?? p.status}</span></td></tr>)}</tbody>
           </table>
         </div>
       </div>

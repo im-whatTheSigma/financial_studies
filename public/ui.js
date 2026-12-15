@@ -87,20 +87,34 @@
   if (chain) {
     const segs = [...chain.querySelectorAll('.seg')];
     const panels = [...document.querySelectorAll('.detail[data-seg]')];
+    const phone = matchMedia('(max-width: 520px)');
+    let current = null;
+    // phone: open the panel right under the tapped segment; wider: under the whole chain
+    const place = (panel, id) => {
+      const btn = segs.find((s) => s.dataset.seg === id);
+      if (phone.matches) btn.after(panel);
+      else if (panel.parentElement !== chain.parentElement) chain.after(panel);
+      window.chartsResize?.(panel);
+    };
     const open = (id, scroll) => {
+      current = id;
       segs.forEach((s) => s.setAttribute('aria-pressed', String(s.dataset.seg === id)));
       panels.forEach((p) => (p.hidden = p.dataset.seg !== id));
       const panel = panels.find((p) => p.dataset.seg === id);
       if (panel) {
-        // phone: open the panel right under the tapped segment; wider: under the whole chain
-        const btn = segs.find((s) => s.dataset.seg === id);
-        if (matchMedia('(max-width: 520px)').matches) btn.after(panel);
-        else if (panel.parentElement !== chain.parentElement) chain.after(panel);
-        window.chartsResize?.(panel);
+        place(panel, id);
         if (scroll) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       if (scroll) history.replaceState(null, '', '#' + id);
     };
+    // rotating a tablet or resizing the window across 520px moves the open panel back
+    let wasPhone = phone.matches;
+    addEventListener('resize', () => {
+      if (phone.matches === wasPhone) return;
+      wasPhone = phone.matches;
+      const panel = panels.find((p) => p.dataset.seg === current);
+      if (panel) place(panel, current);
+    });
     segs.forEach((s) => s.addEventListener('click', () => open(s.dataset.seg, true)));
     const initial = location.hash.slice(1);
     open(segs.some((s) => s.dataset.seg === initial) ? initial : segs[0].dataset.seg, !!initial);
@@ -111,14 +125,18 @@
 
     document.querySelectorAll('[data-company]').forEach((el) => {
       const id = el.dataset.company;
-      el.addEventListener('mouseenter', () =>
+      const light = () =>
         segs.forEach((s) => {
           const has = s.dataset.companies.split(' ').includes(id);
           s.classList.toggle('lit', has);
           s.classList.toggle('dim', !has);
-        }),
-      );
-      el.addEventListener('mouseleave', () => segs.forEach((s) => s.classList.remove('lit', 'dim')));
+        });
+      const clear = () => segs.forEach((s) => s.classList.remove('lit', 'dim'));
+      // keyboard users get the same highlight as the mouse
+      el.addEventListener('mouseenter', light);
+      el.addEventListener('focus', light);
+      el.addEventListener('mouseleave', clear);
+      el.addEventListener('blur', clear);
     });
   }
 })();

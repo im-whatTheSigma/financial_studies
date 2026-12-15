@@ -53,7 +53,7 @@ const pillarsBroken = industries.flatMap((ind) =>
   <div class="page-head">
     <h1>今日 <small>Today</small></h1>
     <p class="lead">{latest ? latest.data.summary ?? latest.data.title : '每日筆記尚未產生。'}</p>
-    {latest && <p class="meta"><a href={href(`/log/${latest.id}/`)}>閱讀 {latest.id} 筆記 →</a></p>}
+    {latest && <p class="meta"><a href={href(`/log/${latest.id}/`)}>閱讀 {latest.id} 的完整筆記</a></p>}
   </div>
 
   <div class="grid cols-3">
@@ -71,7 +71,7 @@ const pillarsBroken = industries.flatMap((ind) =>
     })}
   </div>
   {pillarsBroken.length > 0 && (
-    <p class="meta">⚠️ 未通過的論點支柱：{pillarsBroken.map((p) => `${p.ind.name}「${p.title}」`).join('、')}</p>
+    <p class="meta alert"><b>未通過的論點支柱</b>：{pillarsBroken.map((p) => `${p.ind.name}「${p.title}」`).join('、')}</p>
   )}
 
   <section>
@@ -144,21 +144,19 @@ const pillarsBroken = industries.flatMap((ind) =>
 
   <section>
     <h2>訊號規則 <span class="en">Rules</span></h2>
-    <div class="card">
-      <ul class="tight">
-        <li><b>營收動能</b>：近 3 個月營收年增率平均 &lt; 0 → 衰退；高於前 3 個月 → 加速；其餘 → 持平。</li>
-        <li><b>毛利率</b>：最近一季毛利率比前兩季平均高 1 個百分點以上 → 升；低 1 個百分點以上 → 降。</li>
-        <li><b>估值位階</b>：目前本益比在近 5 年的百分位，&lt; 30% 偏低、&gt; 70% 偏高。</li>
-        <li><b>趨勢</b>：收盤價在 60 日均線（季線）之上 / 之下。</li>
-        <li>分數 = 營收加速 + 毛利率升 + 估值不偏高 + 站上季線。美股只有趨勢一項，所以不列入此表。</li>
-      </ul>
-    </div>
+    <ul class="tight prose">
+      <li><b>營收動能</b>：近 3 個月營收年增率平均 &lt; 0 → 衰退；高於前 3 個月 → 加速；其餘 → 持平。</li>
+      <li><b>毛利率</b>：最近一季毛利率比前兩季平均高 1 個百分點以上 → 升；低 1 個百分點以上 → 降。</li>
+      <li><b>估值位階</b>：目前本益比在近 5 年的百分位，&lt; 30% 偏低、&gt; 70% 偏高。</li>
+      <li><b>趨勢</b>：收盤價在 60 日均線（季線）之上 / 之下。</li>
+      <li>分數 = 營收加速 + 毛利率升 + 估值不偏高 + 站上季線。美股只有趨勢一項，所以不列入此表。</li>
+    </ul>
   </section>
 
   {logs.length > 1 && (
     <section>
       <h2>近期筆記</h2>
-      <div class="card"><ul class="tight">{logs.slice(1, 8).map((l) => <li><a href={href(`/log/${l.id}/`)}>{l.data.title}</a> <span class="en">{l.id}</span></li>)}</ul></div>
+      <ul class="tight">{logs.slice(1, 8).map((l) => <li><a href={href(`/log/${l.id}/`)}>{l.data.title}</a> <span class="en">{l.id}</span></li>)}</ul>
     </section>
   )}
 </Base>

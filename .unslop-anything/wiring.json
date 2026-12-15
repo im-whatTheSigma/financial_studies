@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "targets": [
+    "src",
+    "public"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "src/components/Chart.astro",
+      "file": "src/components/Chart.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "c",
+      "line": 11,
+      "file": "src/components/Chart.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/content.config.ts",
+      "file": "src/content.config.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/layouts/Base.astro",
+      "file": "src/layouts/Base.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "theme",
+      "line": 37,
+      "file": "src/layouts/Base.astro"
+    },
+    {
+      "kind": "id",
+      "value": "main",
+      "line": 40,
+      "file": "src/layouts/Base.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/data.ts",
+      "file": "src/lib/data.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/lib/site.ts",
+      "file": "src/lib/site.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/glossary.astro",
+      "file": "src/pages/glossary.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "terms",
+      "line": 48,
+      "file": "src/pages/glossary.astro"
+    },
+    {
+      "kind": "id",
+      "value": "terms-empty",
+      "line": 61,
+      "file": "src/pages/glossary.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/index.astro",
+      "file": "src/pages/index.astro",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "signals",
+      "line": 112,
+      "file": "src/pages/index.astro"
+    },
+    {
+      "kind": "id",
+      "value": "signals-empty",
+      "line": 140,
+      "file": "src/pages/index.astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/industry/[slug].astro",
+      "file": "src/pages/industry/[slug].astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "-",
+      "line": 56,
+      "file": "src/pages/industry/[slug].astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/log/index.astro",
+      "file": "src/pages/log/index.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/log/[id].astro",
+      "file": "src/pages/log/[id].astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/portfolio.astro",
+      "file": "src/pages/portfolio.astro",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "src/pages/stock/[id].astro",
+      "file": "src/pages/stock/[id].astro",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "-",
+      "line": 39,
+      "file": "src/pages/stock/[id].astro"
+    },
+    {
+      "kind": "file",
+      "value": "src/styles/global.css",
+      "file": "src/styles/global.css",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "public/charts.js",
+      "file": "public/charts.js",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "public/ui.js",
+      "file": "public/ui.js",
+      "line": 1
+    }
+  ]
+}
