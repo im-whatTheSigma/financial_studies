@@ -59,3 +59,6 @@
 - { term: 國安基金, aka: [國家金融安定基金], en: National Financial Stabilization Fund, def: 政府在股市因非經濟因素劇烈波動時進場買股、穩定市場的基金；2026 年 12 月規模 5,000 億元，正在修法擴編。 }
 - { term: 漲跌停, aka: [漲停, 跌停], en: Daily Price Limit, def: 台股上市櫃股票單日漲跌幅上限 10%，碰到上限叫漲停、下限叫跌停；興櫃股沒有這個限制。 }
 - { term: 權利金, aka: [Royalty], en: Royalty, def: IP 公司在客戶晶片量產後按出貨量或售價抽成的收入；和簽約時收的一次性授權金不同，會跟著客戶出貨波動。 }
+- { term: 處置股, aka: [分盤交易, 處置], en: Disposition Stock, def: 短期漲跌幅、週轉率異常的股票，被交易所改成每 5 分鐘（再犯為 20 分鐘）撮合一次，處置期間依情況而定（南電 2026-12-16 起為 5 個營業日），用來讓過熱或過冷的交易降溫。 }
+- { term: 庫藏股, aka: [Treasury Stock, 買回庫藏股], en: Treasury Stock / Share Buyback, def: 公司用自己的錢從市場買回自家股票，常被解讀為公司認為股價被低估；買回後可註銷或轉給員工。 }
+- { term: 點陣圖, aka: [Dot Plot], en: Dot Plot, def: 聯準會每位委員對未來各年底利率的預測畫成的點狀圖，市場用它的中位數推估未來會升息或降息幾次。 }
