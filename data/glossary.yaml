@@ -68,3 +68,6 @@
 - { term: 重貼現率, aka: [政策利率, Discount Rate], en: Discount Rate, def: 銀行向央行融通資金的利率，是台灣央行最主要的政策利率；2026-12-17 由 2% 升到 2.125%，銀行的存放款利率會跟著調整。 }
 - { term: 選擇性信用管制, aka: [房市信用管制], en: Selective Credit Controls, def: 央行只針對特定貸款（如第二戶房貸、高價住宅、餘屋貸款）限制貸款成數或條件，用來冷卻特定市場，而不動整體利率。 }
 - { term: 財測, aka: [財務預測, Guidance, 指引], en: Guidance, def: 公司對下一季或全年營收、毛利率的預估範圍；股價常對「財測 vs 市場預期」反應，所以財報再好、財測不如預期也可能下跌。 }
+- { term: 矽智財, aka: [SIP, Silicon IP, IP 授權], en: Silicon Intellectual Property, def: 不自己做晶片，而是把設計好的電路模組授權給 IC 設計公司使用，收取簽約時的授權金與量產後的權利金；力旺、創意、世芯都屬於這個模式，沒有生產成本所以毛利率可以接近 100%。 }
+- { term: 注意股, aka: [注意交易資訊], en: Attention Stock, def: 股價漲跌幅、週轉率或本益比短期異常時，交易所先公布「注意交易資訊」提醒投資人；同一檔在短期內連續被注意，就可能進一步被列為處置股。 }
+- { term: 優於大盤, aka: [Overweight, Outperform], en: Overweight / Outperform, def: 券商研究報告的評等用語，意思是預期這檔股票未來表現會贏過大盤指數，不等於保證上漲；相對的用語是中立 (Neutral) 與劣於大盤 (Underweight)。 }
