@@ -3,7 +3,7 @@ order: 2
 name: 量子電腦與後量子密碼
 en: Quantum Computing & Post-Quantum Cryptography (PQC)
 oneliner: 量子電腦是「矛」（可能破解 RSA/ECC），PQC 是「盾」（換成量子也解不開的加密）。盾的時程比矛更確定。
-updated: 2026-12-06
+updated: 2026-12-22
 
 layers:
   - name: 矛｜量子電腦
@@ -74,6 +74,7 @@ thesis:
     - { when: 不定期, what: NIST 追加演算法標準（HQC 等）與 IR 8547 定稿 }
     - { when: 每年, what: IBM / Google 量子路線圖更新、錯誤校正 (QEC) 里程碑 }
     - { when: 2027 年起, what: CNSA 2.0 對國安系統新採購的 PQC 要求生效 }
+    - { when: 2027 年 1 月下旬, what: 微軟更新 PQC 遷移路線圖（2026-12-18 宣布關鍵產品與服務轉向混合式加密的目標提前到 2027 年底） }
   bear:
     - 純量子股營收極小、持續增資稀釋，股價與基本面脫鉤
     - 量子電腦破解 RSA 的時間點可能比預期晚很多（十年以上）

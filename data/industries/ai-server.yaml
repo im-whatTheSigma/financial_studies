@@ -3,7 +3,7 @@ order: 1
 name: AI 伺服器供應鏈
 en: AI Server Supply Chain
 oneliner: 雲端大廠 (CSP) 的 AI 資本支出 → GPU/ASIC → 先進封裝 → 整櫃組裝，台灣幾乎包辦中間每一層。
-updated: 2026-12-04
+updated: 2026-12-22
 
 # 產業鏈：layer → segment → companies
 # role: 這個環節做什麼（零組件用途）
@@ -173,6 +173,7 @@ thesis:
     - { when: 每季, what: 輝達財報（2/5/8/11 月下旬） }
     - { when: 每年 3 月, what: NVIDIA GTC 大會（新架構、CPO 進度） }
     - { when: 每年 5–6 月, what: COMPUTEX 台北電腦展 }
+    - { when: 2027 年 1 月上旬前, what: 川普對《出口管制現代化法案》簽署、否決或擱置（2026-12-21 國會通過；含 AI 晶片對中限制、位置驗證、設備管制） }
   bear:
     - AI 投資報酬遲遲不明顯 → CSP 砍 Capex，整條鏈同步修正
     - 估值已反映多年成長，任何「不如預期」都會被重殺

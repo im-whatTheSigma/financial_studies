@@ -71,3 +71,6 @@
 - { term: 矽智財, aka: [SIP, Silicon IP, IP 授權], en: Silicon Intellectual Property, def: 不自己做晶片，而是把設計好的電路模組授權給 IC 設計公司使用，收取簽約時的授權金與量產後的權利金；力旺、創意、世芯都屬於這個模式，沒有生產成本所以毛利率可以接近 100%。 }
 - { term: 注意股, aka: [注意交易資訊], en: Attention Stock, def: 股價漲跌幅、週轉率或本益比短期異常時，交易所先公布「注意交易資訊」提醒投資人；同一檔在短期內連續被注意，就可能進一步被列為處置股。 }
 - { term: 優於大盤, aka: [Overweight, Outperform], en: Overweight / Outperform, def: 券商研究報告的評等用語，意思是預期這檔股票未來表現會贏過大盤指數，不等於保證上漲；相對的用語是中立 (Neutral) 與劣於大盤 (Underweight)。 }
+- { term: 口袋否決, aka: [Pocket Veto], en: Pocket Veto, def: 美國總統在審閱期內不簽署也不退回法案，等國會休會後讓法案自動失效；和一般否決不同，國會沒有機會用三分之二多數推翻。 }
+- { term: 晶片位置驗證, aka: [Chip Location Verification, 位置驗證], en: Chip Location Verification, def: 讓出口的 AI 晶片能回報或證明自己所在位置的機制，用來發現被轉運到管制國家的晶片；是美國 2026 年 12 月國會通過的 Chip Security Act 的核心要求。 }
+- { term: 加密敏捷性, aka: [Crypto Agility, Crypto-agile], en: Crypto Agility, def: 系統不必大幅改寫就能更換加密演算法的能力；遷移到 PQC 時，有這種設計的系統可以更快換成新標準。 }
