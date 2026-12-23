@@ -74,3 +74,5 @@
 - { term: 口袋否決, aka: [Pocket Veto], en: Pocket Veto, def: 美國總統在審閱期內不簽署也不退回法案，等國會休會後讓法案自動失效；和一般否決不同，國會沒有機會用三分之二多數推翻。 }
 - { term: 晶片位置驗證, aka: [Chip Location Verification, 位置驗證], en: Chip Location Verification, def: 讓出口的 AI 晶片能回報或證明自己所在位置的機制，用來發現被轉運到管制國家的晶片；是美國 2026 年 12 月國會通過的 Chip Security Act 的核心要求。 }
 - { term: 加密敏捷性, aka: [Crypto Agility, Crypto-agile], en: Crypto Agility, def: 系統不必大幅改寫就能更換加密演算法的能力；遷移到 PQC 時，有這種設計的系統可以更快換成新標準。 }
+- { term: 實體清單, aka: [Entity List], en: Entity List, def: 美國商務部工業與安全局 (BIS) 的出口管制名單；要把受管制的物品或技術出口給名單上的對象，必須先申請許可。名單也會列出對象的別名，撞名的公司可能被供應商比對時卡住。 }
+- { term: 信用觀察, aka: [CreditWatch], en: CreditWatch, def: 標普 (S&P Global Ratings) 公告某公司的信用評等短期內可能調升或調降；是預告，不代表一定會改。 }
