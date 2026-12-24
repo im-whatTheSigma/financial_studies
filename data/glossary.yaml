@@ -76,3 +76,5 @@
 - { term: 加密敏捷性, aka: [Crypto Agility, Crypto-agile], en: Crypto Agility, def: 系統不必大幅改寫就能更換加密演算法的能力；遷移到 PQC 時，有這種設計的系統可以更快換成新標準。 }
 - { term: 實體清單, aka: [Entity List], en: Entity List, def: 美國商務部工業與安全局 (BIS) 的出口管制名單；要把受管制的物品或技術出口給名單上的對象，必須先申請許可。名單也會列出對象的別名，撞名的公司可能被供應商比對時卡住。 }
 - { term: 信用觀察, aka: [CreditWatch], en: CreditWatch, def: 標普 (S&P Global Ratings) 公告某公司的信用評等短期內可能調升或調降；是預告，不代表一定會改。 }
+- { term: 貿易休戰, aka: [Trade Truce], en: Trade Truce, def: 兩國約定一段期間內暫停加徵或提高關稅等措施，爭取談判時間；期限到了要再延長，否則措施可能恢復。 }
+- { term: 轉售登記, aka: [Resale Registration], en: Resale Registration, def: 公司向美國 SEC 登記，讓既有股東手上的股份可以在市場賣出；公司不會拿到新資金，但市場上的潛在賣壓增加。 }
