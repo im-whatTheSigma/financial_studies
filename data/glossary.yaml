@@ -78,3 +78,5 @@
 - { term: 信用觀察, aka: [CreditWatch], en: CreditWatch, def: 標普 (S&P Global Ratings) 公告某公司的信用評等短期內可能調升或調降；是預告，不代表一定會改。 }
 - { term: 貿易休戰, aka: [Trade Truce], en: Trade Truce, def: 兩國約定一段期間內暫停加徵或提高關稅等措施，爭取談判時間；期限到了要再延長，否則措施可能恢復。 }
 - { term: 轉售登記, aka: [Resale Registration], en: Resale Registration, def: 公司向美國 SEC 登記，讓既有股東手上的股份可以在市場賣出；公司不會拿到新資金，但市場上的潛在賣壓增加。 }
+- { term: 合約價, aka: [現貨價, Contract Price, Spot Price], en: Contract Price / Spot Price, def: 記憶體的兩種價格；合約價是大客戶按季議定的價格，現貨價是市場即時買賣價，現貨常比合約價先轉強或轉弱。 }
+- { term: 呈送總統, aka: [Presentment], en: Presentment, def: 美國國會把通過的法案正式送交總統；總統有 10 天（不含週日）簽署或否決，期限從呈送日起算。 }
