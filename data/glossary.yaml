@@ -82,3 +82,6 @@
 - { term: 呈送總統, aka: [Presentment], en: Presentment, def: 美國國會把通過的法案正式送交總統；總統有 10 天（不含週日）簽署或否決，期限從呈送日起算。 }
 - { term: 封關, en: Year-end Final Trading Session, def: 年底或農曆年前最後一個交易日；封關前常有獲利了結與作帳買賣，量能與波動不規則。 }
 - { term: 暗網, aka: [Dark Web], en: Dark Web, def: 需要特殊工具才能連上的匿名網路，勒索集團常在上面公布聲稱偷到的資料。 }
+- { term: 勒索軟體, aka: [Ransomware], en: Ransomware, def: 入侵後把資料加密或偷走，再要求受害者付款的惡意軟體與犯罪模式；常在暗網掛出受害者名稱和倒數計時施壓，掛名本身不代表真的入侵成功。 }
+- { term: 長期供應協議, aka: [LTA, 長約, Long-Term Agreement], en: Long-Term Agreement, def: 客戶和供應商先約定未來幾年的供貨數量或價格條件；缺貨時保住供給，也限制了供應商漲價空間。 }
+- { term: 1260H 清單, aka: [Section 1260H List], en: Section 1260H List, def: 美國國防部依法公布、認定與中國軍方有關的企業名單；主要限制國防部採購，和商務部的實體清單是不同的名單。 }
