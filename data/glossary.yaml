@@ -85,3 +85,5 @@
 - { term: 勒索軟體, aka: [Ransomware], en: Ransomware, def: 入侵後把資料加密或偷走，再要求受害者付款的惡意軟體與犯罪模式；常在暗網掛出受害者名稱和倒數計時施壓，掛名本身不代表真的入侵成功。 }
 - { term: 長期供應協議, aka: [LTA, 長約, Long-Term Agreement], en: Long-Term Agreement, def: 客戶和供應商先約定未來幾年的供貨數量或價格條件；缺貨時保住供給，也限制了供應商漲價空間。 }
 - { term: 1260H 清單, aka: [Section 1260H List], en: Section 1260H List, def: 美國國防部依法公布、認定與中國軍方有關的企業名單；主要限制國防部採購，和商務部的實體清單是不同的名單。 }
+- { term: 稀土, aka: [Rare Earth Elements, 稀土元素], en: Rare Earth Elements, def: 一組金屬元素，用在風扇、馬達、硬碟等零件的強力磁鐵；中國掌握大部分提煉產能，常被當作貿易反制工具。 }
+- { term: 三大法人, aka: [法人買賣超], en: Institutional Investors, def: 台股的外資、投信、自營商三類機構投資人；交易所每天公布各自的買超或賣超金額。 }
